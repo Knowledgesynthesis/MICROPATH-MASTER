@@ -1,122 +1,84 @@
-import { ModuleCard } from '@/components/ModuleCard'
-import {
-  Microscope,
-  FlaskConical,
-  Dna,
-  Bug,
-  Pill,
-  AlertCircle,
-  Stethoscope,
-  TestTube,
-  Droplet,
-  Zap,
-  Shield,
-  Activity
-} from 'lucide-react'
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { useProgress } from '@/store/progress';
+import { topicMastery } from '@/lib/mastery';
+import { PILLARS, PILLAR_ORDER as ORDER, TOPICS } from '@/content/topics';
+import { QUESTIONS } from '@/content/questions';
+import { CASES } from '@/content/cases';
+import { NOTES } from '@/content/notes';
+import { Card } from '@/components/ui/Card';
+import { Ring } from '@/components/ui/Ring';
+import { TopicIcon } from '@/components/ui/TopicIcon';
 
-export function HomePage() {
-  const modules = [
-    {
-      title: 'Foundations',
-      description: 'Lab workflow, biosafety, media types, and quality control basics',
-      icon: <Microscope className="h-6 w-6" />,
-      route: '/foundations'
-    },
-    {
-      title: 'Gram Stains',
-      description: 'Pattern recognition, morphology, and staining interpretation',
-      icon: <Droplet className="h-6 w-6" />,
-      route: '/gram'
-    },
-    {
-      title: 'Plates & Media',
-      description: 'Colony recognition, media selection, and growth patterns',
-      icon: <FlaskConical className="h-6 w-6" />,
-      route: '/plates'
-    },
-    {
-      title: 'Bacteriology',
-      description: 'Identification pathways for Staph, Strep, Enterobacterales, and more',
-      icon: <Shield className="h-6 w-6" />,
-      route: '/bacteria'
-    },
-    {
-      title: 'Mycobacteriology',
-      description: 'AFB stains, culture processes, and drug resistance testing',
-      icon: <TestTube className="h-6 w-6" />,
-      route: '/mycobacteriology'
-    },
-    {
-      title: 'Mycology',
-      description: 'Yeasts, molds, dimorphic fungi, and fungal culture patterns',
-      icon: <Bug className="h-6 w-6" />,
-      route: '/mycology'
-    },
-    {
-      title: 'Parasitology',
-      description: 'Ova & parasites, Giardia, malaria, and microscopic identification',
-      icon: <Activity className="h-6 w-6" />,
-      route: '/parasitology'
-    },
-    {
-      title: 'Virology',
-      description: 'PCR/NAAT detection, respiratory panels, and viral load concepts',
-      icon: <Zap className="h-6 w-6" />,
-      route: '/virology'
-    },
-    {
-      title: 'Molecular Diagnostics',
-      description: 'PCR, multiplex panels, genotypic resistance, and stewardship',
-      icon: <Dna className="h-6 w-6" />,
-      route: '/molecular'
-    },
-    {
-      title: 'AST',
-      description: 'MIC, zone sizes, breakpoints, and resistance mechanisms',
-      icon: <Pill className="h-6 w-6" />,
-      route: '/ast'
-    },
-    {
-      title: 'Infection Control',
-      description: 'Isolation precautions, outbreak recognition, and stewardship',
-      icon: <AlertCircle className="h-6 w-6" />,
-      route: '/infection-control'
-    },
-    {
-      title: 'Case Sign-Out',
-      description: 'Integrated case workflows from specimen to report',
-      icon: <Stethoscope className="h-6 w-6" />,
-      route: '/cases'
-    }
-  ]
+const CHANGED: string[] = [];
+
+export default function Home() {
+  const p = useProgress();
+  const ms = TOPICS.map((t) => ({ t, v: topicMastery(t.id, p) }));
+  const overall = ms.reduce((a, m) => a + m.v, 0) / ms.length;
+  const right = Object.entries(p.answers).filter(([, v]) => v).length;
+  const next = ms.find((m) => m.v < 0.7)?.t ?? TOPICS[0];
 
   return (
-    <div className="container px-4 py-8 md:py-12 md:px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold tracking-tight mb-4">
-            MicroPath Master
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            From specimen to report — Learn clinical microbiology the way pathology residents learn it
-          </p>
-          <p className="text-sm text-muted-foreground mt-4">
-            Educational purposes only. Not for clinical use or patient care.
-          </p>
+    <div className="space-y-6">
+      <Card className="relative overflow-hidden p-5 sm:p-7">
+        <div className="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-primary/10" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-3xl font-bold tracking-tight">MicroPath Master</h1>
+            <p className="mt-2 max-w-xl text-muted-foreground">Clinical microbiology from the specimen to the report: stain a mixed smear and watch the cell walls decide, read plates drawn to scale with a ruler and a light, walk the identification trees from catalase to MALDI, grade acid-fast smears, measure eggs and read a malaria film, follow a yeast or a mould to its species, read MIC panels and zone diameters against named breakpoints, name the resistance mechanism behind a pattern, build the report the laboratory releases, and decide contaminant, colonizer or pathogen by specimen. Every number links to its source.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <Ring value={overall} size={96} stroke={9} label={`Mastery ${Math.round(overall * 100)}%`} />
+            <div className="text-sm text-muted-foreground"><div className="font-semibold text-foreground">Mastery</div>{right}/{QUESTIONS.length} questions<br />{Object.values(p.cases).filter(Boolean).length}/{CASES.length} cases</div>
+          </div>
         </div>
+      </Card>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {modules.map((module) => (
-            <ModuleCard
-              key={module.route}
-              title={module.title}
-              description={module.description}
-              icon={module.icon}
-              route={module.route}
-            />
-          ))}
-        </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {ORDER.map((pid) => {
+          const pl = PILLARS[pid];
+          return (
+            <Card key={pid} className="min-w-0 p-4">
+              <div className="mb-3 flex items-baseline justify-between gap-4">
+                <h2 className="shrink-0 font-semibold" style={{ color: `hsl(${pl.hue} 60% 42%)` }}>{pl.name}</h2>
+                <span className="text-right text-xs text-muted-foreground">{pl.blurb}</span>
+              </div>
+              <div className="grid grid-cols-1 gap-1">
+                {ms.filter((m) => m.t.pillar === pid).map(({ t, v }) => (
+                  <Link key={t.id} to={`/learn/${t.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${t.hue} 70% 50% / .15)` }}><TopicIcon name={t.icon} className="h-5 w-5" style={{ color: `hsl(${t.hue} 65% 40%)` }} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">{t.name}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{t.oneLiner}</span>
+                    </span>
+                    <Ring value={v} size={34} stroke={4} color={`hsl(${t.hue} 65% 45%)`} label={`${t.name} ${Math.round(v * 100)}%`} />
+                  </Link>
+                ))}
+                {pid === 'bench' && NOTES.map((n) => (
+                  <Link key={n.id} to={`/learn/${n.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${n.hue} 70% 50% / .15)` }}><TopicIcon name={n.icon} className="h-5 w-5" style={{ color: `hsl(${n.hue} 65% 40%)` }} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">{n.name}</span>
+                      <span className="block truncate text-xs text-muted-foreground">Guideline links and the author's notes</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </Card>
+          );
+        })}
       </div>
+
+      <Card className="p-4">
+        <h2 className="mb-3 font-semibold">What changed lately</h2>
+        <ul className="grid gap-2 text-sm md:grid-cols-2">{CHANGED.map((c) => <li key={c} className="flex gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{c}</li>)}</ul>
+        <Link to="/sources" className="mt-3 inline-flex items-center gap-1 text-sm text-primary">Sources and what was checked <ArrowRight className="h-3 w-3" /></Link>
+      </Card>
     </div>
-  )
+  );
 }

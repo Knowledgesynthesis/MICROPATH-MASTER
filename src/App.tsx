@@ -1,71 +1,50 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import { ThemeProvider } from '@/lib/theme'
-import { Header } from '@/components/Layout/Header'
-import { Footer } from '@/components/Layout/Footer'
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Shell } from '@/components/layout/Shell';
+import Home from '@/pages/Home';
 
-// Pages
-import { HomePage } from '@/pages/Home'
-import { FoundationsPage } from '@/pages/modules/Foundations'
-import { GramStainsPage } from '@/pages/modules/GramStains'
-import { PlatesPage } from '@/pages/modules/Plates'
-import { BacteriologyPage } from '@/pages/modules/Bacteriology'
-import { MycobacteriologyPage } from '@/pages/modules/Mycobacteriology'
-import { MycologyPage } from '@/pages/modules/Mycology'
-import { ParasitologyPage } from '@/pages/modules/Parasitology'
-import { VirologyPage } from '@/pages/modules/Virology'
-import { MolecularPage } from '@/pages/modules/Molecular'
-import { ASTPage } from '@/pages/modules/AST'
-import { InfectionControlPage } from '@/pages/modules/InfectionControl'
-import { CasesPage } from '@/pages/modules/Cases'
-import { AssessmentPage } from '@/pages/Assessment'
-import { SettingsPage } from '@/pages/Settings'
+const Learn = lazy(() => import('@/pages/Learn'));
+const LearnTopic = lazy(() => import('@/pages/LearnTopic'));
+const Cases = lazy(() => import('@/pages/Cases'));
+const CasePage = lazy(() => import('@/pages/CasePage'));
+const Practice = lazy(() => import('@/pages/Practice'));
+const Flashcards = lazy(() => import('@/pages/Flashcards'));
+const Formulas = lazy(() => import('@/pages/Formulas'));
+const Sources = lazy(() => import('@/pages/Sources'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
 
-// Interactive Tools
-import { PlateReaderPage } from '@/pages/tools/PlateReader'
-import { GramStainInterpreterPage } from '@/pages/tools/GramStainInterpreter'
-import { ASTAnalyzerPage } from '@/pages/tools/ASTAnalyzer'
-import { ContaminationSorterPage } from '@/pages/tools/ContaminationSorter'
+const OLD: [string, string][] = [
+  ['/foundations', '/learn/bench-flow'], ['/gram', '/learn/gram'], ['/plates', '/learn/media'], ['/bacteria', '/learn/staph'],
+  ['/mycobacteriology', '/learn/mtbc'], ['/mycology', '/learn/yeast'], ['/parasitology', '/learn/stool-para'], ['/virology', '/learn/virus-dx'],
+  ['/molecular', '/learn/nat-methods'], ['/ast', '/learn/ast-methods'], ['/infection-control', '/learn/precautions'],
+  ['/tools/plate-reader', '/learn/colony'], ['/tools/gram-interpreter', '/learn/gram'], ['/tools/ast-analyzer', '/learn/ast-methods'],
+  ['/tools/contamination-sorter', '/learn/blood-cx'], ['/assessment', '/practice'], ['/settings', '/sources'],
+];
 
-function App() {
+export default function App() {
   return (
-    <ThemeProvider>
-      <Router>
-        <div className="flex flex-col min-h-screen">
-          <Header />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-
-              {/* Module Routes */}
-              <Route path="/foundations" element={<FoundationsPage />} />
-              <Route path="/gram" element={<GramStainsPage />} />
-              <Route path="/plates" element={<PlatesPage />} />
-              <Route path="/bacteria" element={<BacteriologyPage />} />
-              <Route path="/mycobacteriology" element={<MycobacteriologyPage />} />
-              <Route path="/mycology" element={<MycologyPage />} />
-              <Route path="/parasitology" element={<ParasitologyPage />} />
-              <Route path="/virology" element={<VirologyPage />} />
-              <Route path="/molecular" element={<MolecularPage />} />
-              <Route path="/ast" element={<ASTPage />} />
-              <Route path="/infection-control" element={<InfectionControlPage />} />
-              <Route path="/cases" element={<CasesPage />} />
-
-              {/* Interactive Tools */}
-              <Route path="/tools/plate-reader" element={<PlateReaderPage />} />
-              <Route path="/tools/gram-interpreter" element={<GramStainInterpreterPage />} />
-              <Route path="/tools/ast-analyzer" element={<ASTAnalyzerPage />} />
-              <Route path="/tools/contamination-sorter" element={<ContaminationSorterPage />} />
-
-              {/* Assessment & Settings */}
-              <Route path="/assessment" element={<AssessmentPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </Router>
-    </ThemeProvider>
-  )
+    <BrowserRouter>
+      <Shell>
+        <Suspense fallback={<div className="py-20 text-center text-muted-foreground">Loading…</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/learn/:id" element={<LearnTopic />} />
+            <Route path="/cases" element={<Cases />} />
+            <Route path="/cases/:id" element={<CasePage />} />
+            <Route path="/practice" element={<Practice />} />
+            <Route path="/flashcards" element={<Flashcards />} />
+            <Route path="/formulas" element={<Formulas />} />
+            <Route path="/sources" element={<Sources />} />
+            {/* links from the first version of the app */}
+            {OLD.flatMap(([from, to]) => [
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />,
+              <Route key={from + '/*'} path={from + '/*'} element={<Navigate to={to} replace />} />,
+            ])}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </Shell>
+    </BrowserRouter>
+  );
 }
-
-export default App
