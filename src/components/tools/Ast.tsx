@@ -71,7 +71,11 @@ function MicPanel() {
   const [skip, setSkip] = useState(false);
   const cfg = PANEL_SETS.find((p) => p.v === set) ?? PANEL_SETS[0];
   const wellCount = 9;
-  const trueMic = DILUTIONS[Math.min(micIdx, DILUTIONS.length - 1)];
+  // each panel starts at its own first well, so hold the chosen MIC inside the row on offer
+  const micLo = cfg.start;
+  const micHi = cfg.start + wellCount - 1;
+  const micSel = Math.min(micHi, Math.max(micLo, micIdx));
+  const trueMic = DILUTIONS[Math.min(micSel, DILUTIONS.length - 1)];
   const read = useMemo(
     () => readPanel(trueMic, cfg.start, wellCount, ino, trailing ? 2 : 0, skip ? 2 : -1),
     [trueMic, cfg.start, ino, trailing, skip],
@@ -84,7 +88,7 @@ function MicPanel() {
     <Frame id="mic-panel" title="MIC panel: read the first clear well" sub="A row of a broth microdilution tray. Set the true MIC, then break the test and see what the read becomes." src={[cfg.src, 'as-eucast-mic']}>
       <div className="grid gap-3 sm:grid-cols-2">
         <Segmented label="Organism and agent" value={set} options={PANEL_SETS.map((p) => ({ v: p.v, l: p.l }))} onChange={(v) => setSet(v)} />
-        <Slider label="True MIC" value={micIdx} min={cfg.start} max={cfg.start + wellCount - 1} onChange={setMicIdx} unit="" hint={`${dilutionLabel(trueMic)} mg/L — the value a perfect test would give`} accent={`hsl(${CAT_HUE[trueCat]} 70% 45%)`} />
+        <Slider label="True MIC" value={micSel} min={micLo} max={micHi} onChange={setMicIdx} unit="" hint={`${dilutionLabel(trueMic)} mg/L — the value a perfect test would give`} accent={`hsl(${CAT_HUE[trueCat]} 70% 45%)`} />
         <Slider label="Inoculum deviation" value={ino} min={-1} max={1} step={0.5} unit=" log10" onChange={setIno} hint="0 = the specified 5 × 10^5 CFU/mL; + is heavier" />
         <div className="grid gap-2">
           <Toggle label="Trailing growth" on={trailing} onChange={setTrailing} hint="Faint growth continuing above the end point" />
