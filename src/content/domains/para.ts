@@ -1,3 +1,450 @@
-import type { Domain } from '../types';
+import type { CaseFile, Domain, Flashcard, Question, Source, Topic } from '../types';
 
-export const DOMAIN: Domain = { sources: [], topics: [], questions: [], flashcards: [], cases: [], notConfirmed: [] };
+const sources: Source[] = [
+  { id: 'pa-dpdx', label: 'CDC DPDx: Laboratory identification of parasites of public health concern', year: 2026, url: 'https://www.cdc.gov/dpdx/' },
+  { id: 'pa-dpdx-stool', label: 'CDC DPDx: Diagnostic procedures, stool specimens (processing, formalin-ethyl acetate concentration, permanent stain)', year: 2026, url: 'https://www.cdc.gov/dpdx/diagnosticprocedures/stool/specimenproc.html' },
+  { id: 'pa-dpdx-blood', label: 'CDC DPDx: Diagnostic procedures, blood specimens (thick and thin films, microfilaria concentration)', year: 2026, url: 'https://www.cdc.gov/dpdx/diagnosticprocedures/blood/specimenproc.html' },
+  { id: 'pa-dpdx-microexam', label: 'CDC DPDx: Diagnostic procedures, blood specimens, microscopic examination and parasite density', year: 2026, url: 'https://www.cdc.gov/dpdx/diagnosticprocedures/blood/microexam.html' },
+  { id: 'pa-dpdx-antigen', label: 'CDC DPDx: Diagnostic procedures, blood specimens, antigen detection (HRP-II, pLDH, aldolase)', year: 2026, url: 'https://www.cdc.gov/dpdx/diagnosticprocedures/blood/antigendetection.html' },
+  { id: 'pa-benchaid-parasitemia', label: 'CDC DPDx bench aid: Parasitemia and the Plasmodium life cycle', year: 2026, url: 'https://www.cdc.gov/dpdx/resources/pdf/benchAids/malaria/Parasitemia_and_LifeCycle.pdf' },
+  { id: 'pa-dpdx-malaria', label: 'CDC DPDx: Malaria (Plasmodium falciparum, vivax, ovale, malariae, knowlesi)', year: 2026, url: 'https://www.cdc.gov/dpdx/malaria/index.html' },
+  { id: 'pa-dpdx-babesia', label: 'CDC DPDx: Babesiosis (Babesia microti, B. divergens)', year: 2026, url: 'https://www.cdc.gov/dpdx/babesiosis/index.html' },
+  { id: 'pa-dpdx-ameba', label: 'CDC DPDx: Amebiasis (Entamoeba histolytica)', year: 2026, url: 'https://www.cdc.gov/dpdx/amebiasis/index.html' },
+  { id: 'pa-dpdx-intameba', label: 'CDC DPDx: Non-pathogenic intestinal amebae (Entamoeba coli, E. hartmanni, Endolimax nana, Iodamoeba buetschlii)', year: 2026, url: 'https://www.cdc.gov/dpdx/intestinalamebae/index.html' },
+  { id: 'pa-dpdx-giardia', label: 'CDC DPDx: Giardiasis (Giardia duodenalis)', year: 2026, url: 'https://www.cdc.gov/dpdx/giardiasis/index.html' },
+  { id: 'pa-dpdx-crypto', label: 'CDC DPDx: Cryptosporidiosis (Cryptosporidium spp.)', year: 2026, url: 'https://www.cdc.gov/dpdx/cryptosporidiosis/index.html' },
+  { id: 'pa-dpdx-cyclospora', label: 'CDC DPDx: Cyclosporiasis (Cyclospora cayetanensis)', year: 2026, url: 'https://www.cdc.gov/dpdx/cyclosporiasis/index.html' },
+  { id: 'pa-dpdx-cystoisospora', label: 'CDC DPDx: Cystoisosporiasis (Cystoisospora belli, formerly Isospora belli)', year: 2026, url: 'https://www.cdc.gov/dpdx/cystoisosporiasis/index.html' },
+  { id: 'pa-dpdx-microsporidia', label: 'CDC DPDx: Microsporidiosis (Enterocytozoon bieneusi, Encephalitozoon spp.)', year: 2026, url: 'https://www.cdc.gov/dpdx/microsporidiosis/index.html' },
+  { id: 'pa-dpdx-blastocystis', label: 'CDC DPDx: Blastocystis sp.', year: 2026, url: 'https://www.cdc.gov/dpdx/blastocystis/index.html' },
+  { id: 'pa-dpdx-dientamoeba', label: 'CDC DPDx: Dientamoeba fragilis', year: 2026, url: 'https://www.cdc.gov/dpdx/dientamoeba/index.html' },
+  { id: 'pa-dpdx-ascaris', label: 'CDC DPDx: Ascariasis (Ascaris lumbricoides)', year: 2026, url: 'https://www.cdc.gov/dpdx/ascariasis/index.html' },
+  { id: 'pa-dpdx-trichuris', label: 'CDC DPDx: Trichuriasis (Trichuris trichiura)', year: 2026, url: 'https://www.cdc.gov/dpdx/trichuriasis/index.html' },
+  { id: 'pa-dpdx-hookworm', label: 'CDC DPDx: Hookworm (Ancylostoma duodenale, Necator americanus)', year: 2026, url: 'https://www.cdc.gov/dpdx/hookworm/index.html' },
+  { id: 'pa-dpdx-enterobius', label: 'CDC DPDx: Enterobiasis (Enterobius vermicularis, pinworm)', year: 2026, url: 'https://www.cdc.gov/dpdx/enterobiasis/index.html' },
+  { id: 'pa-dpdx-strongy', label: 'CDC DPDx: Strongyloidiasis (Strongyloides stercoralis)', year: 2026, url: 'https://www.cdc.gov/dpdx/strongyloidiasis/index.html' },
+  { id: 'pa-dpdx-taenia', label: 'CDC DPDx: Taeniasis (Taenia saginata, T. solium, T. asiatica)', year: 2026, url: 'https://www.cdc.gov/dpdx/taeniasis/index.html' },
+  { id: 'pa-dpdx-hymenolepis', label: 'CDC DPDx: Hymenolepiasis (Hymenolepis nana, H. diminuta)', year: 2026, url: 'https://www.cdc.gov/dpdx/hymenolepiasis/index.html' },
+  { id: 'pa-dpdx-diphyllo', label: 'CDC DPDx: Diphyllobothriasis (Dibothriocephalus latus, formerly Diphyllobothrium latum)', year: 2026, url: 'https://www.cdc.gov/dpdx/diphyllobothriasis/index.html' },
+  { id: 'pa-dpdx-clonorchis', label: 'CDC DPDx: Clonorchiasis (Clonorchis sinensis)', year: 2026, url: 'https://www.cdc.gov/dpdx/clonorchiasis/index.html' },
+  { id: 'pa-dpdx-fasciola', label: 'CDC DPDx: Fascioliasis (Fasciola hepatica, F. gigantica)', year: 2026, url: 'https://www.cdc.gov/dpdx/fascioliasis/index.html' },
+  { id: 'pa-dpdx-schisto', label: 'CDC DPDx: Schistosomiasis (S. mansoni, japonicum, haematobium, mekongi, intercalatum)', year: 2026, url: 'https://www.cdc.gov/dpdx/schistosomiasis/index.html' },
+  { id: 'pa-dpdx-toxo', label: 'CDC DPDx: Toxoplasmosis (Toxoplasma gondii)', year: 2026, url: 'https://www.cdc.gov/dpdx/toxoplasmosis/index.html' },
+  { id: 'pa-dpdx-trichomonas', label: 'CDC DPDx: Trichomoniasis (Trichomonas vaginalis)', year: 2026, url: 'https://www.cdc.gov/dpdx/trichomoniasis/index.html' },
+  { id: 'pa-dpdx-fla', label: 'CDC DPDx: Free-living amebic infections (Naegleria fowleri, Acanthamoeba, Balamuthia mandrillaris)', year: 2026, url: 'https://www.cdc.gov/dpdx/freelivingamebic/index.html' },
+  { id: 'pa-dpdx-filaria', label: 'CDC DPDx: Lymphatic filariasis (Wuchereria bancrofti, Brugia malayi, B. timori)', year: 2026, url: 'https://www.cdc.gov/dpdx/lymphaticfilariasis/index.html' },
+  { id: 'pa-dpdx-loa', label: 'CDC DPDx: Loiasis (Loa loa, African eye worm)', year: 2026, url: 'https://www.cdc.gov/dpdx/loiasis/index.html' },
+  { id: 'pa-dpdx-oncho', label: 'CDC DPDx: Onchocerciasis (Onchocerca volvulus, river blindness)', year: 2026, url: 'https://www.cdc.gov/dpdx/onchocerciasis/index.html' },
+  { id: 'pa-dpdx-leish', label: 'CDC DPDx: Leishmaniasis (Leishmania spp.)', year: 2026, url: 'https://www.cdc.gov/dpdx/leishmaniasis/index.html' },
+  { id: 'pa-dpdx-cysticerc', label: 'CDC DPDx: Cysticercosis (Taenia solium)', year: 2026, url: 'https://www.cdc.gov/dpdx/cysticercosis/index.html' },
+  { id: 'pa-dpdx-echino', label: 'CDC DPDx: Echinococcosis (Echinococcus granulosus, E. multilocularis)', year: 2026, url: 'https://www.cdc.gov/dpdx/echinococcosis/index.html' },
+  { id: 'pa-dpdx-trichinella', label: 'CDC DPDx: Trichinellosis (Trichinella spiralis and related species)', year: 2026, url: 'https://www.cdc.gov/dpdx/trichinellosis/index.html' },
+  { id: 'pa-dpdx-angio', label: 'CDC DPDx: Angiostrongyliasis (Angiostrongylus cantonensis, rat lungworm)', year: 2026, url: 'https://www.cdc.gov/dpdx/angiostrongyliasis_can/index.html' },
+  { id: 'pa-dpdx-tcruzi', label: 'CDC DPDx: American trypanosomiasis (Trypanosoma cruzi, Chagas disease)', year: 2026, url: 'https://www.cdc.gov/dpdx/trypanosomiasisamerican/index.html' },
+  { id: 'pa-dpdx-hat', label: 'CDC DPDx: African trypanosomiasis (Trypanosoma brucei gambiense, T. b. rhodesiense)', year: 2026, url: 'https://www.cdc.gov/dpdx/trypanosomiasisafrican/index.html' },
+  { id: 'pa-cdc-mal-tests', label: 'CDC: Malaria diagnostic tests, guidance for clinicians (United States)', year: 2026, url: 'https://www.cdc.gov/malaria/hcp/diagnosis-testing/malaria-diagnostic-tests.html' },
+  { id: 'pa-cdc-mal-clinical', label: 'CDC: Clinical features of malaria, including United States criteria for severe malaria', year: 2026, url: 'https://www.cdc.gov/malaria/hcp/clinical-features/index.html' },
+  { id: 'pa-cdc-refugee', label: 'CDC: Domestic intestinal parasite guidance for newly arrived refugees', year: 2026, url: 'https://www.cdc.gov/immigrant-refugee-health/hcp/domestic-guidance/intestinal-parasites.html' },
+  { id: 'pa-who-hrp2', label: 'WHO Global Malaria Programme: False-negative RDT results and implications of new reports of P. falciparum histidine-rich protein 2/3 gene deletions', year: 2019, url: 'https://www.who.int/docs/default-source/documents/publications/gmp/false-negative-rdt-results.pdf' },
+  { id: 'pa-hrp2-2022', label: 'Martianez-Vendrell X, Skjefte M, Sikka R, Gupta H. Factors affecting the performance of HRP2-based malaria rapid diagnostic tests. Trop Med Infect Dis 2022;7(10):265', year: 2022, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9611031/' },
+  { id: 'pa-knowlesi-2004', label: 'Jongwutiwes S and others. Naturally acquired Plasmodium knowlesi malaria in human, Thailand. Emerg Infect Dis 2004;10(12):2211-3', year: 2004, url: 'https://wwwnc.cdc.gov/eid/article/10/12/04-0293_article' },
+  { id: 'pa-avidity-2022', label: 'Holec-Gasior L, Solowinska K. IgG avidity test as a tool for discrimination between recent and distant Toxoplasma gondii infection. Antibodies (Basel) 2022;11(3):52', year: 2022, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9397011/' },
+  { id: 'pa-biofire-gi', label: 'BioFire Diagnostics: FilmArray Gastrointestinal Panel, 22 targets, product information sheet', year: 2016, url: 'https://www.biofiredx.com/wp-content/uploads/2016/08/MRKT-PRT-0234-08_FilmArray_Info_Sheet_GI_Panel_STD.pdf', note: 'manufacturer information sheet' },
+];
+
+const topics: Topic[] = [];
+const questions: Question[] = [];
+const flashcards: Flashcard[] = [];
+const cases: CaseFile[] = [];
+const notConfirmed: string[] = [];
+
+export const DOMAIN: Domain = { sources, topics, questions, flashcards, cases, notConfirmed };
+
+/* ═══════════════════ 1. Stool parasites ═══════════════════ */
+topics.push({
+  id: 'stool-para',
+  name: 'Stool parasites',
+  short: 'Stool para',
+  pillar: 'para',
+  hue: 325,
+  icon: 'Bug',
+  oneLiner: 'One stool, one stain and one wet mount answer three different questions. Order the wrong combination and the parasite is still there, unreported.',
+  bigIdeas: [
+    'A stool parasite examination is not one test. The wet mount hunts motility, the concentrate hunts eggs, cysts and larvae, and the permanent stain hunts protozoa. Each misses what the others find.',
+    'Measurement identifies. A 4.2-5.4 µm sphere, a 30-50 µm egg and a 180-380 µm larva are three different reports, and the calibrated ocular micrometer is the instrument that separates them.',
+    'Morphology stops short of a species for Entamoeba. E. histolytica, E. dispar and E. moshkovskii are identical under the microscope, so antigen or molecular testing is what names the pathogen.',
+    'The specimen decides the answer before the microscope does: pinworm from perianal tape, Strongyloides from agar culture or serology, Schistosoma haematobium from urine, and none of them reliably from a single stool.',
+    'A multiplex gastrointestinal panel finds four parasites fast and is blind to every helminth, so a traveller with eosinophilia still needs a concentrated, stained ova and parasite examination.',
+  ],
+  tools: ['op-workflow', 'egg-ruler', 'protozoa-cyst', 'stool-test-picker'],
+  facts: [
+    {
+      title: 'Define the words on the requisition',
+      body: '- Ova and parasite (O&P) examination: the combined direct wet mount, concentration and permanent stain performed on one stool.\n- Trophozoite: the motile, feeding, dividing stage of a protozoan; fragile, dies within minutes to hours in unfixed stool.\n- Cyst: the environmentally resistant walled stage of an amoeba or flagellate, with a species-specific nucleus count.\n- Oocyst: the resistant stage of a coccidian (Cryptosporidium, Cyclospora, Cystoisospora), containing sporozoites.\n- Egg (ovum): the resistant stage of a helminth, identified by size, shell and the presence of an operculum, polar plugs or a spine.\n- Larva: a hatched worm stage; in stool it means Strongyloides until a long buccal canal proves hookworm.',
+      src: ['pa-dpdx', 'pa-dpdx-stool'],
+    },
+    {
+      title: 'Three stages of the examination, three different yields',
+      body: 'Direct wet mount on fresh stool detects motile trophozoites and is the only step that shows motility. Formalin-ethyl acetate sedimentation concentrates eggs, cysts, oocysts and larvae from a volume of stool the wet mount cannot cover. The permanent stain (trichrome, or iron haematoxylin) is the step that resolves amoeba nuclei and finds Dientamoeba, which concentration destroys.',
+      src: ['pa-dpdx-stool', 'pa-dpdx-dientamoeba'],
+    },
+    {
+      title: 'Formalin-ethyl acetate concentration, exact conditions',
+      body: 'Strain 5 mL of fecal suspension through gauze, bring to 15 mL with saline or 10% formalin, centrifuge at 500 x g for 10 min. Decant, add 10 mL of 10% formalin and 4 mL of ethyl acetate, shake, spin again. Ring and discard the debris plug, decant, and resuspend the sediment in a few drops of 10% formalin for the wet mount.',
+      src: ['pa-dpdx-stool'],
+    },
+    {
+      title: 'Fixatives, and what each one allows',
+      body: '- 10% formalin: preserves eggs, larvae, cysts and oocysts; compatible with concentration; protozoan nuclear detail is lost, so it does not support trichrome.\n- Polyvinyl alcohol (PVA) and its mercury-free zinc or copper substitutes: for the permanent stain. PVA smears are heat-fixed on a 60 degrees C slide warmer for 5 min, or air dried, then trichrome stained or stored.\n- Sodium acetate-acetic acid-formalin (SAF) and merthiolate-iodine-formalin (MIF): single-vial fixatives compatible with the formalin-ethyl acetate method.\nNo fixative preserves motility: only fresh stool does.',
+      src: ['pa-dpdx-stool'],
+      varies: true,
+    },
+    {
+      title: 'How many specimens, how far apart',
+      body: 'Shedding is intermittent, so one stool is not a negative result. CDC refugee screening guidance asks for two or more separate concentrated O&P specimens collected 12 to 24 h apart. Many laboratories keep the older three-specimen convention over up to 10 days; either way, the point is that a single specimen under-calls. For Strongyloides, more than six specimens may be needed to exclude infection, which is why serology and agar plate culture replace repeat stools.',
+      src: ['pa-cdc-refugee', 'pa-dpdx-strongy'],
+      varies: true,
+    },
+    {
+      title: 'What the laboratory cannot examine, and the inpatient rule',
+      body: 'Barium, mineral oil, bismuth, antidiarrhoeals and recent antimicrobials obscure or clear parasites from stool; the specimen is deferred rather than reported. A patient already in hospital more than three days who develops diarrhoea is tested for Clostridioides difficile, not for parasites, because community-acquired parasitic diarrhoea almost never begins on the ward. Most laboratories enforce this as a rejection rule.',
+      src: ['pa-dpdx-stool'],
+      varies: true,
+    },
+    {
+      title: 'The extra stains the coccidia and microsporidia need',
+      body: 'Trichrome stains neither the coccidia nor the microsporidia usefully. Modified acid-fast stains Cryptosporidium, Cyclospora and Cystoisospora oocysts bright red against a blue-green background; Cyclospora takes it variably. Chromotrope-based modified trichrome stains microsporidian spores bright pinkish red with a darker equatorial band, and Quick-Hot Gram chromotrope stains them dark violet. Each must be ordered or triggered by a reflex rule; a routine O&P does not include them.',
+      src: ['pa-dpdx-crypto', 'pa-dpdx-cyclospora', 'pa-dpdx-cystoisospora', 'pa-dpdx-microsporidia'],
+    },
+    {
+      title: 'Measurements that name the coccidia',
+      body: '- Cryptosporidium spp.: 4.2-5.4 µm, rounded, 4 sporozoites, already sporulated when shed, so stool is directly infectious.\n- Cyclospora cayetanensis: 7.5-10 µm, spherical, unsporulated when shed, so it needs days to weeks at 22-32 degrees C to become infectious; autofluoresces under ultraviolet light.\n- Cystoisospora belli: 25-30 µm, ellipsoidal, immature with one sporoblast when shed, mature with 2 sporocysts of 4 sporozoites; also autofluoresces.\nThe size order 5, 9, 27 µm settles most of these cases before any other feature.',
+      src: ['pa-dpdx-crypto', 'pa-dpdx-cyclospora', 'pa-dpdx-cystoisospora'],
+    },
+    {
+      title: 'Giardia duodenalis: the name and the better test',
+      body: 'The accepted name is Giardia duodenalis; G. lamblia and G. intestinalis are synonyms still printed on reports. The cyst is oval to ellipsoid, 8-19 µm (average 10-14 µm), with 4 nuclei when mature and 2 when immature; the trophozoite is pear-shaped, 10-20 µm long, with the falling-leaf motility seen only on a fresh wet mount. Stool O&P has low sensitivity for Giardia and stool antigen testing is preferred.',
+      src: ['pa-dpdx-giardia', 'pa-cdc-refugee'],
+    },
+    {
+      title: 'Entamoeba: where morphology stops',
+      body: 'E. histolytica trophozoites are usually 15-20 µm (range 10-60 µm) with one nucleus, a central karyosome and fine, uniformly distributed peripheral chromatin; cysts are usually 12-15 µm with 4 nuclei when mature. E. histolytica, E. dispar and E. moshkovskii are not distinguishable on morphology, so a cyst seen in stool is reported as the E. histolytica/E. dispar complex and antigen or PCR decides whether a pathogen is present.',
+      src: ['pa-dpdx-ameba', 'pa-cdc-refugee'],
+      updated: 'Updated 2025',
+    },
+    {
+      title: 'Erythrophagocytosis is suggestive, not pathognomonic',
+      body: 'Ingested erythrocytes inside an amoebic trophozoite are classically associated with E. histolytica but may rarely occur with E. dispar, so CDC states plainly that this is not a reliable criterion by which to distinguish these species. The finding earns an urgent telephone call and a reflex antigen or molecular test; it does not earn the word "histolytica" on the report by itself.',
+      src: ['pa-dpdx-ameba'],
+      updated: 'Updated 2025',
+    },
+    {
+      title: 'The commensals you must be able to dismiss',
+      body: '- Entamoeba coli cyst 10-35 µm, 8 nuclei (up to 16 or more), coarse irregular peripheral chromatin, eccentric karyosome, pointed chromatoid bodies.\n- Entamoeba hartmanni cyst 5-10 µm, 4 nuclei: a small-print E. histolytica look-alike separated by size alone.\n- Endolimax nana cyst 5-10 µm, 4 nuclei with large central karyosomes and no peripheral chromatin.\n- Iodamoeba buetschlii cyst 5-20 µm, one nucleus with a large eccentric karyosome and a glycogen vacuole that stains reddish-brown with iodine.\nE. histolytica chromatoid bodies have rounded ends; those of E. coli are usually pointed.',
+      src: ['pa-dpdx-intameba', 'pa-dpdx-ameba'],
+    },
+    {
+      title: 'Helminth eggs by the micrometer',
+      body: '- Ascaris lumbricoides fertile 45-75 µm, thick shell with a bile-stained mammillated coat (decorticated when absent); unfertilized up to 90 µm with a thinner shell.\n- Trichuris trichiura 50-55 x 20-25 µm, barrel-shaped with a polar plug at each end.\n- Hookworm 60-75 x 35-40 µm, thin-shelled and colourless; Ancylostoma and Necator are indistinguishable.\n- Enterobius vermicularis 50-60 x 20-30 µm, flattened on one side.\n- Taenia spp. 30-35 µm, radially striated, six-hooked oncosphere, species indistinguishable.\n- Hymenolepis nana 30-50 µm with 4-8 polar filaments; H. diminuta 70-85 x 60-80 µm with none.\n- Diphyllobothriid 55-75 x 40-50 µm, inconspicuous operculum and a faint abopercular knob.\n- Clonorchis sinensis 27-35 x 11-20 µm, operculum on visible shoulders plus an abopercular knob.\n- Fasciola 130-150 x 60-90 µm, operculated, reported as Fasciola/Fasciolopsis.\n- Schistosoma mansoni 114-180 x 45-70 µm, lateral spine, stool; S. haematobium 110-170 x 40-70 µm, terminal spine, urine; S. japonicum 70-100 x 55-64 µm, small spine, stool.',
+      src: ['pa-dpdx-ascaris', 'pa-dpdx-trichuris', 'pa-dpdx-hookworm', 'pa-dpdx-enterobius', 'pa-dpdx-taenia', 'pa-dpdx-hymenolepis', 'pa-dpdx-diphyllo', 'pa-dpdx-clonorchis', 'pa-dpdx-fasciola', 'pa-dpdx-schisto'],
+    },
+    {
+      title: 'Two larvae, one discriminator',
+      body: 'Strongyloides stercoralis first-stage larva is 180-380 µm with a SHORT buccal canal and a prominent genital primordium. Hookworm rhabditiform larva is 250-300 x 15-20 µm with a LONG buccal canal and an inconspicuous genital primordium, and appears in stool only when processing was delayed long enough for eggs to hatch. Koga agar plate culture is the most sensitive stool method for Strongyloides, and the CDC filariform-antigen enzyme immunoassay has 96% sensitivity and 98% specificity but does not separate past from current infection.',
+      src: ['pa-dpdx-strongy', 'pa-dpdx-hookworm'],
+    },
+    {
+      title: 'What a multiplex gastrointestinal panel covers, and what it cannot',
+      body: 'The FilmArray gastrointestinal panel runs 22 targets on stool in Cary-Blair in about one hour. Its only parasite targets are Cryptosporidium, Cyclospora cayetanensis, Entamoeba histolytica and Giardia. It reports no helminth egg or larva, no Strongyloides, no Cystoisospora, no microsporidia, no Blastocystis and no Dientamoeba. A returning traveller with eosinophilia, a transplant candidate and a child with a suspected worm all still need a concentrated, stained examination.',
+      src: ['pa-biofire-gi', 'pa-cdc-refugee'],
+      updated: 'Updated 2025',
+    },
+  ],
+  traps: [
+    'Reporting "Entamoeba histolytica" from morphology alone: E. dispar and E. moshkovskii are identical, and most microscopic "histolytica" in a non-endemic laboratory is E. dispar.',
+    'Calling ingested red cells pathognomonic for E. histolytica. CDC says they may rarely occur with E. dispar and are not a reliable criterion.',
+    'Accepting one stool as a negative ova and parasite examination; shedding is intermittent and CDC guidance asks for two or more specimens 12 to 24 h apart.',
+    'Looking for pinworm eggs in stool. The specimen is cellulose tape or an adhesive paddle pressed to the perianal skin in the morning, before defecation and washing.',
+    'Using stool microscopy to exclude Strongyloides. It lacks sensitivity, more than six specimens may be needed, and the next step is agar plate culture or serology.',
+    'Running only a multiplex gastrointestinal panel on a traveller with eosinophilia: it carries four parasite targets and no helminth at all.',
+    'Expecting trichrome to show Cryptosporidium, Cyclospora or microsporidia; each needs its own modified acid-fast or chromotrope stain, ordered deliberately.',
+    'Reporting Fasciola eggs in a patient who has just eaten infected liver. That is pseudofascioliasis: have the patient avoid liver for several days and repeat the stool.',
+    'Calling Dientamoeba absent after a concentration procedure, which destroys the trophozoite; only a permanent stain finds it.',
+    'Confusing a hookworm rhabditiform larva with Strongyloides: the long buccal canal and inconspicuous genital primordium belong to hookworm, and its presence means the specimen sat too long.',
+  ],
+});
+
+questions.push(
+  {
+    id: 'stool-para-1', topic: 'stool-para',
+    stem: 'A 31-year-old returns from Ghana with 3 weeks of loose stools. The permanent trichrome stain shows amoebic trophozoites 18 µm across, one nucleus with a central karyosome and fine peripheral chromatin, and two of them contain ingested erythrocytes. What should the report say?',
+    choices: [
+      'Entamoeba histolytica, pathogenic species confirmed',
+      'Entamoeba coli trophozoites, a commensal',
+      'Entamoeba histolytica/E. dispar complex; antigen or PCR to follow',
+      'Insufficient material; request a repeat specimen',
+      'Entamoeba hartmanni, below the size cut-off',
+    ],
+    answer: 2,
+    why: 'E. histolytica, E. dispar and E. moshkovskii are not distinguishable on morphology, so the complex is reported and an antigen or molecular test decides whether a pathogen is present. Ingested erythrocytes are classically associated with E. histolytica but CDC states they may rarely occur with E. dispar, so they do not confirm the species. E. coli has 8-nucleate cysts and pointed chromatoid bodies, and E. hartmanni is excluded by the 18 µm size.',
+    src: ['pa-dpdx-ameba', 'pa-cdc-refugee'],
+  },
+  {
+    id: 'stool-para-2', topic: 'stool-para',
+    stem: 'A 4-year-old in day care has 10 days of watery stools. Modified acid-fast staining shows bright red spheres measuring 4 to 5 µm against a blue-green background. Which organism is this, and what does the size tell you?',
+    choices: [
+      'Cryptosporidium, at 4.2-5.4 µm the smallest of the coccidian oocysts',
+      'Cyclospora cayetanensis, which measures 7.5-10 µm',
+      'Cystoisospora belli, which measures 25-30 µm',
+      'Giardia duodenalis cyst, which measures 8-19 µm',
+      'A microsporidian spore, which measures 0.8-1.4 µm',
+    ],
+    answer: 0,
+    why: 'Cryptosporidium oocysts are 4.2-5.4 µm and stain bright red with modified acid-fast against a blue-green background. Cyclospora at 7.5-10 µm is roughly twice the diameter and stains variably, and Cystoisospora at 25-30 µm is five times the size and ellipsoidal. Giardia cysts are not acid-fast, and microsporidian spores need a chromotrope stain and are far smaller.',
+    src: ['pa-dpdx-crypto', 'pa-dpdx-cyclospora', 'pa-dpdx-cystoisospora'],
+  },
+  {
+    id: 'stool-para-3', topic: 'stool-para',
+    stem: 'A 6-year-old has nocturnal perianal itching. The parents ask for a stool ova and parasite examination. What is the correct specimen?',
+    choices: [
+      'Three stools in 10% formalin, collected on alternate days',
+      'A single fresh stool examined within 30 min for motility',
+      'A rectal swab placed in polyvinyl alcohol fixative',
+      'Cellulose tape or an adhesive paddle pressed to the perianal skin in the morning',
+      'A stool after an osmotic laxative to raise the egg yield',
+    ],
+    answer: 3,
+    why: 'Enterobius eggs are deposited on the perianal skin, so the specimen is cellulose tape or an adhesive paddle applied in the morning, before defecation and washing; eggs are found in stool only infrequently. Formalin-fixed stool series and fresh motility mounts are the right specimens for other parasites but will usually miss pinworm, and a laxative does not move eggs from skin into stool.',
+    src: ['pa-dpdx-enterobius'],
+  },
+  {
+    id: 'stool-para-4', topic: 'stool-para',
+    stem: 'Stool concentrate from a 28-year-old shows an egg 52 µm long and 23 µm wide, barrel-shaped, thick-shelled, with a refractile plug at each end. Which organism is it?',
+    choices: [
+      'Hookworm, 60-75 x 35-40 µm and thin-shelled',
+      'Trichuris trichiura, 50-55 x 20-25 µm with polar plugs',
+      'Clonorchis sinensis, 27-35 x 11-20 µm and operculate',
+      'Ascaris lumbricoides, fertile egg 45-75 µm and mammillated',
+      'Hymenolepis nana, 30-50 µm with polar filaments',
+    ],
+    answer: 1,
+    why: 'A barrel shape with a plug at each end and dimensions of 50-55 x 20-25 µm is Trichuris trichiura, and 52 x 23 µm lands inside that range. Hookworm eggs are larger, thin-shelled and unplugged; Clonorchis is half as long with an operculum on shoulders; Ascaris is rounded and mammillated, not barrel-shaped; Hymenolepis nana has polar filaments and no plugs.',
+    src: ['pa-dpdx-trichuris', 'pa-dpdx-hookworm', 'pa-dpdx-clonorchis'],
+  },
+  {
+    id: 'stool-para-5', topic: 'stool-para',
+    stem: 'A multiplex gastrointestinal panel is negative in a 45-year-old with 8 weeks of diarrhoea after 6 months in rural Cambodia and an eosinophil count of 1,900/µL. What is the next laboratory step?',
+    choices: [
+      'Repeat the multiplex panel on a second stool',
+      'Report the negative panel and stop parasite testing',
+      'Send stool for bacterial culture only',
+      'Order Clostridioides difficile toxin testing',
+      'Concentrated, permanently stained ova and parasite examination plus Strongyloides serology',
+    ],
+    answer: 4,
+    why: 'The panel carries only four parasite targets, Cryptosporidium, Cyclospora, Entamoeba histolytica and Giardia, and detects no helminth at all, so a negative result does not address eosinophilia in a returning traveller. A concentrated stained examination finds helminth eggs and larvae, and Strongyloides serology is needed because stool microscopy lacks sensitivity for that worm. Repeating the same panel adds nothing, and C. difficile testing belongs to the hospitalised patient.',
+    src: ['pa-biofire-gi', 'pa-cdc-refugee', 'pa-dpdx-strongy'],
+  },
+  {
+    id: 'stool-para-6', topic: 'stool-para',
+    stem: 'Which single step of the stool examination finds Dientamoeba fragilis?',
+    choices: [
+      'The permanent trichrome stain',
+      'The formalin-ethyl acetate concentrate',
+      'The direct saline wet mount',
+      'The modified acid-fast stain',
+      'The modified trichrome (chromotrope) stain',
+    ],
+    answer: 0,
+    why: 'Dientamoeba is almost always present only as a pale-staining binucleate trophozoite with a fragmented karyosome, and it is not usually detectable after stool concentration, so the permanent trichrome stain is the step that finds it. Modified acid-fast is for the coccidia and chromotrope for microsporidia, and the wet mount rarely resolves its nuclei.',
+    src: ['pa-dpdx-dientamoeba'],
+  },
+  {
+    id: 'stool-para-7', topic: 'stool-para',
+    stem: 'Stool from a patient with abdominal pain shows larvae 300 µm long with a long buccal canal and an inconspicuous genital primordium. The specimen reached the laboratory 2 days after collection. What is the best interpretation?',
+    choices: [
+      'Strongyloides stercoralis hyperinfection; alert the team at once',
+      'Trichostrongylus larvae, a soil contaminant of the container',
+      'Hookworm larvae hatched in a delayed specimen; look for the eggs',
+      'Free-living nematode contamination from tap water',
+      'Angiostrongylus cantonensis larvae in stool',
+    ],
+    answer: 2,
+    why: 'A long buccal canal and an inconspicuous genital primordium identify a hookworm rhabditiform larva, which appears in stool only when the specimen sat long enough for eggs to hatch. Strongyloides larvae are 180-380 µm with a short buccal canal and a prominent genital primordium, so the reverse pattern excludes it. Angiostrongylus larvae are only rarely found and not in stool, and the described anatomy is too specific for contamination.',
+    src: ['pa-dpdx-hookworm', 'pa-dpdx-strongy', 'pa-dpdx-angio'],
+  },
+  {
+    id: 'stool-para-8', topic: 'stool-para',
+    stem: 'Why are freshly passed Cryptosporidium oocysts infectious while freshly passed Cyclospora oocysts are not?',
+    choices: [
+      'Cryptosporidium is acid-fast and Cyclospora is not',
+      'Cyclospora has a thinner wall that fails in the stomach',
+      'Cryptosporidium oocysts are smaller and pass the pylorus intact',
+      'Cryptosporidium is shed already sporulated with 4 sporozoites; Cyclospora is shed unsporulated',
+      'Cyclospora requires an intermediate host before it can infect',
+    ],
+    answer: 3,
+    why: 'Cryptosporidium oocysts leave the host already sporulated with 4 sporozoites, so stool is directly infectious and person-to-person and nursery spread follow. Cyclospora oocysts are unsporulated when passed and need days to weeks at 22-32 degrees C before they become infective, which is why outbreaks trace to contaminated produce and water rather than direct contact. Both stain with modified acid-fast, and neither has an intermediate host.',
+    src: ['pa-dpdx-crypto', 'pa-dpdx-cyclospora'],
+  },
+  {
+    id: 'stool-para-9', topic: 'stool-para',
+    stem: 'A stool specimen arrives in 10% formalin with a request for trichrome staining of suspected amoebae. What should the laboratory do?',
+    choices: [
+      'Stain the formalin-fixed sediment and report the nuclear detail',
+      'Request a specimen in polyvinyl alcohol or an equivalent permanent-stain fixative',
+      'Perform a direct wet mount for motility instead',
+      'Add polyvinyl alcohol to the formalin vial and stain',
+      'Heat-fix the formalin sediment at 60 degrees C and stain',
+    ],
+    answer: 1,
+    why: 'Formalin preserves eggs, larvae, cysts and oocysts for concentration but does not preserve the protozoan nuclear detail trichrome depends on, so the permanent stain needs a specimen in PVA or a mercury-free substitute. Motility is already lost in a fixed specimen, so a wet mount cannot replace the stain, and adding fixative to a fixed vial or heat-fixing the formalin sediment does not restore nuclear morphology.',
+    src: ['pa-dpdx-stool'],
+  },
+);
+
+flashcards.push(
+  { id: 'fc-stool-para-1', topic: 'stool-para', front: 'The three parts of an ova and parasite examination, and what each finds', back: 'Direct wet mount for motile trophozoites; formalin-ethyl acetate concentration for eggs, cysts, oocysts and larvae; permanent trichrome stain for protozoan nuclear detail and Dientamoeba.' },
+  { id: 'fc-stool-para-2', topic: 'stool-para', front: 'Why "Entamoeba histolytica" cannot be reported from microscopy', back: 'E. histolytica, E. dispar and E. moshkovskii are morphologically identical. Report the E. histolytica/E. dispar complex and add stool antigen or PCR.' },
+  { id: 'fc-stool-para-3', topic: 'stool-para', front: 'Does erythrophagocytosis prove E. histolytica?', back: 'No. It is classically associated with E. histolytica but may rarely occur with E. dispar, so CDC calls it an unreliable criterion for distinguishing the species.' },
+  { id: 'fc-stool-para-4', topic: 'stool-para', front: 'Coccidian oocyst sizes in µm', back: 'Cryptosporidium 4.2-5.4 (sporulated when shed); Cyclospora cayetanensis 7.5-10 (unsporulated, autofluoresces); Cystoisospora belli 25-30 ellipsoidal (autofluoresces).' },
+  { id: 'fc-stool-para-5', topic: 'stool-para', front: 'Giardia duodenalis cyst: size and nuclei', back: '8-19 µm, average 10-14 µm, oval to ellipsoid; 4 nuclei when mature, 2 when immature. Trophozoite 10-20 µm, pear-shaped. Stool antigen beats O&P.' },
+  { id: 'fc-stool-para-6', topic: 'stool-para', front: 'Entamoeba coli cyst versus E. histolytica/dispar cyst', back: 'E. coli 10-35 µm, 8 nuclei (to 16+), coarse irregular peripheral chromatin, pointed chromatoid bodies. E. histolytica/dispar 12-15 µm, 4 nuclei, fine even chromatin, rounded chromatoid bodies.' },
+  { id: 'fc-stool-para-7', topic: 'stool-para', front: 'Strongyloides L1 versus hookworm rhabditiform larva', back: 'Strongyloides 180-380 µm, SHORT buccal canal, prominent genital primordium. Hookworm 250-300 µm, LONG buccal canal, inconspicuous primordium, and only in a delayed specimen.' },
+  { id: 'fc-stool-para-8', topic: 'stool-para', front: 'The three Schistosoma eggs by spine and specimen', back: 'S. mansoni 114-180 x 45-70 µm, lateral spine, stool. S. haematobium 110-170 x 40-70 µm, terminal spine, urine. S. japonicum 70-100 x 55-64 µm, small inconspicuous spine, stool.' },
+  { id: 'fc-stool-para-9', topic: 'stool-para', front: 'Pinworm specimen', back: 'Cellulose tape or an adhesive paddle on the perianal skin, in the morning before defecation and washing. Egg 50-60 x 20-30 µm, flattened on one side. Stool misses it.' },
+  { id: 'fc-stool-para-10', topic: 'stool-para', front: 'Parasite targets on a multiplex gastrointestinal panel', back: 'Cryptosporidium, Cyclospora cayetanensis, Entamoeba histolytica, Giardia. No helminth, no Strongyloides, no Cystoisospora, no microsporidia, no Blastocystis, no Dientamoeba.' },
+  { id: 'fc-stool-para-11', topic: 'stool-para', front: 'Which Taenia feature gives the species?', back: 'Not the egg: all Taenia eggs are 30-35 µm, radially striated and identical. Count primary lateral uterine branches on a proglottid: T. saginata 12-30, T. solium 7-13.' },
+  { id: 'fc-stool-para-12', topic: 'stool-para', front: 'Pseudofascioliasis', back: 'Fasciola eggs appear in stool after eating infected liver without any infection. Have the patient avoid liver for several days and repeat the stool examination.' },
+);
+
+cases.push(
+  {
+    id: 'case-stool-para-1', topic: 'stool-para',
+    title: 'The 7-year-old back from Mexico',
+    setting: 'A 7-year-old returns from 4 weeks with family in rural Mexico with 3 weeks of loose stools streaked with blood, cramping and weight loss of 1.8 kg. Haemoglobin 10.4 g/dL, eosinophils 240/µL. The clinician sends one stool in 10% formalin.',
+    steps: [
+      {
+        prompt: 'The requisition reads "O&P x1". What do you tell the ward before the specimen is processed?',
+        data: [
+          { label: 'Specimens received', value: '1 (10% formalin)', flag: 'low' },
+          { label: 'Eosinophils', value: '240/µL (normal)' },
+          { label: 'Blood in stool', value: 'Present', flag: 'high' },
+        ],
+        choices: [
+          { text: 'One formalin specimen is enough; process and report', feedback: 'Shedding is intermittent and a single specimen under-calls. Formalin also blocks the permanent stain that amoebic dysentery needs.' },
+          { text: 'Ask for a second specimen 12 to 24 h apart and one in a permanent-stain fixative', correct: true, feedback: 'Right. CDC guidance asks for two or more concentrated specimens 12 to 24 h apart, and bloody diarrhoea needs trichrome, which formalin cannot support.' },
+          { text: 'Cancel parasite testing and send a multiplex panel alone', feedback: 'The panel would find Entamoeba histolytica if present, but it carries no helminth target and this child needs the microscopy as well.' },
+          { text: 'Request a stool after a barium study for better recovery', feedback: 'Barium obscures parasites; specimens are deferred after barium rather than collected.' },
+        ],
+      },
+      {
+        prompt: 'A fresh specimen and a PVA specimen arrive. The trichrome stain shows amoebic trophozoites 17 µm across with one nucleus, a central karyosome and fine even peripheral chromatin; one contains ingested red cells. What goes on the report?',
+        data: [
+          { label: 'Trophozoite size', value: '17 µm' },
+          { label: 'Nuclei', value: '1, central karyosome' },
+          { label: 'Ingested erythrocytes', value: 'Seen in one trophozoite', flag: 'high' },
+        ],
+        choices: [
+          { text: 'Entamoeba histolytica confirmed by erythrophagocytosis', feedback: 'Ingested red cells may rarely occur with E. dispar; CDC calls them an unreliable species criterion.' },
+          { text: 'Entamoeba coli, a commensal', feedback: 'E. coli cysts carry 8 nuclei and its chromatoid bodies are pointed; the fine even chromatin and single central karyosome here fit the histolytica/dispar complex.' },
+          { text: 'E. histolytica/E. dispar complex, trophozoites with ingested erythrocytes; reflex antigen or PCR', correct: true, feedback: 'Correct. The morphology names the complex, the erythrophagocytosis raises concern enough to telephone, and antigen or molecular testing names the pathogen.' },
+          { text: 'Entamoeba hartmanni given the small size', feedback: 'E. hartmanni cysts are 5-10 µm; a 17 µm trophozoite is well above that range.' },
+        ],
+      },
+      {
+        prompt: 'Stool Entamoeba histolytica antigen is positive. The child now has right upper quadrant pain and a tender liver edge. What does the laboratory advise about confirming a liver abscess?',
+        data: [
+          { label: 'Stool E. histolytica antigen', value: 'Positive', flag: 'high' },
+          { label: 'Alanine aminotransferase', value: '78 U/L', flag: 'high' },
+          { label: 'Right upper quadrant tenderness', value: 'Present', flag: 'high' },
+        ],
+        choices: [
+          { text: 'Aspirate the lesion for microscopy; amoebae are readily seen in the pus', feedback: 'Amoebae sit in the advancing rim, not in the necrotic centre, so aspirate microscopy is usually negative and is not the test of choice.' },
+          { text: 'Imaging plus serology, with aspiration reserved for a diagnostic or therapeutic indication', correct: true, feedback: 'Right. Serology is strongly positive in invasive amoebiasis and imaging shows the lesion; aspirate microscopy rarely shows the organism.' },
+          { text: 'Repeat the stool antigen weekly as a test of cure', feedback: 'Antigen clearance is not a validated cure endpoint and does nothing to establish the liver lesion.' },
+          { text: 'Blood culture for Entamoeba', feedback: 'Entamoeba does not grow in blood culture bottles.' },
+        ],
+      },
+      {
+        prompt: 'The next week an identical specimen from a sibling shows 4-nucleate cysts 13 µm across, with no trophozoites and no blood. Stool antigen is negative. What does the report say?',
+        data: [
+          { label: 'Cyst size', value: '13 µm' },
+          { label: 'Nuclei', value: '4 (mature)' },
+          { label: 'Stool E. histolytica antigen', value: 'Negative' },
+        ],
+        choices: [
+          { text: 'Entamoeba histolytica carrier; treat as the index case', feedback: 'A negative antigen in a well child with cysts alone points away from the pathogen; the morphology cannot name histolytica.' },
+          { text: 'Giardia duodenalis cysts', feedback: 'Giardia cysts are oval to ellipsoid, 8-19 µm, and would be recognised by shape and internal structures rather than by amoebic nuclei.' },
+          { text: 'Cysts of the E. histolytica/E. dispar complex with a negative antigen, most consistent with E. dispar', correct: true, feedback: 'Correct. Non-pathogenic E. dispar is the commonest cause of microscopic "histolytica" cysts, and the negative antigen supports it. Say so plainly so nobody is treated for a commensal.' },
+          { text: 'Endolimax nana, a commensal', feedback: 'Endolimax nana cysts are 5-10 µm with large central karyosomes and no peripheral chromatin.' },
+        ],
+      },
+    ],
+    takeaway: 'Microscopy names the Entamoeba complex; antigen or PCR names the pathogen. The same picture in two siblings ended as invasive E. histolytica in one and a commensal E. dispar in the other, and only the second test told them apart.',
+    src: ['pa-dpdx-ameba', 'pa-cdc-refugee', 'pa-dpdx-intameba'],
+  },
+  {
+    id: 'case-stool-para-2', topic: 'stool-para',
+    title: 'Before the steroids start',
+    setting: 'A 56-year-old who emigrated from the Philippines 22 years ago has newly diagnosed membranous nephropathy. High-dose prednisone is planned for next week. Eosinophils 820/µL. The renal team asks the laboratory which parasite tests to send.',
+    steps: [
+      {
+        prompt: 'Which organism must be excluded before high-dose corticosteroids, and why?',
+        data: [
+          { label: 'Eosinophils', value: '820/µL', flag: 'high' },
+          { label: 'Years since leaving endemic area', value: '22' },
+          { label: 'Planned immunosuppression', value: 'High-dose prednisone', flag: 'high' },
+        ],
+        choices: [
+          { text: 'Strongyloides stercoralis, whose autoinfection cycle can persist for decades and turn into hyperinfection on steroids', correct: true, feedback: 'Right. Hyperinfection is most frequently associated with high-dose corticosteroids, and untreated mortality can approach 90%.' },
+          { text: 'Giardia duodenalis, which flares with immunosuppression', feedback: 'Giardia can be troublesome in immunodeficiency but does not disseminate or carry that mortality.' },
+          { text: 'Entamoeba histolytica, which reactivates as a liver abscess', feedback: 'Invasive amoebiasis is not a classic steroid-reactivation syndrome and does not justify universal pre-treatment screening.' },
+          { text: 'Enterobius vermicularis, which spreads in institutions', feedback: 'Pinworm is a nuisance infection and does not disseminate under immunosuppression.' },
+        ],
+      },
+      {
+        prompt: 'The team sends one stool for ova and parasite examination; it is negative. What do you tell them?',
+        data: [
+          { label: 'Stool O&P', value: 'Negative x1' },
+          { label: 'Eosinophils', value: '820/µL', flag: 'high' },
+        ],
+        choices: [
+          { text: 'A negative stool excludes strongyloidiasis; proceed with steroids', feedback: 'CDC states plainly that stool O&P lacks sensitivity for Strongyloides and must not be used to rule it out.' },
+          { text: 'Send Strongyloides serology; stool microscopy cannot exclude it and more than six specimens may be needed', correct: true, feedback: 'Correct. The CDC filariform-antigen enzyme immunoassay has 96% sensitivity and 98% specificity, far better than repeat stools.' },
+          { text: 'Repeat the stool twice more and accept three negatives', feedback: 'Even three negatives fall short; the guidance notes more than six specimens may be needed to reliably exclude infection.' },
+          { text: 'Order a multiplex gastrointestinal panel', feedback: 'Strongyloides is not a target on the panel, so a negative result says nothing about it.' },
+        ],
+      },
+      {
+        prompt: 'Serology is positive. The team asks whether that proves current infection. What is the correct answer, and what does the laboratory offer next?',
+        data: [
+          { label: 'Strongyloides IgG (filariform antigen EIA)', value: 'Positive', flag: 'high' },
+          { label: 'Stool O&P', value: 'Negative x1' },
+        ],
+        choices: [
+          { text: 'It proves active infection; no further testing is needed', feedback: 'Serology does not distinguish past from current infection, so a positive result is an alert rather than a confirmation.' },
+          { text: 'It is a false positive at this remove from exposure; ignore it', feedback: 'Autoinfection lets Strongyloides persist for decades, so distance from exposure is no reason to dismiss a positive result.' },
+          { text: 'It does not separate past from current infection; offer Koga agar plate culture, the most sensitive stool method', correct: true, feedback: 'Right. CDC calls agar plate culture the most sensitive coprological method, and the positive serology is enough to act on before steroids regardless.' },
+          { text: 'Repeat the serology in 3 months to see the titre fall', feedback: 'Waiting 3 months is not an option when immunosuppression starts next week, and serial titres are not a validated endpoint here.' },
+        ],
+      },
+      {
+        prompt: 'Agar plate culture shows furrowed tracks of bacterial growth radiating from the fecal inoculum after 48 h, with larvae at the advancing edge. What goes in the report and who is called?',
+        data: [
+          { label: 'Agar plate culture at 48 h', value: 'Serpiginous tracks with motile larvae', flag: 'high' },
+          { label: 'Larval buccal canal', value: 'Short' },
+          { label: 'Genital primordium', value: 'Prominent' },
+        ],
+        choices: [
+          { text: 'Hookworm larvae; no urgency', feedback: 'A short buccal canal and prominent genital primordium are Strongyloides; hookworm shows the reverse pattern.' },
+          { text: 'Strongyloides stercoralis larvae detected; telephone the renal and infectious diseases teams before immunosuppression begins', correct: true, feedback: 'Correct. The morphology is diagnostic and the result must reach the prescriber before steroids start, because hyperinfection carries up to 90% mortality untreated.' },
+          { text: 'Free-living nematodes from the agar; discard', feedback: 'The tracks are made by larvae carrying bacteria across the plate, and the described anatomy identifies the species.' },
+          { text: 'Report as "larvae seen" without species, and wait for the routine report', feedback: 'The anatomy supports a species call, and routine reporting loses the only window to act before immunosuppression.' },
+        ],
+      },
+    ],
+    takeaway: 'In anyone from an endemic area facing corticosteroids, Strongyloides is a serology question, not a stool question. Negative microscopy means nothing here; a positive antibody plus agar plate culture is what stops a fatal hyperinfection.',
+    src: ['pa-dpdx-strongy', 'pa-cdc-refugee', 'pa-dpdx-hookworm'],
+  },
+);

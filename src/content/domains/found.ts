@@ -1,3 +1,157 @@
-import type { Domain } from '../types';
+import type { CaseFile, Domain, Flashcard, Question, Source, Topic } from '../types';
 
-export const DOMAIN: Domain = { sources: [], topics: [], questions: [], flashcards: [], cases: [], notConfirmed: [] };
+/* ═════════════════════════════ sources ═════════════════════════════ */
+
+const SOURCES: Source[] = [
+  { id: 'fo-smi-b41', label: 'UK Standards for Microbiology Investigations B 41 issue 8.8: investigation of urine', year: 2025, url: 'https://www.rcpath.org/resourceLibrary/uk-smi-b-41i88-investigation-of-urine-december-2025pdf.html' },
+  { id: 'fo-smi-b57', label: 'UK Standards for Microbiology Investigations B 57 issue 3.5: investigation of bronchoalveolar lavage, sputum and associated specimens', year: 2019, url: 'https://www.rcpath.org/resourceLibrary/uk-smi-b-57i3-5-investigation-of-bronchoalveolar-lavage-sputum-and-associated-specimens-may-2019pdf.html' },
+  { id: 'fo-smi-b27', label: 'UK Standards for Microbiology Investigations B 27 issue 6.2: investigation of cerebrospinal fluid', year: 2025, url: 'https://www.rcpath.org/asset/004F2DC9-81CB-4AA9-B26F2DFCE68A9921' },
+  { id: 'fo-smi-b14', label: 'UK Standards for Microbiology Investigations B 14 issue 6.3: investigation of pus and exudates', year: 2025, url: 'https://www.rcpath.org/asset/E2148C4A-AF12-4864-8E2918759C69D35B' },
+  { id: 'fo-smi-b26', label: 'UK Standards for Microbiology Investigations B 26 issue 6.3: investigation of fluids from normally sterile sites', year: 2025, url: 'https://www.rcpath.org/resourceLibrary/uk-smi-b-26i6-3-investigation-of-fluids-from-normally-sterile-sites---october-2025-pdf.html' },
+  { id: 'fo-asm-idsa-2018', label: 'Miller JM and others. A guide to utilization of the microbiology laboratory for diagnostic testing of infectious diseases: 2018 update by the Infectious Diseases Society of America and the American Society for Microbiology. Clin Infect Dis 2018;67:813-16', year: 2018, url: 'https://academic.oup.com/cid/article/67/6/813/5088024', note: 'executive summary and Table 1 readable; the specimen-by-specimen sections are not' },
+  { id: 'fo-martin-1978', label: 'Martin RS, Sumarah RK, Robart EM. Assessment of expectorated sputum for bacteriological analysis based on polymorphs and squamous epithelial cells: six-month study. J Clin Microbiol 1978;8:635-7', year: 1978, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC275316', note: 'abstract only; the combined cut-off table was not readable' },
+  { id: 'fo-nikolic-2017', label: 'Nikolic D and others. Implementation of a clinical decision support tool for stool cultures and parasitological studies in hospitalized patients. J Clin Microbiol 2017;55:3350-4', year: 2017, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5703801' },
+  { id: 'fo-cdc-bc-collect', label: 'Centers for Disease Control and Prevention. Preventing adult blood culture contamination: collect the specimen', year: 2025, url: 'https://www.cdc.gov/lab-quality/php/preventing-adult-blood-culture-contamination/collect.html' },
+  { id: 'fo-kellogg-2000', label: 'Kellogg JA and others. Frequency of low-level bacteremia in children from birth to fifteen years of age. J Clin Microbiol 2000;38:2181-5', year: 2000, url: 'https://journals.asm.org/doi/10.1128/jcm.38.6.2181-2185.2000' },
+  { id: 'fo-jhcc-bcvol', label: 'Johns Hopkins Children Center. Blood culture collection recommendations by weight', year: 2023, url: 'https://hopkinsmedicine.org/-/media/johns-hopkins-childrens-center/documents/_documents/jhcc-blood-culture-recommendations.pdf', note: 'institutional protocol, not a guideline' },
+  { id: 'fo-vumc-bcvol', label: 'Vanderbilt Children Hospital. Weight-based blood culture volumes', year: 2023, url: 'https://pediatrics.vumc.org/sites/default/files/weight%20based%20blood%20culture%20flyer.pdf', note: 'institutional teaching material' },
+  { id: 'fo-jazbec-2026', label: 'Jazbec J and others. Blood sampling for research purposes in children: a practical guide to volume limits and minimisation strategies. Eur J Pediatr 2026', year: 2026, url: 'https://doi.org/10.1007/s00431-026-07583-1' },
+  { id: 'fo-cps-uti-2026', label: 'Canadian Paediatric Society. Management of urinary tract infections in children 1 month to 5 years old: position statement', year: 2026, url: 'https://cps.ca/en/documents/position/management-urinary-tract-infections' },
+  { id: 'fo-vumc-uti-2026', label: 'Vanderbilt Children Hospital. Urinary tract infection practice guideline', year: 2026, url: 'https://www.vumc.org/childrens-quality-safety/sites/default/files/public_files/Urinary-Tract-Infection-Practice-Guideline_06.2026.pdf', note: 'institutional pathway' },
+  { id: 'fo-alderhey-sap', label: 'Alder Hey Children NHS Foundation Trust. Laboratory medicine specimen acceptance policy version 2.0', year: 2024, url: 'https://alderhey.nhs.uk/wp-content/uploads/2024/12/Laboratory-Medicine-Specimen-Acceptance-Policy.pdf', note: 'institutional policy, used for the structure of acceptance and rejection rules' },
+  { id: 'fo-carraro-2007', label: 'Carraro P, Plebani M. Errors in a stat laboratory: types and frequencies 10 years later. Clin Chem 2007;53:1338-42', year: 2007, url: 'https://pubmed.ncbi.nlm.nih.gov/17525103/', note: 'abstract only' },
+  { id: 'fo-idsa-diarrhea-2017', label: 'Shane AL and others. 2017 Infectious Diseases Society of America clinical practice guidelines for the diagnosis and management of infectious diarrhea. Clin Infect Dis 2017;65:e45-80', year: 2017, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5850553' },
+  { id: 'fo-lefebvre-2015', label: 'Lefebvre C, Renaud C, Chartrand C. Time to positivity of blood cultures in infants 0 to 90 days old: is 36 hours enough? Paediatr Child Health 2015;20:e36', year: 2015, url: 'https://doi.org/10.1093/pch/20.5.e36', note: 'abstract only' },
+  { id: 'fo-peri-2022', label: 'Peri AM and others. Performance of the BioFire blood culture identification 2 panel: a systematic review and meta-analysis. BMC Infect Dis 2022;22:794', year: 2022, url: 'https://doi.org/10.1186/s12879-022-07772-x' },
+  { id: 'fo-cfr-1256', label: 'Code of Federal Regulations, 42 CFR 493.1256: standard, control procedures (CLIA)', year: 2026, url: 'https://ecfr.io/Title-42/se42.5.493_11256' },
+  { id: 'fo-cfr-1261', label: 'Code of Federal Regulations, 42 CFR 493.1261: standard, bacteriology (CLIA quality control)', year: 2026, url: 'https://www.law.cornell.edu/cfr/text/42/493.1261' },
+  { id: 'fo-cfr-1291', label: 'Code of Federal Regulations, 42 CFR 493.1291: standard, test report (CLIA, including immediate alert values)', year: 2026, url: 'https://ecfr.io/Title-42/se42.5.493_11291' },
+  { id: 'fo-cfr-823', label: 'Code of Federal Regulations, 42 CFR 493.823: standard, bacteriology proficiency testing (CLIA)', year: 2026, url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-493/subpart-H/subject-group-ECFRd2d2bd8eaa3acaf' },
+  { id: 'fo-eucast-qc15', label: 'European Committee on Antimicrobial Susceptibility Testing. Routine and extended internal quality control for MIC determination and disk diffusion, version 15.0, valid from 2025-01-01', year: 2025, url: 'https://www.eucast.org/fileadmin/src/media/PDFs/EUCAST_files/QC/v_15.0_EUCAST_QC_tables_routine_and_extended_QC.pdf' },
+  { id: 'fo-eucast-bp161', label: 'European Committee on Antimicrobial Susceptibility Testing. Clinical breakpoint tables version 16.1', year: 2026, url: 'https://www.eucast.org/fileadmin/eucast/pdf/breakpoints/v_16.1_Breakpoint_Tables.pdf' },
+  { id: 'fo-eqasia-qc', label: 'Kostyanev T. Quality control of antimicrobial susceptibility testing. EQAsia webinar, Technical University of Denmark, 27 February 2024', year: 2024, url: 'https://antimicrobialresistance.dk/CustomerData/Files/Folders/9-eqasia/490_quality-control-of-ast.pdf', note: 'teaching slide deck; the CLSI text itself is copyrighted and was not reproduced' },
+  { id: 'fo-cdc-autoclave', label: 'Centers for Disease Control and Prevention. General considerations for biological indicators in autoclave use, version 1', year: 2026, url: 'https://cdc.gov/safe-labs/media/pdfs/2026/01/Gen-Considerations-Autoclave-Use_Webpage-final.pdf' },
+  { id: 'fo-cdc-bsc-2000', label: 'US Department of Health and Human Services, CDC and NIH. Primary containment for biohazards: selection, installation and use of biological safety cabinets, 2nd edition', year: 2000, url: 'https://extranet.who.int/hslp/who-hslp-download/package/501/material/158' },
+  { id: 'fo-cdc-mmwr-2012', label: 'Miller JM and others. Guidelines for safe work practices in human and animal medical diagnostic laboratories. MMWR Surveill Summ 2012;61(Suppl)', year: 2012, url: 'https://www.cdc.gov/mmwr/preview/mmwrhtml/su6101a1.htm' },
+  { id: 'fo-cdc-bmbl', label: 'Centers for Disease Control and Prevention. Biosafety in microbiological and biomedical laboratories (BMBL), 6th edition', year: 2026, url: 'https://www.cdc.gov/labs/BMBL.html', note: 'landing page read; the biosafety-level criteria are in the linked PDF' },
+  { id: 'fo-cdc-reach-2025', label: 'Cornish NE. BMBL 6th edition updates: clinical laboratory biosafety recommendations. CDC Division of Laboratory Systems, 27 August 2025', year: 2025, url: 'https://reach.cdc.gov/sites/default/files/2025-11/08272025-slide-deck-bmbl-508.pdf' },
+];
+
+/* ═════════════════════════════ topic 1: specimens ═════════════════════════════ */
+
+const T_SPECIMENS: Topic = {
+  id: 'specimens',
+  name: 'Specimen collection and transport',
+  short: 'Specimens',
+  pillar: 'bench',
+  hue: 205,
+  icon: 'FlaskConical',
+  oneLiner: 'The result is decided before the plate is poured: the right site, the right volume, the right container, inside the right time.',
+  bigIdeas: [
+    'The laboratory can only answer the question the specimen asks. A superficial swab of an open wound asks "what is growing on this surface?", not "what is infecting this tissue?".',
+    'Volume is the single strongest lever on blood culture yield, and in children the volume that is safe is a fixed share of a small circulating volume, so it has to be calculated, not guessed.',
+    'Every specimen carries a clock and a temperature. Cerebrospinal fluid must never wait in a fridge; urine without preservative must not wait at all.',
+    'Rejecting a bad specimen protects the patient. Processing it and reporting a contaminant starts antibiotics that were never needed.',
+    'Some specimens cannot be taken again. For those the laboratory processes with a caveat on the report rather than rejecting.',
+    'Most wrong microbiology results are made before the specimen reaches the bench: 61.9% of confirmed laboratory errors in one audit were pre-analytical.',
+  ],
+  tools: ['specimen-picker', 'blood-volume', 'sputum-quality', 'reject-engine'],
+  facts: [
+    {
+      title: 'Specimen, isolate, microbiota: what the words mean',
+      body: '- **Specimen**: the material taken from the patient (blood, urine, pus, tissue, a swab of a site).\n- **Isolate**: a pure culture of one organism recovered from that specimen; identification and susceptibility are done on the isolate, never on the specimen.\n- **Normal microbiota** (older term: normal flora): the organisms that live at a site without causing disease. Skin, mouth, upper airway, bowel, vagina and distal urethra all carry them.\n- **Contaminant**: an organism in the culture that came from the microbiota or the environment rather than from the infection.\n- **Colonisation**: an organism living at a site with no tissue response; the culture cannot tell colonisation from infection, only the site and the clinical picture can.',
+      src: ['fo-asm-idsa-2018'],
+    },
+    {
+      title: 'Sterile site against non-sterile site',
+      body: 'A normally sterile site (blood, cerebrospinal fluid, joint, pleural, pericardial and peritoneal fluid, deep tissue, bone) has no resident organisms, so any growth is reported and any growth may matter. A non-sterile site (sputum, throat, superficial wound, stool, voided urine, skin) always grows something, so the laboratory has to decide which growth to report. That one distinction sets the medium, the quantification and the report wording for everything that follows.',
+      src: ['fo-smi-b26', 'fo-asm-idsa-2018'],
+    },
+    {
+      title: 'Qualitative, semiquantitative and quantitative culture',
+      body: '- **Qualitative**: grown or not grown. Used where any growth counts, as in cerebrospinal fluid.\n- **Semiquantitative**: growth graded by the quadrant it reaches on a streaked plate, reported as scanty, light, moderate or heavy. Used for swabs and most respiratory specimens.\n- **Quantitative**: a measured volume is plated with a calibrated loop and the count is reported in CFU/mL. Used for urine, bronchoalveolar lavage and protected brush specimens, where the number separates infection from colonisation.\nOnly a quantitative culture can be read against a threshold. Asking for a threshold on a swab is asking a question the method cannot answer.',
+      src: ['fo-smi-b41', 'fo-smi-b57'],
+    },
+    {
+      title: 'What the request form has to carry',
+      body: 'Site and side, the exact collection date and time, the clinical question, whether antibiotics have already been given and which, and the patient identifiers that let the result be matched back. A specimen that fails the minimum identifiers is declined and a repeat requested. Without the collection time the laboratory cannot apply its own transport rules; without the clinical question it plates a default set of media and may not look for the organism that was suspected.',
+      src: ['fo-alderhey-sap', 'fo-asm-idsa-2018'],
+    },
+    {
+      title: 'Tissue and aspirate beat a swab, every time',
+      body: 'A swab holds about **0.05 mL** of material and collects whatever is on the surface it touched. Tissue, aspirate and fluid are the specimens of choice, especially from surgery. Pus is preferred to a swab; where only a swab is available it must be well soaked in pus, not wiped across intact skin or slough. Where a swab is unavoidable, a flocked swab releases more of what it collected than a wound-fibre swab.',
+      src: ['fo-asm-idsa-2018', 'fo-smi-b14'],
+    },
+    {
+      title: 'Blood culture volume in adults',
+      body: 'Collect **10 mL into each bottle**, for 20 mL in each set and 20-30 mL per set overall; the CDC gives 40-60 mL as the optimal total volume for diagnosing bacteraemia, which is two to four sets in 24 h. Each set comes from its own fresh venipuncture, the skin is disinfected with an alcohol-containing preparation and the rubber septum of each bottle is wiped with 70% isopropyl alcohol. It is the **volume collected, not the timing of the draws**, that is most critical.',
+      src: ['fo-cdc-bc-collect'],
+      updated: 'Updated 2025',
+    },
+    {
+      title: 'Blood culture volume in children is a share of a small circulation',
+      body: 'Paediatric bacteraemia is low level: of 121 septic episodes with a countable load, 73 (60.3%) were at 10 CFU/mL or below and 28 (23.1%) at 1 CFU/mL or below, and 59% of episodes had at least one falsely negative bottle. Reliable detection needed up to **4-4.5% of total blood volume**. Total blood volume is about 100 mL/kg in neonates and 80-90 mL/kg in older infants and children. Volumes by weight band, with the maximum share they cost: 1 kg or less 2.0 mL (4%); 1.1-2 kg 4.5 mL (4.5%); 2.1-12.7 kg 6.0 mL (3%); 12.8-36.3 kg 23 mL (2.9%); above 36.3 kg 60 mL (2.8%).',
+      src: ['fo-kellogg-2000', 'fo-jazbec-2026'],
+    },
+    {
+      title: 'Underfilling a bottle is the commonest way to miss a bacteraemia',
+      body: 'Drawing 2-6 mL rather than under 2 mL was associated with a sixfold rise in yield, and adding an anaerobic bottle raised recovery of pathogens such as Streptococcus pneumoniae by 30%. The printed fill line on an adult bottle does not tell you the volume for a child: use the weight table, not the label. Local paediatric protocols put 1 mL in one bottle in the neonatal unit, 2 mL under 8 kg, 5 mL at 8-13 kg, and above 13 kg one aerobic and one anaerobic bottle per venipuncture.',
+      src: ['fo-vumc-bcvol', 'fo-jhcc-bcvol'],
+      varies: true,
+    },
+    {
+      title: 'Urine: the collection method is part of the result',
+      body: '- **Suprapubic aspirate**: any colony count of a single uropathogen is significant.\n- **Catheter specimen**: 5 x 10^4 CFU/mL or more of a single uropathogen is the paediatric diagnostic count; one institutional pathway calls above 50 000 CFU/mL definite and above 10 000 CFU/mL possible. Never taken from the drainage bag.\n- **Clean catch or midstream**: 10^5 CFU/mL or more; the same pathway calls above 100 000 CFU/mL definite and above 50 000 CFU/mL possible.\n- **Bag urine**: inappropriate for culture. A negative bag urine can exclude infection; a positive one cannot diagnose it, because the perineal microbiota grows in the bag.\nPolymicrobial growth, even of uropathogens, usually means contamination.',
+      src: ['fo-cps-uti-2026', 'fo-vumc-uti-2026'],
+      varies: true,
+      updated: 'Updated 2026',
+    },
+    {
+      title: 'Urine: the clock and the preservative',
+      body: 'Transport and process **within 4 h** unless boric acid is used. Boric acid raises the permissible transport time to **96 h**. Where processing is delayed up to 48 h, refrigeration at 4 °C is essential. A boric acid container must be filled to the marked line: the inhibitory effect learners are warned about comes from **underfilling**, which leaves the preservative too concentrated. Boric acid samples are unsuitable for virology. US teaching commonly quotes 2 h at room temperature or 24 h refrigerated; the numbers differ by guideline, the principle does not.',
+      src: ['fo-smi-b41', 'fo-asm-idsa-2018'],
+      varies: true,
+      updated: 'Updated 2025',
+    },
+    {
+      title: 'Sputum quality is judged before the culture is read',
+      body: 'A Gram film of the specimen is read at x100. A specimen with a ratio **below 2:1 white cells to squamous epithelial cells** may be rejected as salivary before homogenisation. The report wording is "Poor quality specimen/salivary specimen received. Please repeat if clinically indicated", and the rejection is phoned to the ward or clinician immediately. Specimens from patients who are **immunocompromised, neutropenic or intubated are not rejected on quality**. The quantitative study behind screening found that polymorphs alone over-rejected valid specimens and that fewer than 10 squamous cells per field marked an acceptable specimen.',
+      src: ['fo-smi-b57', 'fo-martin-1978'],
+    },
+    {
+      title: 'Cerebrospinal fluid: volume, tube order, and never the fridge',
+      body: 'Collect sequentially into three or more numbered containers. The **first and last go to microbiology**, the second to protein, and the fluoride glucose tube is filled last. Ideally at least **1 mL in each of tubes 1 and 3** for microscopy in an adult, and at least 10 mL where mycobacteria are sought; smaller volumes may be pooled. Collection to microscopy and culture within a maximum of **2 h**. **CSF is not refrigerated** until microscopy and bacterial culture are done, because the fastidious organisms that cause meningitis die in the cold; it may be refrigerated afterwards for further work.',
+      src: ['fo-smi-b27'],
+      updated: 'Updated 2025',
+    },
+    {
+      title: 'Stool: the medium, and the three-day rule',
+      body: 'Stool for bacterial culture goes into Cary-Blair or an equivalent transport medium; stool for ova and parasites goes into a parasite preservative, and a formalin-fixed specimen can never be cultured. Test for Salmonella, Shigella, Campylobacter, Yersinia, Clostridioides difficile and Shiga toxin-producing Escherichia coli when diarrhoea comes with fever, blood or mucus, severe cramping or sepsis, and take blood cultures in infants under 3 months. **The three-day rule**: stool culture and parasitological examination are of minimal to no value after 3 days of hospitalisation. In one audit, ova-and-parasite examinations sent after day 3 were positive in 1 of 129 (0.78%) and none of 106 overridden stool cultures was positive. Keep an exception for age 65 or over, neutropenia and HIV infection.',
+      src: ['fo-nikolic-2017', 'fo-idsa-diarrhea-2017'],
+    },
+    {
+      title: 'Anaerobes punish delay',
+      body: 'Recovery of anaerobes in particular is compromised when transport is delayed. Send pus or tissue in a sealed leak-proof container rather than a swab, fill the container so there is little air above the specimen, and get it to the bench without a wait. Where processing must be delayed, refrigeration is preferable to the bench top for most specimens, but not for anaerobes, cerebrospinal fluid or any specimen going for fastidious organisms. Selective anaerobe agar is held **5 days** and read at 40 h or more and at 5 days; where actinomycosis is suspected a plate is held **10 days**.',
+      src: ['fo-smi-b14'],
+    },
+    {
+      title: 'Rejection, and the specimen that cannot be rejected',
+      body: 'Rejected outright: no or mismatched patient identifiers, several patients\u2019 specimens in one bag, leaking or externally contaminated containers, formalin-fixed material for culture, a dry swab, and a container whose preservative is wrong for the test. Accepted with a comment: late or wrongly transported specimens that meet every other requirement, and specimens of insufficient volume, with a note on each test that could not be done. **Irreplaceable or clinically critical specimens** (cerebrospinal fluid, bone marrow, fluid from an invasive procedure, post-mortem material, a sterile-site culture taken after antibiotics have started) are processed with a report comment saying the specimen did not meet criteria and should be interpreted with caution, because the risk of no result is greater than the risk of a flawed one.',
+      src: ['fo-alderhey-sap'],
+    },
+    {
+      title: 'Pre-analytical error is where microbiology goes wrong',
+      body: 'Of 160 confirmed errors in a clinical laboratory audit of 51 746 analyses, **61.9% were pre-analytical**, 15% analytical and 23.1% post-analytical. Nothing the bench does afterwards recovers a specimen taken from the wrong site, in the wrong container, at the wrong time. This is why the collection step, not the identification step, is where a learner has most to gain.',
+      src: ['fo-carraro-2007'],
+    },
+  ],
+  traps: [
+    'Calling a bag urine positive. A positive bag urine has to be confirmed by catheter or suprapubic aspirate before anyone treats it.',
+    'Sending cerebrospinal fluid to the fridge "until the morning". The organisms that matter most do not survive it.',
+    'Reading a colony count off a swab culture. Only a measured volume plated with a calibrated loop gives CFU/mL.',
+    'Rejecting a poor-quality sputum from a neutropenic or intubated patient. The quality rule has named exemptions.',
+    'Filling a paediatric blood culture bottle to the printed line. The line was drawn for adult volumes; the weight table sets the volume.',
+    'Treating "no growth" from a specimen collected after antibiotics as proof that there is no infection. The report should say when antibiotics were already given.',
+    'Repeating a stool culture on hospital day 6 for diarrhoea that started on day 5. The three-day rule exists because the answer is almost always Clostridioides difficile or a drug.',
+  ],
+};
