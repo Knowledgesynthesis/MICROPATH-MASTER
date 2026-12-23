@@ -26,7 +26,7 @@ export default function Home() {
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <h1 className="text-3xl font-bold tracking-tight">MicroPath Master</h1>
-            <p className="mt-2 max-w-xl text-muted-foreground">Clinical microbiology from the specimen to the report.</p>
+            <p className="mt-2 max-w-xl text-muted-foreground">Clinical microbiology from the specimen to the report: stain a mixed smear and watch the cell walls decide, read plates drawn to scale with a ruler and a light, walk the identification trees from catalase to MALDI, grade acid-fast smears, measure eggs and read a malaria film, follow a yeast or a mould to its species, read MIC panels and zone diameters against named breakpoints, name the resistance mechanism behind a pattern, build the report the laboratory releases, and decide contaminant, colonizer or pathogen by specimen. Every number links to its source.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>
