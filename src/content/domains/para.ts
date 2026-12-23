@@ -50,6 +50,11 @@ const sources: Source[] = [
   { id: 'pa-knowlesi-2004', label: 'Jongwutiwes S and others. Naturally acquired Plasmodium knowlesi malaria in human, Thailand. Emerg Infect Dis 2004;10(12):2211-3', year: 2004, url: 'https://wwwnc.cdc.gov/eid/article/10/12/04-0293_article' },
   { id: 'pa-avidity-2022', label: 'Holec-Gasior L, Solowinska K. IgG avidity test as a tool for discrimination between recent and distant Toxoplasma gondii infection. Antibodies (Basel) 2022;11(3):52', year: 2022, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9397011/' },
   { id: 'pa-biofire-gi', label: 'BioFire Diagnostics: FilmArray Gastrointestinal Panel, 22 targets, product information sheet', year: 2016, url: 'https://www.biofiredx.com/wp-content/uploads/2016/08/MRKT-PRT-0234-08_FilmArray_Info_Sheet_GI_Panel_STD.pdf', note: 'manufacturer information sheet' },
+  { id: 'pa-cdc-babesia', label: 'CDC: Clinical care of babesiosis (smear monitoring, exchange transfusion, duration of treatment)', year: 2026, url: 'https://www.cdc.gov/babesiosis/hcp/clinical-care/' },
+  { id: 'pa-cdc-trich', label: 'CDC Sexually Transmitted Infections Treatment Guidelines: Trichomoniasis, diagnostic considerations', year: 2021, url: 'https://www.cdc.gov/std/treatment-guidelines/trichomoniasis.htm' },
+  { id: 'pa-cdc-anaplasma', label: 'CDC: Clinical testing and diagnosis for anaplasmosis (morulae, PCR, paired IFA serology)', year: 2026, url: 'https://www.cdc.gov/anaplasmosis/hcp/diagnosis-testing/index.html' },
+  { id: 'pa-dpdx-stoolcoll', label: 'CDC DPDx: Diagnostic procedures, stool specimens, specimen collection (number of specimens, interfering substances)', year: 2026, url: 'https://www.cdc.gov/dpdx/diagnosticprocedures/stool/specimencoll.html' },
+  { id: 'pa-dpdx-dirofilaria', label: 'CDC DPDx: Dirofilariasis (Dirofilaria immitis, D. repens)', year: 2026, url: 'https://www.cdc.gov/dpdx/dirofilariasis/index.html' },
 ];
 
 const topics: Topic[] = [];
@@ -101,14 +106,14 @@ topics.push({
     },
     {
       title: 'How many specimens, how far apart',
-      body: 'Shedding is intermittent, so one stool is not a negative result. CDC refugee screening guidance asks for two or more separate concentrated O&P specimens collected 12 to 24 h apart. Many laboratories keep the older three-specimen convention over up to 10 days; either way, the point is that a single specimen under-calls. For Strongyloides, more than six specimens may be needed to exclude infection, which is why serology and agar plate culture replace repeat stools.',
-      src: ['pa-cdc-refugee', 'pa-dpdx-strongy'],
+      body: 'Shedding is intermittent, so one stool is not a negative result, and the two current CDC numbers differ.\n- DPDx collection guidance: if possible, three specimens passed at intervals of 2 to 3 days.\n- Refugee screening guidance: two or more separate concentrated specimens collected 12 to 24 h apart.\nEither way, a single specimen under-calls. For Strongyloides, more than six specimens may be needed to exclude infection, which is why serology and agar plate culture replace repeat stools.',
+      src: ['pa-dpdx-stoolcoll', 'pa-cdc-refugee', 'pa-dpdx-strongy'],
       varies: true,
     },
     {
       title: 'What the laboratory cannot examine, and the inpatient rule',
-      body: 'Barium, mineral oil, bismuth, antidiarrhoeals and recent antimicrobials obscure or clear parasites from stool; the specimen is deferred rather than reported. A patient already in hospital more than three days who develops diarrhoea is tested for Clostridioides difficile, not for parasites, because community-acquired parasitic diarrhoea almost never begins on the ward. Most laboratories enforce this as a rejection rule.',
-      src: ['pa-dpdx-stool'],
+      body: 'Some specimens cannot be examined at all, and the waiting period is part of the collection rule.\n- Barium or bismuth: 7 to 10 days are needed for the effects to clear.\n- Antimicrobial agents: 2 to 3 weeks.\n- Mineral oil and other oily materials make a specimen unsatisfactory; no clearance period is given.\n- No urine, water, soil or other material may get into the container.\nSeparately, most laboratories apply a 3-day rule as local practice rather than CDC guidance: a patient in hospital more than 3 days who develops diarrhoea is tested for Clostridioides difficile instead, because community-acquired parasitic diarrhoea almost never begins on the ward.',
+      src: ['pa-dpdx-stoolcoll'],
       varies: true,
     },
     {
@@ -156,7 +161,7 @@ topics.push({
     {
       title: 'What a multiplex gastrointestinal panel covers, and what it cannot',
       body: 'The FilmArray gastrointestinal panel runs 22 targets on stool in Cary-Blair in about one hour. Its only parasite targets are Cryptosporidium, Cyclospora cayetanensis, Entamoeba histolytica and Giardia. It reports no helminth egg or larva, no Strongyloides, no Cystoisospora, no microsporidia, no Blastocystis and no Dientamoeba. A returning traveller with eosinophilia, a transplant candidate and a child with a suspected worm all still need a concentrated, stained examination.',
-      src: ['pa-biofire-gi', 'pa-cdc-refugee'],
+      src: ['pa-biofire-gi', 'pa-cdc-refugee', 'pa-dpdx-blastocystis'],
       updated: 'Updated 2025',
     },
   ],
@@ -179,7 +184,7 @@ questions.push(
     id: 'stool-para-1', topic: 'stool-para',
     stem: 'A 31-year-old returns from Ghana with 3 weeks of loose stools. The permanent trichrome stain shows amoebic trophozoites 18 µm across, one nucleus with a central karyosome and fine peripheral chromatin, and two of them contain ingested erythrocytes. What should the report say?',
     choices: [
-      'Entamoeba histolytica, pathogenic species confirmed',
+      'Entamoeba histolytica, the pathogenic species, confirmed by the ingested erythrocytes',
       'Entamoeba coli trophozoites, a commensal',
       'Entamoeba histolytica/E. dispar complex; antigen or PCR to follow',
       'Insufficient material; request a repeat specimen',
@@ -195,7 +200,7 @@ questions.push(
     choices: [
       'Cryptosporidium, at 4.2-5.4 µm the smallest of the coccidian oocysts',
       'Cyclospora cayetanensis, which measures 7.5-10 µm',
-      'Cystoisospora belli, which measures 25-30 µm',
+      'Cystoisospora belli, the largest of the coccidia, which measures 25-30 µm and autofluoresces',
       'Giardia duodenalis cyst, which measures 8-19 µm',
       'A microsporidian spore, which measures 0.8-1.4 µm',
     ],
@@ -207,7 +212,7 @@ questions.push(
     id: 'stool-para-3', topic: 'stool-para',
     stem: 'A 6-year-old has nocturnal perianal itching. The parents ask for a stool ova and parasite examination. What is the correct specimen?',
     choices: [
-      'Three stools in 10% formalin, collected on alternate days',
+      'Three stools in 10% formalin collected on alternate days, concentrated by formalin-ethyl acetate',
       'A single fresh stool examined within 30 min for motility',
       'A rectal swab placed in polyvinyl alcohol fixative',
       'Cellulose tape or an adhesive paddle pressed to the perianal skin in the morning',
@@ -236,7 +241,7 @@ questions.push(
     stem: 'A multiplex gastrointestinal panel is negative in a 45-year-old with 8 weeks of diarrhoea after 6 months in rural Cambodia and an eosinophil count of 1,900/µL. What is the next laboratory step?',
     choices: [
       'Repeat the multiplex panel on a second stool',
-      'Report the negative panel and stop parasite testing',
+      'Report the negative panel and stop parasite testing, since its four parasite targets cover the differential',
       'Send stool for bacterial culture only',
       'Order Clostridioides difficile toxin testing',
       'Concentrated, permanently stained ova and parasite examination plus Strongyloides serology',
@@ -264,7 +269,7 @@ questions.push(
     stem: 'Stool from a patient with abdominal pain shows larvae 300 µm long with a long buccal canal and an inconspicuous genital primordium. The specimen reached the laboratory 2 days after collection. What is the best interpretation?',
     choices: [
       'Strongyloides stercoralis hyperinfection; alert the team at once',
-      'Trichostrongylus larvae, a soil contaminant of the container',
+      'Trichostrongylus larvae, a soil contaminant introduced with the collection container itself',
       'Hookworm larvae hatched in a delayed specimen; look for the eggs',
       'Free-living nematode contamination from tap water',
       'Angiostrongylus cantonensis larvae in stool',
@@ -279,7 +284,7 @@ questions.push(
     choices: [
       'Cryptosporidium is acid-fast and Cyclospora is not',
       'Cyclospora has a thinner wall that fails in the stomach',
-      'Cryptosporidium oocysts are smaller and pass the pylorus intact',
+      'Cryptosporidium oocysts are smaller and survive gastric acid, so they pass the pylorus intact and reinfect',
       'Cryptosporidium is shed already sporulated with 4 sporozoites; Cyclospora is shed unsporulated',
       'Cyclospora requires an intermediate host before it can infect',
     ],
@@ -291,7 +296,7 @@ questions.push(
     id: 'stool-para-9', topic: 'stool-para',
     stem: 'A stool specimen arrives in 10% formalin with a request for trichrome staining of suspected amoebae. What should the laboratory do?',
     choices: [
-      'Stain the formalin-fixed sediment and report the nuclear detail',
+      'Stain the formalin-fixed sediment with trichrome and report whatever nuclear detail survives fixation',
       'Request a specimen in polyvinyl alcohol or an equivalent permanent-stain fixative',
       'Perform a direct wet mount for motility instead',
       'Add polyvinyl alcohol to the formalin vial and stain',
@@ -334,7 +339,7 @@ cases.push(
         choices: [
           { text: 'One formalin specimen is enough; process and report', feedback: 'Shedding is intermittent and a single specimen under-calls. Formalin also blocks the permanent stain that amoebic dysentery needs.' },
           { text: 'Ask for a second specimen 12 to 24 h apart and one in a permanent-stain fixative', correct: true, feedback: 'Right. CDC guidance asks for two or more concentrated specimens 12 to 24 h apart, and bloody diarrhoea needs trichrome, which formalin cannot support.' },
-          { text: 'Cancel parasite testing and send a multiplex panel alone', feedback: 'The panel would find Entamoeba histolytica if present, but it carries no helminth target and this child needs the microscopy as well.' },
+          { text: 'Cancel parasite testing and send a multiplex gastrointestinal panel alone, which turns round in about an hour', feedback: 'The panel would find Entamoeba histolytica if present, but it carries no helminth target and this child needs the microscopy as well.' },
           { text: 'Request a stool after a barium study for better recovery', feedback: 'Barium obscures parasites; specimens are deferred after barium rather than collected.' },
         ],
       },
@@ -346,7 +351,7 @@ cases.push(
           { label: 'Ingested erythrocytes', value: 'Seen in one trophozoite', flag: 'high' },
         ],
         choices: [
-          { text: 'Entamoeba histolytica confirmed by erythrophagocytosis', feedback: 'Ingested red cells may rarely occur with E. dispar; CDC calls them an unreliable species criterion.' },
+          { text: 'Entamoeba histolytica, confirmed by the erythrophagocytosis and the fine peripheral chromatin pattern', feedback: 'Ingested red cells may rarely occur with E. dispar; CDC calls them an unreliable species criterion.' },
           { text: 'Entamoeba coli, a commensal', feedback: 'E. coli cysts carry 8 nuclei and its chromatoid bodies are pointed; the fine even chromatin and single central karyosome here fit the histolytica/dispar complex.' },
           { text: 'E. histolytica/E. dispar complex, trophozoites with ingested erythrocytes; reflex antigen or PCR', correct: true, feedback: 'Correct. The morphology names the complex, the erythrophagocytosis raises concern enough to telephone, and antigen or molecular testing names the pathogen.' },
           { text: 'Entamoeba hartmanni given the small size', feedback: 'E. hartmanni cysts are 5-10 µm; a 17 µm trophozoite is well above that range.' },
@@ -360,7 +365,7 @@ cases.push(
           { label: 'Right upper quadrant tenderness', value: 'Present', flag: 'high' },
         ],
         choices: [
-          { text: 'Aspirate the lesion for microscopy; amoebae are readily seen in the pus', feedback: 'Amoebae sit in the advancing rim, not in the necrotic centre, so aspirate microscopy is usually negative and is not the test of choice.' },
+          { text: 'Aspirate the lesion for microscopy, since amoebae are readily seen in the anchovy-paste material that is drawn off', feedback: 'Amoebae sit in the advancing rim, not in the necrotic centre, so aspirate microscopy is usually negative and is not the test of choice.' },
           { text: 'Imaging plus serology, with aspiration reserved for a diagnostic or therapeutic indication', correct: true, feedback: 'Right. Serology is strongly positive in invasive amoebiasis and imaging shows the lesion; aspirate microscopy rarely shows the organism.' },
           { text: 'Repeat the stool antigen weekly as a test of cure', feedback: 'Antigen clearance is not a validated cure endpoint and does nothing to establish the liver lesion.' },
           { text: 'Blood culture for Entamoeba', feedback: 'Entamoeba does not grow in blood culture bottles.' },
@@ -374,7 +379,7 @@ cases.push(
           { label: 'Stool E. histolytica antigen', value: 'Negative' },
         ],
         choices: [
-          { text: 'Entamoeba histolytica carrier; treat as the index case', feedback: 'A negative antigen in a well child with cysts alone points away from the pathogen; the morphology cannot name histolytica.' },
+          { text: 'Entamoeba histolytica carrier state; treat the child as the household index case and screen the contacts', feedback: 'A negative antigen in a well child with cysts alone points away from the pathogen; the morphology cannot name histolytica.' },
           { text: 'Giardia duodenalis cysts', feedback: 'Giardia cysts are oval to ellipsoid, 8-19 µm, and would be recognised by shape and internal structures rather than by amoebic nuclei.' },
           { text: 'Cysts of the E. histolytica/E. dispar complex with a negative antigen, most consistent with E. dispar', correct: true, feedback: 'Correct. Non-pathogenic E. dispar is the commonest cause of microscopic "histolytica" cysts, and the negative antigen supports it. Say so plainly so nobody is treated for a commensal.' },
           { text: 'Endolimax nana, a commensal', feedback: 'Endolimax nana cysts are 5-10 µm with large central karyosomes and no peripheral chromatin.' },
@@ -399,7 +404,7 @@ cases.push(
         choices: [
           { text: 'Strongyloides stercoralis, whose autoinfection cycle can persist for decades and turn into hyperinfection on steroids', correct: true, feedback: 'Right. Hyperinfection is most frequently associated with high-dose corticosteroids, and untreated mortality can approach 90%.' },
           { text: 'Giardia duodenalis, which flares with immunosuppression', feedback: 'Giardia can be troublesome in immunodeficiency but does not disseminate or carry that mortality.' },
-          { text: 'Entamoeba histolytica, which reactivates as a liver abscess', feedback: 'Invasive amoebiasis is not a classic steroid-reactivation syndrome and does not justify universal pre-treatment screening.' },
+          { text: 'Entamoeba histolytica, which can reactivate as an amoebic liver abscess once high-dose corticosteroids are started, years after the original exposure', feedback: 'Invasive amoebiasis is not a classic steroid-reactivation syndrome and does not justify universal pre-treatment screening.' },
           { text: 'Enterobius vermicularis, which spreads in institutions', feedback: 'Pinworm is a nuisance infection and does not disseminate under immunosuppression.' },
         ],
       },
@@ -410,7 +415,7 @@ cases.push(
           { label: 'Eosinophils', value: '820/µL', flag: 'high' },
         ],
         choices: [
-          { text: 'A negative stool excludes strongyloidiasis; proceed with steroids', feedback: 'CDC states plainly that stool O&P lacks sensitivity for Strongyloides and must not be used to rule it out.' },
+          { text: 'A negative stool examination excludes strongyloidiasis, so the transplant work-up can proceed with corticosteroids as planned', feedback: 'CDC states plainly that stool O&P lacks sensitivity for Strongyloides and must not be used to rule it out.' },
           { text: 'Send Strongyloides serology; stool microscopy cannot exclude it and more than six specimens may be needed', correct: true, feedback: 'Correct. The CDC filariform-antigen enzyme immunoassay has 96% sensitivity and 98% specificity, far better than repeat stools.' },
           { text: 'Repeat the stool twice more and accept three negatives', feedback: 'Even three negatives fall short; the guidance notes more than six specimens may be needed to reliably exclude infection.' },
           { text: 'Order a multiplex gastrointestinal panel', feedback: 'Strongyloides is not a target on the panel, so a negative result says nothing about it.' },
@@ -424,7 +429,7 @@ cases.push(
         ],
         choices: [
           { text: 'It proves active infection; no further testing is needed', feedback: 'Serology does not distinguish past from current infection, so a positive result is an alert rather than a confirmation.' },
-          { text: 'It is a false positive at this remove from exposure; ignore it', feedback: 'Autoinfection lets Strongyloides persist for decades, so distance from exposure is no reason to dismiss a positive result.' },
+          { text: 'It is a false positive at this remove from the original exposure, so ignore it and proceed with the immunosuppression', feedback: 'Autoinfection lets Strongyloides persist for decades, so distance from exposure is no reason to dismiss a positive result.' },
           { text: 'It does not separate past from current infection; offer Koga agar plate culture, the most sensitive stool method', correct: true, feedback: 'Right. CDC calls agar plate culture the most sensitive coprological method, and the positive serology is enough to act on before steroids regardless.' },
           { text: 'Repeat the serology in 3 months to see the titre fall', feedback: 'Waiting 3 months is not an option when immunosuppression starts next week, and serial titres are not a validated endpoint here.' },
         ],
@@ -440,11 +445,817 @@ cases.push(
           { text: 'Hookworm larvae; no urgency', feedback: 'A short buccal canal and prominent genital primordium are Strongyloides; hookworm shows the reverse pattern.' },
           { text: 'Strongyloides stercoralis larvae detected; telephone the renal and infectious diseases teams before immunosuppression begins', correct: true, feedback: 'Correct. The morphology is diagnostic and the result must reach the prescriber before steroids start, because hyperinfection carries up to 90% mortality untreated.' },
           { text: 'Free-living nematodes from the agar; discard', feedback: 'The tracks are made by larvae carrying bacteria across the plate, and the described anatomy identifies the species.' },
-          { text: 'Report as "larvae seen" without species, and wait for the routine report', feedback: 'The anatomy supports a species call, and routine reporting loses the only window to act before immunosuppression.' },
+          { text: 'Report as "larvae seen" without a species call, and let it go out with the routine overnight report run in the morning', feedback: 'The anatomy supports a species call, and routine reporting loses the only window to act before immunosuppression.' },
         ],
       },
     ],
     takeaway: 'In anyone from an endemic area facing corticosteroids, Strongyloides is a serology question, not a stool question. Negative microscopy means nothing here; a positive antibody plus agar plate culture is what stops a fatal hyperinfection.',
     src: ['pa-dpdx-strongy', 'pa-cdc-refugee', 'pa-dpdx-hookworm'],
   },
+);
+
+/* ═══════════════════ 2. Blood parasites ═══════════════════ */
+topics.push({
+  id: 'blood-para',
+  name: 'Blood parasites',
+  short: 'Blood para',
+  pillar: 'para',
+  hue: 335,
+  icon: 'Droplets',
+  oneLiner: 'A malaria film is an emergency test. The thick film says whether parasites are there, the thin film says which species and how many, and the number decides how sick the patient is.',
+  bigIdeas: [
+    'Malaria microscopy is performed immediately when it is ordered. It is not batched, not held for the next shift and not timed to a fever spike; three negative sets 12 to 24 h apart are what rules malaria out.',
+    'Two films answer two questions. The thick film concentrates about 30 times and finds the parasite; the thin film preserves the red cell and gives the species and the parasitemia.',
+    'The host red cell is the ruler. Enlargement, stippling and ring size are read against the uninfected cells in the same field, which is why the drawn film has to be to scale.',
+    'Parasitemia is a number, not an impression. Parasites per µL from the thick film against white cells, percent infected red cells from the thin film, and 5% or more is a severe-malaria criterion in the United States.',
+    'A rapid test never stands alone. HRP2 persists for weeks after cure, pfhrp2 deletions make true falciparum read negative, and both results go on to microscopy.',
+    'Babesia is the look-alike that produces no pigment. Pleomorphic vacuolated rings, clumped extracellular forms and an occasional tetrad, in a patient with a tick bite or a transfusion rather than a flight.',
+  ],
+  tools: ['malaria-film', 'parasitemia-calc', 'malaria-workup', 'blood-para-id'],
+  facts: [
+    {
+      title: 'Define the words on the malaria report',
+      body: '- Thick film: several drops of blood spread over about 1 cm and dehaemoglobinised during staining; red cells are lysed, so parasites lie free and about 30 times more blood is screened per field.\n- Thin film: a single-cell layer fixed in methanol; the red cell is preserved, so species features and the percentage of infected cells can be read.\n- Parasitemia: the burden of parasites, reported as parasites/µL from the thick film or as the percentage of red cells infected from the thin film.\n- Ring (early trophozoite): a thin circle of cytoplasm with one or two chromatin dots, the first stage seen in blood.\n- Schizont: the dividing stage holding merozoites, counted because the number per schizont separates species.\n- Gametocyte: the sexual stage, which infects the mosquito but not the patient; crescent-shaped in P. falciparum.\n- Hypnozoite: the dormant liver stage of P. vivax and P. ovale; never seen on a film, but the reason the species call matters.\n- Maurer clefts: coarse red cytoplasmic marks in a P. falciparum-infected cell. Schuffner dots: fine stippling in P. vivax and P. ovale.',
+      src: ['pa-dpdx-blood', 'pa-dpdx-malaria'],
+    },
+    {
+      title: 'Malaria microscopy is an emergency, and it is not timed to a fever',
+      body: 'Microscopy is performed immediately when a clinician orders it, and malaria tests are not saved or batched for convenience. When the first set is negative and malaria is still suspected, blood films are repeated every 12 to 24 h for a total of three sets before the diagnosis is ruled out. A negative film makes malaria unlikely but does not exclude it, which is why the series exists rather than a single specimen.',
+      src: ['pa-cdc-mal-tests', 'pa-dpdx-malaria'],
+    },
+    {
+      title: 'Making the films: conditions that change the answer',
+      body: 'Prepare at least 2 smears per patient. Films from venous blood are made as soon as possible after collection, because morphology and staining both change with delay. EDTA-anticoagulated films detach from the slide more easily during staining, so the thick film is at risk if the specimen sits. The thick film is screened at the 10x or 20x objective and then read under 100x oil immersion, in an area that is well stained and free of stain precipitate.',
+      src: ['pa-dpdx-blood', 'pa-dpdx-microexam'],
+    },
+    {
+      title: 'Plasmodium falciparum on the thin film',
+      body: 'The infected red cell is not enlarged. Rings are thin and delicate, on average one fifth of the red cell diameter, and multiply-infected cells are common. Some rings sit against the cell margin as applique or accole forms. Maurer clefts may appear as coarse red marks in the cytoplasm. The gametocyte is crescent or sausage-shaped and is unmistakable. Mature schizonts hold 8 to 24 merozoites but are rarely seen in peripheral blood except in severe disease, so a film full of schizonts is itself a severity signal.',
+      src: ['pa-dpdx-malaria'],
+    },
+    {
+      title: 'Plasmodium vivax and P. ovale: the enlarged, stippled cells',
+      body: 'P. vivax enlarges the host cell 1.5 to 2 times, carries a thick ring with one large chromatin dot, develops Schuffner dots as the trophozoite matures, becomes frankly amoeboid, and forms mature schizonts with 12 to 24 merozoites. P. ovale enlarges the cell less, and its cells often become oval with a ragged fimbriated edge and prominent Schuffner dots; the mature schizont holds 6 to 14 merozoites. Both produce hypnozoites, so naming the species changes whether relapse has to be prevented.',
+      src: ['pa-dpdx-malaria'],
+    },
+    {
+      title: 'Plasmodium malariae and P. knowlesi: the band-form pair',
+      body: 'P. malariae does not enlarge the cell, forms a compact thick ring and then a band-form trophozoite stretched across the cell, and makes a rosette schizont of 6 to 12 merozoites, usually 8 to 10, with coarse pigment and a 72 h cycle. P. knowlesi is its mimic: early forms look like P. falciparum with double chromatin dots and applique forms, later forms look like P. malariae band forms, and up to 16 merozoites appear. Its stippling is Sinton and Mulligan type, not Schuffner. The asexual cycle is about 24 h, so fever is daily, and the species is confirmed by PCR rather than by the film.',
+      src: ['pa-dpdx-malaria', 'pa-knowlesi-2004'],
+    },
+    {
+      title: 'Counting the thick film: parasites per µL',
+      body: 'Parasites/µL = (parasites counted / white cells counted) x the white cell count per µL. When the real white cell count is unknown, 8,000/µL is assumed and the report says so. Tally until 500 parasites or 1,000 white cells have been counted, whichever comes first. Asexual stages and gametocytes are counted and reported separately, because gametocytes do not cause disease and persist after the asexual forms clear.',
+      src: ['pa-dpdx-microexam', 'pa-benchaid-parasitemia'],
+    },
+    {
+      title: 'Counting the thin film: percent infected red cells',
+      body: 'Percent parasitemia = (parasitized red cells / total red cells counted) x 100, over at least 500 red cells; count 500 when parasitemia is above 10% and 2,000 or more when it is below 1%. To convert a percentage to parasites/µL, multiply by the measured red cell count, or by an assumed 4,000,000/µL, which the bench aid calls the less desirable option. Both numbers are reported with the species and the date and time the film was made.',
+      src: ['pa-benchaid-parasitemia', 'pa-dpdx-microexam'],
+      varies: true,
+    },
+    {
+      title: 'What a negative thick film is worth',
+      body: 'WHO asks for at least 100 fields of about 20 white cells each before a thick film is called negative, which is roughly 2,000 white cells and a detection limit near 4 parasites/µL at 8,000 white cells/µL. NCCLS standards ask for at least 300 fields under 100x oil immersion, and more fields again for a symptomatic patient with no immunity. A trained microscopist can see 5 to 10 parasites/µL; this is the yardstick every other method is measured against.',
+      src: ['pa-dpdx-microexam', 'pa-hrp2-2022'],
+      varies: true,
+    },
+    {
+      title: 'The number that makes it severe',
+      body: 'United States criteria for severe malaria include a parasitemia of 5% or more and a haemoglobin below 7 g/dL, alongside impaired consciousness, seizures, shock, pulmonary oedema or ARDS, acidosis, acute kidney injury, abnormal bleeding or disseminated intravascular coagulation, and jaundice with another sign. Parasitemia density is an important prognostic indicator, which is why the percentage and not merely the species belongs in the first telephone call. Thresholds differ between countries and between the CDC and WHO definitions.',
+      src: ['pa-cdc-mal-clinical', 'pa-cdc-mal-tests'],
+      varies: true,
+    },
+    {
+      title: 'Rapid diagnostic tests: three antigens, three traps',
+      body: 'The currently approved United States rapid test reads at 15 min and detects two antigens, one specific for P. falciparum and one common to all four human species. HRP2 is produced only by P. falciparum, by trophozoites and immature gametocytes. Lactate dehydrogenase (pLDH) comes from asexual and sexual stages and current kits cannot separate malariae, ovale and vivax. Aldolase is a pan-malarial target. All negative rapid tests must be followed by microscopy to confirm, and all positive ones should be too.',
+      src: ['pa-dpdx-antigen', 'pa-cdc-mal-tests'],
+    },
+    {
+      title: 'HRP2 persists, and sometimes is not there at all',
+      body: 'HRP2 can stay detectable for about 2 weeks after treatment, and antigenaemia has been measured for a mean of 32 days after successful treatment in Ugandan children, so a positive rapid test may be reporting a cured infection; pLDH does not persist in that way. In the other direction, pfhrp2 and pfhrp3 gene deletions make true P. falciparum read negative on an HRP2 test; they were first confirmed in the Peruvian Amazon in 2010, where the Loreto share rose from 20.7% in 1998 to 2001 to 40.6% in 2003 to 2005. WHO recommends a nationwide switch away from HRP2-only tests once the lower confidence bound for deleted parasites among symptomatic patients reaches 5%. HRP2 tests also lose sensitivity below about 100 parasites/µL.',
+      src: ['pa-who-hrp2', 'pa-hrp2-2022', 'pa-dpdx-antigen'],
+      updated: 'Updated 2025',
+    },
+    {
+      title: 'Where PCR belongs',
+      body: 'PCR can be more sensitive than microscopy but is of limited use in the acutely ill patient, because the result arrives too late to drive the first decision. Its place is confirming the species once the diagnosis is made: separating P. knowlesi from P. malariae, resolving mixed infections, and settling a film that two readers disagree about. P. knowlesi was established as a human species by small subunit rRNA and cytochrome b sequencing, not by morphology.',
+      src: ['pa-cdc-mal-tests', 'pa-knowlesi-2004'],
+    },
+    {
+      title: 'Babesia: the film that looks like malaria and is not',
+      body: 'Babesia is pleomorphic and vacuolated, produces NO pigment, and leaves clumped forms lying outside red cells; the tetrad or Maltese cross is a characteristic dividing form but is seen infrequently. There are no gametocytes and no schizonts. Diagnosis is thick and thin Giemsa films, with serology and PCR for very low parasitemia, and the smear is preferred when it can be read. Transmission is by tick bite and by transfusion. Smears are repeated daily until parasitemia is below 4% and then at least weekly; above 10% exchange transfusion is considered, and treatment continues until smears are negative for 2 consecutive weeks.',
+      src: ['pa-dpdx-babesia', 'pa-cdc-babesia'],
+    },
+    {
+      title: 'Microfilariae, trypanosomes and morulae on the same film',
+      body: '- Wuchereria bancrofti: sheathed, 240 to 300 µm stained, nuclei do NOT reach the tail tip, nocturnal periodicity, so blood is drawn at night. Brugia malayi: sheathed, 175 to 230 µm, with a gap between the terminal and subterminal nuclei.\n- Loa loa: sheathed, 230 to 250 µm stained, nuclei DO reach the tail tip, diurnal periodicity, drawn between 10 AM and 2 PM.\n- Concentration by the Knott method (2% formalin lysis then centrifugation) or polycarbonate membrane filtration; filarial antigen can be detected in blood drawn at any hour.\n- Trypanosoma cruzi: 12 to 30 µm with a large subterminal kinetoplast and a C shape; motile forms are seen in acute infection, while chronic infection needs two different serological tests. African trypanosomes are 14 to 33 µm with a small posterior kinetoplast.\n- Anaplasma phagocytophilum morulae sit in the cytoplasm of granulocytes in the first week, but the smear is insufficiently sensitive to be relied on alone; PCR in week one and paired IgG IFA with a four-fold rise make the diagnosis.',
+      src: ['pa-dpdx-filaria', 'pa-dpdx-loa', 'pa-dpdx-tcruzi', 'pa-dpdx-hat', 'pa-cdc-anaplasma'],
+    },
+  ],
+  traps: [
+    'Waiting for a fever spike before making the film. CDC asks for microscopy immediately when it is ordered, and for tests not to be saved or batched.',
+    'Calling malaria excluded on one negative film. Three sets 12 to 24 h apart are what rules it out.',
+    'Reading the species off a thick film. The thick film finds the parasite; the thin film, with its intact red cells, gives the species and the parasitemia.',
+    'Reporting a species without a parasitemia. The percentage is a severity criterion at 5% and belongs in the same sentence as the species.',
+    'Trusting a positive HRP2 rapid test as proof of current infection. It can stay positive about 2 weeks after treatment, with antigen measured for a mean of 32 days.',
+    'Trusting a negative HRP2 rapid test in a patient from a region with pfhrp2 deletions, or at a parasitemia below 100 parasites/µL.',
+    'Sending PCR to make the acute diagnosis. It confirms the species afterwards; the film is what the first treatment decision rests on.',
+    'Counting gametocytes into the parasitemia. Asexual stages and gametocytes are tallied separately, and crescent gametocytes can persist after the asexual forms clear.',
+    'Calling a tetrad the only way to recognise Babesia. The tetrad is infrequent; the absence of pigment and the clumped extracellular forms are the dependable differences.',
+    'Drawing filarial blood at the convenient hour. Wuchereria needs a night draw and Loa loa a midday draw, unless the filarial antigen test is used instead.',
+  ],
+});
+
+questions.push(
+  {
+    id: 'blood-para-1', topic: 'blood-para',
+    stem: 'A 9-year-old returns from 6 weeks in Nigeria with 2 days of fever to 39.8 degrees C and vomiting. The laboratory receives the request at 23:10 and the technologist asks whether to hold the films until the morning run or until the next fever spike. What is the correct answer?',
+    choices: [
+      'Hold until the temperature rises again, when parasites are most numerous',
+      'Hold for the morning run and batch these films with the other malaria requests already on the bench',
+      'Make and read the films now, and repeat every 12 to 24 h for three sets if negative',
+      'Send a rapid test only and defer microscopy to the day shift',
+      'Hold until a venous specimen can replace the fingerstick',
+    ],
+    answer: 2,
+    why: 'CDC states that malaria microscopy is performed immediately when ordered and that tests should not be saved or batched for convenience, with films repeated every 12 to 24 h for three sets before malaria is ruled out. Timing to a fever spike is an old teaching point that delays a diagnosis which can kill within hours. A rapid test alone is not enough, because every negative and every positive must go on to microscopy.',
+    src: ['pa-cdc-mal-tests', 'pa-dpdx-malaria'],
+  },
+  {
+    id: 'blood-para-2', topic: 'blood-para',
+    stem: 'A thin film shows red cells of normal size, several cells carrying two or three thin rings each, a few rings pressed against the cell margin, and one crescent-shaped form. Which species, and what feature settles it?',
+    choices: [
+      'P. vivax, because of the multiple rings',
+      'P. falciparum, because of the crescent gametocyte with unenlarged cells and applique forms',
+      'P. malariae, because of the band form',
+      'P. ovale, because of the fimbriated edge',
+      'Babesia microti, because of the multiply-infected cells and the rings pressed against the cell margin',
+    ],
+    answer: 1,
+    why: 'A crescent or sausage-shaped gametocyte occurs in no other human Plasmodium, and unenlarged host cells with thin multiple rings and applique forms match P. falciparum throughout. P. vivax enlarges the cell 1.5 to 2 times and rarely multiply-infects. Babesia is a reasonable thought for multiply-infected cells, but it makes no gametocytes at all and produces no pigment.',
+    src: ['pa-dpdx-malaria', 'pa-dpdx-babesia'],
+  },
+  {
+    id: 'blood-para-3', topic: 'blood-para',
+    stem: 'A technologist counts 36 parasites while tallying 200 white cells on a thick film. The patient white cell count is not yet available. What parasite density is reported, and on what assumption?',
+    choices: [
+      '180 parasites/µL, assuming 1,000 white cells/µL',
+      '7,200 parasites/µL, assuming 40,000 white cells/µL',
+      '1,440 parasites/µL, assuming 8,000 white cells/µL',
+      '0.18% parasitemia, read directly from the thick film',
+      '36 parasites/µL, one per field',
+    ],
+    answer: 2,
+    why: 'The thick film formula is (parasites counted / white cells counted) x the white cell count per µL, and 8,000/µL is the figure assumed when the real count is unknown, so 36/200 x 8,000 = 1,440 parasites/µL. A percentage cannot be read from a thick film because the red cells have been lysed; that number comes from the thin film. The report names the assumption so the clinician knows it can be recalculated.',
+    src: ['pa-dpdx-microexam', 'pa-benchaid-parasitemia'],
+  },
+  {
+    id: 'blood-para-4', topic: 'blood-para',
+    stem: 'A thin film from an adult with P. falciparum shows 42 parasitized cells among 1,000 red cells counted, and the haemoglobin is 10.8 g/dL. How is this reported and what does it mean for urgency?',
+    choices: [
+      '4.2% parasitemia, which meets the United States severe-malaria parasitemia criterion',
+      '0.42% parasitemia, below every severity threshold',
+      '42 parasites/µL, a low-density infection',
+      '4.2% parasitemia, which is below the 5% criterion but still needs an immediate call',
+      '4.2% parasitemia, severe only because of the haemoglobin',
+    ],
+    answer: 3,
+    why: '42/1,000 x 100 = 4.2%, which sits just under the 5% parasitemia criterion, and a haemoglobin of 10.8 g/dL is well above the 7 g/dL criterion, so neither laboratory criterion for severe malaria is met. The result is still telephoned at once, because falciparum at this density can climb within a cycle and treatment cannot wait for a routine report. The remaining severe-malaria criteria are clinical and are not excluded by these two numbers.',
+    src: ['pa-cdc-mal-clinical', 'pa-benchaid-parasitemia'],
+  },
+  {
+    id: 'blood-para-5', topic: 'blood-para',
+    stem: 'A traveller treated for P. falciparum 10 days ago returns with fatigue. The rapid test is positive and a carefully read thick film shows no parasites in 300 fields. What is the most likely explanation?',
+    choices: [
+      'A mixed infection with P. vivax that the rapid test detects and the film misses',
+      'Persisting HRP2 antigen after successful treatment',
+      'A pfhrp2 gene deletion in the infecting parasite',
+      'Recrudescence below the detection limit of microscopy',
+      'A false-positive rapid test from rheumatoid factor',
+    ],
+    answer: 1,
+    why: 'HRP2 can stay detectable for about 2 weeks after treatment, with antigenaemia measured for a mean of 32 days after cure, so a positive test with a genuinely negative film at day 10 is antigen persistence. A pfhrp2 deletion would make the test read negative, not positive, which is the opposite trap. Recrudescence usually returns with fever and visible parasites rather than fatigue and 300 clean fields.',
+    src: ['pa-hrp2-2022', 'pa-dpdx-antigen'],
+  },
+  {
+    id: 'blood-para-6', topic: 'blood-para',
+    stem: 'A 68-year-old from Nantucket with no spleen has fever and dark urine. The film shows small pleomorphic vacuolated rings, up to four per cell, clumps of parasites outside red cells, no pigment, and one four-part figure. Parasitemia is 12%. What follows?',
+    choices: [
+      'Report P. falciparum and telephone the parasitemia',
+      'Report Babesia, telephone the 12% parasitemia, and repeat smears daily',
+      'Report Babesia and wait for the confirmatory serology and PCR before telephoning the clinical team',
+      'Report a mixed Plasmodium and Babesia infection',
+      'Report artefact and repeat the film on fresh blood',
+    ],
+    answer: 1,
+    why: 'Absent pigment, pleomorphic vacuolated rings and extracellular clumps are Babesia, and the tetrad supports it even though tetrads are seen infrequently. A parasitemia above 10% is the range in which exchange transfusion is considered, so the number is telephoned with the species and smears continue daily until it falls below 4%. Waiting for serology would waste the only window in which the count still guides management, and P. falciparum produces pigment and crescent gametocytes.',
+    src: ['pa-dpdx-babesia', 'pa-cdc-babesia'],
+  },
+  {
+    id: 'blood-para-7', topic: 'blood-para',
+    stem: 'A film from a man with daily fever after 3 weeks in Malaysian Borneo shows band-form trophozoites in cells that are not enlarged, stippling that is not of the Schuffner type, and a schizont with 15 merozoites. What is the next laboratory step?',
+    choices: [
+      'Report P. malariae, because band forms are diagnostic',
+      'Report P. vivax, because of the stippling',
+      'Report a possible P. knowlesi infection and confirm by PCR',
+      'Report P. falciparum, because of the daily fever',
+      'Repeat the film in 72 h to confirm a quartan periodicity before any species is reported',
+    ],
+    answer: 2,
+    why: 'P. knowlesi mimics P. malariae in its later forms but cycles in about 24 h, which gives daily rather than quartan fever, carries Sinton and Mulligan rather than Schuffner stippling, and can hold up to 16 merozoites; PCR is what confirms it. Reporting P. malariae on the band form alone would miss a species that can reach high density quickly. Waiting 72 h for a periodicity pattern delays treatment for no diagnostic gain.',
+    src: ['pa-dpdx-malaria', 'pa-knowlesi-2004'],
+  },
+  {
+    id: 'blood-para-8', topic: 'blood-para',
+    stem: 'Lymphatic filariasis is suspected in a man from Papua New Guinea. The 10:00 blood film is negative. What explains the result and what should be done?',
+    choices: [
+      'Wuchereria bancrofti shows nocturnal periodicity: draw between 10 PM and 2 AM, or send a filarial antigen test, which is not time dependent',
+      'The film was read too quickly: screen 300 more fields on the same specimen, since microfilariae are easily missed at low density on a single pass',
+      'Microfilariae are destroyed by EDTA: repeat in citrate at the same hour',
+      'Loiasis is the likelier diagnosis, so repeat at midnight',
+      'Serology is required because microfilariae never appear in blood',
+    ],
+    answer: 0,
+    why: 'W. bancrofti microfilariae show nocturnal periodicity, so a mid-morning film can be negative while a night film is full of them, and filarial antigen can be detected in blood drawn at any hour. Loa loa is the species with diurnal periodicity and would be drawn between 10 AM and 2 PM, which is the opposite of what a midnight repeat would catch. The problem is the collection time, not the reading or the anticoagulant.',
+    src: ['pa-dpdx-filaria', 'pa-dpdx-loa'],
+  },
+  {
+    id: 'blood-para-9', topic: 'blood-para',
+    stem: 'A thick film is screened for malaria in a non-immune symptomatic traveller. The technologist examines 100 fields of about 20 white cells each and sees nothing. What can be said about the detection limit, and what is the next step?',
+    choices: [
+      'About 4 parasites/µL at an assumed 8,000 white cells/µL; read further fields and repeat the series',
+      'About 400 parasites/µL; a rapid test is now required',
+      'Malaria is excluded at any density',
+      'About 50 parasites/µL; no further films are needed',
+      'The detection limit cannot be stated from the number of fields, because it depends on the thickness of the film rather than on the cells counted',
+    ],
+    answer: 0,
+    why: 'One parasite among the roughly 2,000 white cells in 100 fields corresponds to about 4 parasites/µL when 8,000 white cells/µL is assumed, which is the WHO minimum for calling a thick film negative. NCCLS asks for at least 300 fields, and more again for a symptomatic patient without immunity, so the examination continues and the three-set series stands. Exclusion needs the full series, not one well-read film.',
+    src: ['pa-dpdx-microexam', 'pa-cdc-mal-tests'],
+  },
+);
+
+flashcards.push(
+  { id: 'fc-blood-para-1', topic: 'blood-para', front: 'What does each malaria film contribute?', back: 'Thick film: about 30-fold concentration, so it detects (sensitivity), with poor morphology. Thin film: intact red cells, so it gives the species and the percent parasitemia.' },
+  { id: 'fc-blood-para-2', topic: 'blood-para', front: 'How many malaria films, and when?', back: 'At least 2 smears per patient, read immediately when ordered, never batched; repeat every 12 to 24 h for three sets before malaria is ruled out.' },
+  { id: 'fc-blood-para-3', topic: 'blood-para', front: 'Thick film parasite density formula', back: 'Parasites/µL = (parasites counted / white cells counted) x white cell count per µL; assume 8,000/µL if unknown. Tally to 500 parasites or 1,000 white cells.' },
+  { id: 'fc-blood-para-4', topic: 'blood-para', front: 'Thin film parasitemia formula', back: '(parasitized red cells / total red cells counted) x 100, minimum 500 red cells; count 500 if above 10% and 2,000 or more if below 1%.' },
+  { id: 'fc-blood-para-5', topic: 'blood-para', front: 'Which parasitemia counts as severe malaria in the United States?', back: '5% or more, together with haemoglobin below 7 g/dL and the clinical criteria. Thresholds differ between CDC and WHO definitions.' },
+  { id: 'fc-blood-para-6', topic: 'blood-para', front: 'P. falciparum film features', back: 'Unenlarged cells, thin rings about one fifth of the cell diameter, multiply-infected cells, applique forms, Maurer clefts, crescent gametocytes, schizonts only in severe disease.' },
+  { id: 'fc-blood-para-7', topic: 'blood-para', front: 'Merozoites per mature schizont by species', back: 'falciparum 8 to 24, vivax 12 to 24, ovale 6 to 14, malariae 6 to 12 (usually 8 to 10) as a rosette, knowlesi up to 16.' },
+  { id: 'fc-blood-para-8', topic: 'blood-para', front: 'Which species enlarge the red cell?', back: 'P. vivax 1.5 to 2 times and P. ovale less so, both with Schuffner dots. falciparum and malariae do not; knowlesi cells may be normal or slightly smaller.' },
+  { id: 'fc-blood-para-9', topic: 'blood-para', front: 'The three malaria rapid test antigens', back: 'HRP2 (P. falciparum only), pLDH (all species, cannot separate vivax, ovale and malariae), aldolase (pan-malarial). Reads at 15 min; every result goes on to microscopy.' },
+  { id: 'fc-blood-para-10', topic: 'blood-para', front: 'The two HRP2 traps', back: 'Persistence: positive up to about 2 weeks after cure, antigen measured for a mean of 32 days. Deletion: pfhrp2/pfhrp3-deleted falciparum reads negative; WHO switches policy at a 5% lower confidence bound.' },
+  { id: 'fc-blood-para-11', topic: 'blood-para', front: 'Babesia against Plasmodium on a film', back: 'Babesia makes NO pigment, is pleomorphic and vacuolated, clumps outside red cells, has no gametocytes or schizonts, and only infrequently shows the tetrad.' },
+  { id: 'fc-blood-para-12', topic: 'blood-para', front: 'Microfilaria collection timing', back: 'Wuchereria bancrofti nocturnal, draw 10 PM to 2 AM. Loa loa diurnal, draw 10 AM to 2 PM. Onchocerca is a skin snip at any time. Filarial antigen works at any hour.' },
+);
+
+cases.push(
+  {
+    id: 'case-blood-para-1', topic: 'blood-para',
+    title: 'Night shift, a child home from Lagos',
+    setting: 'A 6-year-old is brought in at 02:40, five days after returning from 7 weeks in Lagos, with fever to 40.1 degrees C, vomiting and sleepiness. No chemoprophylaxis was taken. Haemoglobin 8.9 g/dL, platelets 68,000/µL, white cells 5,200/µL.',
+    steps: [
+      {
+        prompt: 'The order reads "malaria screen". The bench has two other requests waiting. What happens to this specimen?',
+        data: [
+          { label: 'Time of request', value: '02:40' },
+          { label: 'Temperature', value: '40.1 degrees C', flag: 'high' },
+          { label: 'Platelets', value: '68,000/µL', flag: 'low' },
+        ],
+        choices: [
+          { text: 'Hold for the 08:00 run with the other malaria requests', feedback: 'Malaria tests are not saved or batched for convenience. Falciparum in a non-immune child can deteriorate within hours.' },
+          { text: 'Make thick and thin films now and read them immediately', correct: true, feedback: 'Right. Microscopy is performed immediately when a clinician orders it, and at least 2 smears are made per patient.' },
+          { text: 'Wait for the next temperature spike to raise the yield', feedback: 'That is the old teaching. CDC asks for immediate microscopy, and the three-set series handles intermittent parasitaemia.' },
+          { text: 'Run the rapid test alone and release it', feedback: 'Every rapid test result, negative or positive, must be followed by microscopy.' },
+        ],
+      },
+      {
+        prompt: 'The thin film shows red cells of normal size, 1 in 20 carrying thin rings, several cells with two rings, a few rings at the cell margin, and no crescents yet. Which species, and what do you count?',
+        data: [
+          { label: 'Host red cell size', value: 'Not enlarged' },
+          { label: 'Rings per cell', value: 'Up to 2, thin, marginal forms present' },
+          { label: 'Stippling', value: 'Coarse marks in some cells' },
+        ],
+        choices: [
+          { text: 'P. vivax; count merozoites per schizont', feedback: 'P. vivax enlarges the cell 1.5 to 2 times and shows fine Schuffner dots, neither of which is here.' },
+          { text: 'P. falciparum; count the percentage of infected red cells on the thin film', correct: true, feedback: 'Correct. Unenlarged cells, thin multiple rings, applique forms and Maurer clefts are falciparum, and the thin film is where parasitemia is measured.' },
+          { text: 'P. malariae; count the band forms per 100 oil-immersion fields and report them as a density', feedback: 'Band forms across an unenlarged cell with a rosette schizont are malariae, and none is described.' },
+          { text: 'Babesia microti; look for tetrads', feedback: 'Babesia produces no pigment and no Maurer clefts, and this child has a travel history rather than a tick exposure.' },
+        ],
+      },
+      {
+        prompt: 'Counting 1,000 red cells gives 58 parasitized cells. The haemoglobin is 8.9 g/dL. What is the parasitemia and does it meet a laboratory criterion for severe malaria?',
+        data: [
+          { label: 'Parasitized red cells', value: '58 in 1,000', flag: 'high' },
+          { label: 'Haemoglobin', value: '8.9 g/dL', flag: 'low' },
+          { label: 'Species', value: 'P. falciparum' },
+        ],
+        choices: [
+          { text: '0.58%, no criterion met', feedback: 'That is a factor of ten out: 58/1,000 x 100 is 5.8%, not 0.58%.' },
+          { text: '5.8%, which meets the 5% parasitemia criterion', correct: true, feedback: 'Right. 58/1,000 x 100 = 5.8%. The haemoglobin of 8.9 g/dL is above the 7 g/dL criterion, so the parasitemia is the criterion met.' },
+          { text: '5.8%, severe only if the haemoglobin were below 7 g/dL', feedback: 'The two laboratory criteria are independent; 5% or more parasitemia is itself a severe-malaria criterion.' },
+          { text: '58 parasites/µL, which is low density', feedback: 'Parasites/µL comes from the thick film count against white cells; the thin film gives a percentage.' },
+        ],
+      },
+      {
+        prompt: 'What does the report say and who is telephoned?',
+        data: [
+          { label: 'Result', value: 'P. falciparum, 5.8% parasitemia (asexual forms)', flag: 'high' },
+          { label: 'Gametocytes', value: 'None seen' },
+          { label: 'Time films made', value: '03:05' },
+        ],
+        choices: [
+          { text: 'Release electronically as a routine result with the species only', feedback: 'The parasitemia is a severity criterion and the result cannot wait in a queue; the species alone understates it.' },
+          { text: 'Telephone the clinician at once with species, 5.8% parasitemia, and the time the film was made, and arrange follow-up films', correct: true, feedback: 'Correct. Species plus density plus collection time is the whole message, and serial films track the response.' },
+          { text: 'Hold the result until PCR confirms the species', feedback: 'PCR is of limited use acutely; it confirms species afterwards and must not delay the call.' },
+          { text: 'Report "malaria parasites seen" and let the clinician request a species and a density separately if they want them on the chart', feedback: 'Species and parasitemia change management, and this film supports both.' },
+        ],
+      },
+      {
+        prompt: 'Twenty-four hours later a repeat thin film shows 11 parasitized cells in 1,000 and several crescent-shaped forms. How is this read?',
+        data: [
+          { label: 'Asexual parasitemia', value: '1.1% (from 5.8%)' },
+          { label: 'Crescent gametocytes', value: 'Present' },
+          { label: 'Temperature', value: '37.6 degrees C' },
+        ],
+        choices: [
+          { text: 'Falling asexual parasitemia; gametocytes counted and reported separately, and do not mean failure', correct: true, feedback: 'Right. Asexual stages and gametocytes are tallied separately; crescents can appear and persist while the asexual forms clear.' },
+          { text: 'Treatment failure, because gametocytes are new', feedback: 'Gametocytes are the sexual stage and do not cause disease in the patient; the asexual count is what tracks response.' },
+          { text: 'Total parasitemia 1.1% including the gametocytes in the count; stop the follow-up films now that the fever has settled', feedback: 'They are reported separately, and films continue until the asexual forms clear.' },
+          { text: 'Mixed infection with P. vivax', feedback: 'Crescent gametocytes are produced by P. falciparum alone.' },
+        ],
+      },
+    ],
+    takeaway: 'A malaria film is read the moment it is ordered, the thin film gives the species and the percentage, and the percentage is part of the telephone call because 5% or more is itself a severe-malaria criterion. Gametocytes are counted separately and do not mean failure.',
+    src: ['pa-cdc-mal-tests', 'pa-dpdx-malaria', 'pa-cdc-mal-clinical', 'pa-benchaid-parasitemia'],
+  },
+  {
+    id: 'case-blood-para-2', topic: 'blood-para',
+    title: 'The rapid test that disagreed with the film',
+    setting: 'A 34-year-old aid worker returns from the Peruvian Amazon with 3 days of fever, headache and myalgia. The emergency department rapid test is negative. The clinician telephones to say malaria is still the leading diagnosis and asks what the laboratory can do.',
+    steps: [
+      {
+        prompt: 'The rapid test in use detects HRP2 and a pan-species antigen. What does a negative result mean here?',
+        data: [
+          { label: 'Rapid test', value: 'Negative (both lines absent)' },
+          { label: 'Travel', value: 'Peruvian Amazon (Loreto)', flag: 'high' },
+          { label: 'Fever', value: '3 days' },
+        ],
+        choices: [
+          { text: 'Malaria is excluded; no films are needed', feedback: 'All negative rapid tests must be followed by microscopy, and this region is where pfhrp2 deletions were first confirmed.' },
+          { text: 'It does not exclude malaria: make thick and thin films now', correct: true, feedback: 'Right. Negative rapid tests go on to microscopy, and HRP2 tests also lose sensitivity below about 100 parasites/µL.' },
+          { text: 'Repeat the same rapid test in 12 h instead of a film', feedback: 'Repeating an antigen test that can be blind to this parasite does not add information.' },
+          { text: 'Send PCR and wait for the result before making any film, since it is the most sensitive method available', feedback: 'PCR is of limited use in the acutely ill patient; the film drives the first decision.' },
+        ],
+      },
+      {
+        prompt: 'The thick film shows parasites at low density, and the thin film shows unenlarged cells with thin rings, some with double chromatin dots. How do you reconcile the negative rapid test?',
+        data: [
+          { label: 'Thick film', value: 'Parasites present, low density', flag: 'high' },
+          { label: 'Host red cells', value: 'Not enlarged' },
+          { label: 'Rings', value: 'Thin, some with double chromatin dots' },
+        ],
+        choices: [
+          { text: 'The film is a misread artefact; trust the antigen test', feedback: 'Microscopy by a trained reader detects 5 to 10 parasites/µL and is the reference the antigen test is measured against.' },
+          { text: 'P. falciparum with a possible pfhrp2/pfhrp3 deletion, or density below the test limit', correct: true, feedback: 'Correct. Loreto is where deletions were confirmed, rising from 20.7% to 40.6% between the 1998 to 2001 and 2003 to 2005 surveys, and HRP2 tests also fail below about 100 parasites/µL.' },
+          { text: 'P. knowlesi, which the rapid test cannot detect', feedback: 'P. knowlesi is a Southeast Asian species; the geography here points to the Americas.' },
+          { text: 'A pLDH-only infection, since HRP2 is a late antigen that appears only after several days of illness', feedback: 'HRP2 is produced by trophozoites and immature gametocytes from early in the infection; it is not a late antigen.' },
+        ],
+      },
+      {
+        prompt: 'The thick film tally is 24 parasites against 300 white cells, and the measured white cell count is 4,100/µL. What density is reported?',
+        data: [
+          { label: 'Parasites counted', value: '24' },
+          { label: 'White cells counted', value: '300' },
+          { label: 'Measured white cell count', value: '4,100/µL', flag: 'low' },
+        ],
+        choices: [
+          { text: '640 parasites/µL, using the assumed 8,000/µL', feedback: 'The assumption is only used when the real count is unknown, and here it is measured.' },
+          { text: '328 parasites/µL, using the measured white cell count', correct: true, feedback: 'Right. 24/300 x 4,100 = 328 parasites/µL. Using the measured count rather than the assumption is more accurate.' },
+          { text: '0.33% parasitemia', feedback: 'A percentage cannot be derived from a thick film; the red cells have been lysed.' },
+          { text: '24 parasites/µL', feedback: 'The tally has to be scaled by the white cell count to become a density.' },
+        ],
+      },
+      {
+        prompt: 'What goes in the report, beyond the species and the density?',
+        data: [
+          { label: 'Species', value: 'P. falciparum' },
+          { label: 'Density', value: '328 parasites/µL (0.008% equivalent at 4,000,000 RBC/µL)' },
+          { label: 'Rapid test', value: 'Negative' },
+        ],
+        choices: [
+          { text: 'Species and density alone; the rapid test result is superseded', feedback: 'The discrepancy is itself clinically and epidemiologically important and belongs in the record.' },
+          { text: 'Species, density, the negative HRP2 result and a note that a pfhrp2 deletion is possible, with PCR to confirm the species', correct: true, feedback: 'Correct. The discrepancy is documented, PCR confirms the species, and the finding matters for which rapid test the region should use.' },
+          { text: 'A comment that the rapid test was performed incorrectly', feedback: 'Nothing supports an error, and the known deletion and detection limit explain the result.' },
+          { text: 'A recommendation to repeat the rapid test after treatment', feedback: 'HRP2 persists for weeks after treatment, so a post-treatment antigen test answers nothing.' },
+        ],
+      },
+    ],
+    takeaway: 'A negative rapid test never rules out malaria. HRP2 fails below about 100 parasites/µL and fails completely where pfhrp2 and pfhrp3 are deleted, which is why every negative and every positive goes on to a film, and why the discrepancy is reported rather than resolved in the laboratory head.',
+    src: ['pa-who-hrp2', 'pa-hrp2-2022', 'pa-dpdx-antigen', 'pa-cdc-mal-tests'],
+  },
+);
+
+/* ═══════════════════ 3. Tissue and urogenital parasites ═══════════════════ */
+topics.push({
+  id: 'tissue-para',
+  name: 'Tissue and urogenital parasites',
+  short: 'Tissue para',
+  pillar: 'para',
+  hue: 315,
+  icon: 'Microscope',
+  oneLiner: 'Outside the gut, the parasite is usually out of reach of the microscope. The test that makes the diagnosis is serology, a timed specimen, a scraping or a reference-laboratory PCR, and knowing which is the whole skill.',
+  bigIdeas: [
+    'Site plus exposure names the differential before any test is sent. A brain lesion after pork in an endemic area, a liver cyst in a sheep-farming region and a corneal ulcer in a contact lens wearer are three different laboratories.',
+    'Serology answers a different question from direct detection. Antibody says infection at some time; it does not date the infection, does not grade the burden and does not separate active from inactive disease.',
+    'Timing is a specimen variable, not a convenience. Schistosoma haematobium eggs peak in urine between noon and 3 PM, Wuchereria microfilariae at night, Loa loa at midday, and a Trichomonas wet mount must be read within the hour.',
+    'Some lesions must not be aspirated blindly, and some must. A hydatid cyst leaks and sensitises; a bone marrow or skin lesion in suspected leishmaniasis is exactly where the amastigote lives.',
+    'Three findings should make any laboratory think parasite: eosinophilia above 450/µL, a travel or exposure history, and an unexplained cystic lesion.',
+    'Three tissue protozoa are emergencies in which the wet mount beats everything: motile amoebae in cerebrospinal fluid, Strongyloides larvae in sputum or cerebrospinal fluid, and a positive malaria film.',
+  ],
+  tools: ['tissue-para-picker', 'toxo-serology', 'eosinophil-trail', 'csf-amoeba'],
+  facts: [
+    {
+      title: 'Define the words used outside the gut',
+      body: '- Amastigote: the intracellular, aflagellate stage of Leishmania and Trypanosoma cruzi, 1 to 5 by 1 to 2 µm, recognised by a nucleus plus a rod-shaped kinetoplast.\n- Tachyzoite: the rapidly dividing stage of Toxoplasma gondii in acute infection. Bradyzoite: the slow stage inside a tissue cyst, the latent form that reactivates.\n- Cysticercus: the larval bladder of Taenia solium in tissue; in brain it is neurocysticercosis.\n- Hydatid cyst: the fluid-filled larval stage of Echinococcus, whose sediment of protoscolices and free hooklets is called hydatid sand.\n- Trophozoite in cerebrospinal fluid: a motile free-living amoeba, seen on a wet mount of fresh, unspun fluid.\n- Serology: antibody to the parasite, which shows exposure. Direct detection: the organism, its antigen or its DNA, which shows presence.\n- Avidity: how tightly IgG binds, which rises with time since infection and is used to date it.',
+      src: ['pa-dpdx-leish', 'pa-dpdx-toxo', 'pa-dpdx-cysticerc', 'pa-dpdx-echino', 'pa-dpdx-fla'],
+    },
+    {
+      title: 'Toxoplasma: what a positive IgG and a positive IgM each mean',
+      body: 'A positive IgG means infection at some time. IgM is the trap: it can remain positive as long as 18 months after a newly acquired infection, so a single positive IgM cannot date the illness and cannot by itself diagnose acute infection. When the timing matters, the samples go to a reference laboratory for a confirmatory panel; in the United States that is the Jack S. Remington Laboratory for Specialty Diagnostics.',
+      src: ['pa-dpdx-toxo'],
+    },
+    {
+      title: 'IgG avidity: the test that dates the infection',
+      body: 'Avidity rises over months. On the common commercial bands, an avidity index of 60% or more means infection more than 3 months earlier, 50% or less is consistent with infection within the past 3 months, and 50 to 60% is borderline and undetermined; some assays use lower cut-offs, around 30% low and 30 to 40% borderline. A high avidity index obtained in the FIRST trimester excludes infection acquired during that pregnancy. Low avidity can persist for as long as a year, so the test is used to rule recent infection OUT, not to rule it in.',
+      src: ['pa-avidity-2022'],
+      varies: true,
+    },
+    {
+      title: 'The newborn work-up for congenital toxoplasmosis',
+      body: 'Test the newborn for IgG, IgM and IgA. An IgM drawn before 5 days of age and an IgA before 10 days may reflect contamination with maternal blood rather than the infant producing antibody, so a positive result at that age is repeated. Maternal IgG crosses the placenta and falls over months, so serial IgG is what distinguishes transferred from infant antibody. Toxoplasma DNA can be detected in amniotic fluid by PCR when fetal infection is in question.',
+      src: ['pa-dpdx-toxo'],
+    },
+    {
+      title: 'Trichomonas vaginalis: the wet mount and what replaced it',
+      body: 'The trophozoite is pyriform, 7 to 30 µm, with four anterior flagella and a fifth along an undulating membrane; motility is the finding, so the slide is read at once. Wet mount sensitivity is 44 to 68% against culture and falls to 20% within 1 h of collection. Culture reaches 44 to 75% and takes 3 to 7 days. Nucleic acid amplification is now the test: Aptima 95.3 to 100% sensitive and 95.2 to 100% specific, Probe Tec TV Qx 98.3% and 99.6%, Max CTGCTV2 96.2 to 100% and 99.1 to 100%, Xpert TV 99.5 to 100% and 99.4 to 99.9%. The OSOM antigen test is 82 to 95% sensitive but must not be used in men, where it falls to 38% against Aptima.',
+      src: ['pa-cdc-trich', 'pa-dpdx-trichomonas'],
+      updated: 'Updated 2025',
+    },
+    {
+      title: 'Specimen choice for Trichomonas',
+      body: 'In women, vaginal secretions are the preferred specimen, because urine performs less well; in men the specimen is a urethral swab, urine sediment or semen. A wet mount read from a specimen that travelled across the hospital has already lost most of its sensitivity, which is the single commonest reason trichomoniasis is missed in a clinic that still relies on microscopy.',
+      src: ['pa-cdc-trich', 'pa-dpdx-trichomonas'],
+    },
+    {
+      title: 'Amoebic liver abscess: serology is the test',
+      body: 'Antibody detection is most useful in extraintestinal disease, and EIA detects E. histolytica antibody in about 95% of patients with extraintestinal amoebiasis. If antibody is undetectable in a suspected acute liver abscess, a second specimen is drawn 7 to 10 days later rather than the diagnosis being dropped. Stool microscopy has low sensitivity on a single sample and is often negative in liver abscess; trophozoites can be identified in aspirates or biopsies taken at colonoscopy or surgery. Stool antigen kits are designed for stool and perform poorly on fixed or post-treatment specimens.',
+      src: ['pa-dpdx-ameba'],
+    },
+    {
+      title: 'Free-living amoebae: the wet mount that cannot wait',
+      body: 'Naegleria fowleri causes primary amoebic meningoencephalitis after warm fresh water enters the nose; the diagnosis is made by microscopic examination of cerebrospinal fluid, where motile trophozoites 10 to 35 µm may be seen on a wet mount of fresh, unspun fluid and a Giemsa smear shows the morphology. Acanthamoeba (trophozoite 15 to 45 µm with spiky acanthopodia, double-walled cyst 10 to 25 µm) and Balamuthia mandrillaris (trophozoite 15 to 60 µm, cyst 10 to 25 µm) cause granulomatous encephalitis over weeks and are not reliably separable by light microscopy.',
+      src: ['pa-dpdx-fla'],
+    },
+    {
+      title: 'Growing and confirming a free-living amoeba',
+      body: 'Naegleria and Acanthamoeba both grow on non-nutrient agar overlaid with a fine lawn of Escherichia coli in Page saline, where the amoebae eat tracks through the bacteria. Balamuthia does not grow on that plate and is detected in tissue by immunofluorescence or immunoperoxidase. A single CDC real-time PCR targeting the 18S small subunit rRNA gene identifies all three in one reaction. Acanthamoeba keratitis is diagnosed by direct microscopy of corneal scrapings or of pelleted contact lens case contents, with lactophenol blue, acridine orange, silver or calcofluor white stains, and is strongly linked to contact lens wear though it occurs without it.',
+      src: ['pa-dpdx-fla'],
+    },
+    {
+      title: 'Neurocysticercosis and echinococcosis: imaging plus serology',
+      body: 'Neurocysticercosis is diagnosed from history and examination with neuroimaging (MRI and non-contrast CT of the brain), confirmed by an immunoblot based on Taenia solium antigens, which is the antibody test of choice; antibody does not separate active from inactive infection, and definitive diagnosis is the cysticercus in tissue. Cystic echinococcosis rests mainly on ultrasonography supported by serology whose sensitivity runs 60 to 90% depending on the case and the antigen, so a negative result does not rule it out. Aspirated hydatid fluid shows protoscolices and free hooklets, but precautions are needed against allergic reaction and secondary spread if fluid leaks.',
+      src: ['pa-dpdx-cysticerc', 'pa-dpdx-echino'],
+      varies: true,
+    },
+    {
+      title: 'Urinary schistosomiasis: a timed specimen',
+      body: 'Schistosoma haematobium eggs, 110 to 170 by 40 to 70 µm with a conspicuous terminal spine, are sought in urine collected between noon and 3 PM, when excretion peaks. Quantification is by filtering a standard volume through a polycarbonate membrane. Eggs of every Schistosoma species can also appear in stool, so a stool examination does not exclude haematobium and a urine examination does not exclude the others. Antibody indicates schistosome infection at some time and cannot be correlated with clinical status, worm burden, egg production or prognosis.',
+      src: ['pa-dpdx-schisto'],
+    },
+    {
+      title: 'Strongyloides outside the gut',
+      body: 'In hyperinfection and dissemination, filariform larvae appear where they do not belong: sputum, bronchoalveolar lavage, cerebrospinal fluid, ascites and skin. The trigger is most often high-dose corticosteroids, and untreated mortality can approach 90%. Stool microscopy lacks sensitivity and must not be used to rule the infection out before immunosuppression; the CDC filariform-antigen EIA has a sensitivity of 96% and a specificity of 98%, but serology does not separate past from current infection. A laboratory that sees larvae in a respiratory specimen telephones immediately.',
+      src: ['pa-dpdx-strongy', 'pa-cdc-refugee'],
+    },
+    {
+      title: 'Trichinella, Leishmania and the filariae of skin and eye',
+      body: '- Trichinellosis: serology, but antibody is often undetectable until 3 to 5 weeks after infection, well after the acute illness, so paired sera weeks apart are needed to show seroconversion; muscle biopsy shows encysted larvae in striated muscle and eosinophilia supports the diagnosis.\n- Leishmania: amastigotes 1 to 5 by 1 to 2 µm with a prominent kinetoplast in marrow, spleen or skin; culture on a biphasic blood agar base (NNN) with defibrinated rabbit blood, isoenzyme identification taking weeks, and PCR of the rRNA ITS2 giving species within days. Antibody is useful in visceral disease, of limited value in cutaneous disease, and cross-reacts with Trypanosoma cruzi.\n- Onchocerca volvulus: unsheathed microfilariae 220 to 360 µm live in skin, not blood, with no periodicity; a skin snip goes straight into saline or distilled water, microfilariae emerge in 30 to 60 min on a wet mount, then the preparation is fixed in methanol and Giemsa stained.\n- Loa loa: sheathed, 230 to 250 µm, nuclei reaching the tail tip, diurnal periodicity, so blood is drawn between 10 AM and 2 PM.',
+      src: ['pa-dpdx-trichinella', 'pa-dpdx-leish', 'pa-dpdx-oncho', 'pa-dpdx-loa'],
+    },
+    {
+      title: 'Eosinophilic meningitis and the incidental nodule',
+      body: 'Angiostrongylus cantonensis, the rat lungworm, is a common cause of eosinophilic meningitis; the cerebrospinal fluid shows raised pressure, protein, leucocytes and eosinophils, and larvae are only rarely found in fluid or brain tissue, so CDC offers a real-time PCR on at least 2 mL of cerebrospinal fluid kept cold. At the other extreme of urgency, human dirofilariasis presents as a pulmonary coin lesion on chest radiography that may be mistaken for malignancy, often with mild eosinophilia, or as a subcutaneous nodule; it is diagnosed by histology of the excised lesion, because no serologic or molecular test is available in the United States.',
+      src: ['pa-dpdx-angio', 'pa-dpdx-dirofilaria'],
+    },
+    {
+      title: 'When eosinophilia helps, and when it says nothing',
+      body: 'CDC refugee screening defines eosinophilia as more than 450 eosinophils/µL and treats it as a reason to evaluate for helminth infection, because it tracks tissue migration by worms. It is therefore highest during migration (acute schistosomiasis, Trichinella in muscle, Strongyloides, the filariae) and can fall to normal once a larva has encysted or a cyst has walled off, as in established neurocysticercosis or an intact hydatid cyst. The tissue protozoa in this topic, Toxoplasma, Leishmania and the free-living amoebae, are not eosinophil-driven at all, so a normal count argues against none of them.',
+      src: ['pa-cdc-refugee', 'pa-dpdx-trichinella', 'pa-dpdx-echino'],
+    },
+  ],
+  traps: [
+    'Calling a positive Toxoplasma IgM an acute infection. It can stay positive as long as 18 months, and timing needs a reference confirmatory panel.',
+    'Reading a high avidity index as proof of safety at any gestation. Only a high result in the first trimester excludes infection acquired during that pregnancy.',
+    'Reading a low avidity index as proof of recent infection. Low avidity can persist for as long as a year; the test rules recent infection out, not in.',
+    'Accepting a newborn IgM drawn before 5 days, or an IgA before 10 days, as the infant antibody; either may be maternal blood contamination.',
+    'Excluding trichomoniasis on a negative wet mount, especially one read an hour after collection, when sensitivity has fallen to 20%.',
+    'Using the OSOM antigen test in men, where sensitivity is 38% against Aptima.',
+    'Excluding amoebic liver abscess on a negative stool. Serology is the test, and a negative antibody in suspected acute abscess is repeated 7 to 10 days later.',
+    'Centrifuging and fixing cerebrospinal fluid before looking for amoebae. Motility on a fresh wet mount is the finding, and the call to the clinician cannot wait for culture.',
+    'Excluding cystic echinococcosis on negative serology, whose sensitivity is only 60 to 90%, or aspirating the cyst without precautions against leakage.',
+    'Collecting a urine for Schistosoma haematobium at the start of clinic. Egg excretion peaks between noon and 3 PM.',
+    'Using a stool examination to clear a patient for corticosteroids. Strongyloides serology is the test, and larvae in sputum later are a telephone call, not a report.',
+    'Taking a normal eosinophil count as evidence against a tissue parasite. Encysted helminths and all the tissue protozoa can leave it normal.',
+  ],
+});
+
+questions.push(
+  {
+    id: 'tissue-para-1', topic: 'tissue-para',
+    stem: 'A woman at 9 weeks of gestation has Toxoplasma IgG positive and IgM positive on screening. The avidity index returns at 78%. What does this mean for the pregnancy?',
+    choices: [
+      'Acute infection; amniotic fluid PCR is indicated immediately',
+      'Infection acquired before this pregnancy',
+      'Timing cannot be determined from these results',
+      'The IgM is certainly a false positive and no further testing is needed',
+      'Infection within the past month, because IgM is positive',
+    ],
+    answer: 1,
+    why: 'An avidity index of 60% or more means infection more than 3 months earlier, and a high index obtained in the first trimester therefore excludes infection acquired during this pregnancy. IgM can persist as long as 18 months, which is why its positivity here does not indicate acute infection. A borderline index of 50 to 60%, not this one, is the result that leaves timing undetermined.',
+    src: ['pa-avidity-2022', 'pa-dpdx-toxo'],
+  },
+  {
+    id: 'tissue-para-2', topic: 'tissue-para',
+    stem: 'A 3-day-old whose mother seroconverted for Toxoplasma in the third trimester has IgG positive, IgM positive and IgA positive. What is the correct interpretation?',
+    choices: [
+      'Congenital infection is confirmed by the IgM',
+      'The IgG is the infant response and the IgM is maternal',
+      'IgM before 5 days and IgA before 10 days may be maternal blood contamination; repeat them',
+      'Serology cannot be used in newborns at all, because maternal antibody crosses the placenta; only PCR of blood is valid',
+      'The IgA excludes congenital infection',
+    ],
+    answer: 2,
+    why: 'CDC states that an IgM drawn before 5 days of age and an IgA before 10 days may reflect contamination with maternal blood, so a positive result at this age is repeated rather than acted on. Maternal IgG crosses the placenta, so it is the transferred antibody and falls over months, while IgM and IgA do not cross, which is why the contamination caveat exists. Serology remains the main newborn work-up alongside amniotic fluid PCR when fetal infection was in question.',
+    src: ['pa-dpdx-toxo'],
+  },
+  {
+    id: 'tissue-para-3', topic: 'tissue-para',
+    stem: 'A clinic sends a vaginal swab for a Trichomonas wet mount. The slide reaches the laboratory 70 min later and shows no motile organisms. What should the report say?',
+    choices: [
+      'Negative for Trichomonas vaginalis',
+      'Insufficient specimen for interpretation',
+      'Negative; repeat the wet mount in 1 week',
+      'Negative; culture is now the test of choice, at 44 to 75% sensitivity, and takes 3 to 7 days to grow the trophozoite from the swab',
+      'Negative wet mount; sensitivity falls to 20% an hour after collection, so a nucleic acid amplification test is advised',
+    ],
+    answer: 4,
+    why: 'Wet mount sensitivity is 44 to 68% against culture and drops to 20% within 1 h of collection, so a negative slide read at 70 min carries almost no information and the report has to say so. Culture is more sensitive than a stale wet mount but at 44 to 75% it is still well below the amplification tests, which reach 95 to 100%. Repeating the same delayed method a week later repeats the same failure.',
+    src: ['pa-cdc-trich'],
+  },
+  {
+    id: 'tissue-para-4', topic: 'tissue-para',
+    stem: 'A 44-year-old from Mexico has right upper quadrant pain, fever and a 6 cm liver lesion. Three stool examinations show no parasites. Which test is most likely to make the diagnosis?',
+    choices: [
+      'A fourth stool for ova and parasites',
+      'Stool antigen for Entamoeba histolytica',
+      'Serum E. histolytica antibody by EIA',
+      'Blind percutaneous aspiration for microscopy',
+      'A multiplex gastrointestinal panel',
+    ],
+    answer: 2,
+    why: 'Antibody detection is most useful in extraintestinal disease and EIA detects E. histolytica antibody in about 95% of patients with extraintestinal amoebiasis, so serology is the test here. Stool examinations and stool antigen interrogate the gut, which is frequently clear in liver abscess, and a fourth specimen or a panel adds nothing. If the antibody is undetectable in a suspected acute abscess, the answer is a second specimen 7 to 10 days later rather than a needle.',
+    src: ['pa-dpdx-ameba'],
+  },
+  {
+    id: 'tissue-para-5', topic: 'tissue-para',
+    stem: 'A 14-year-old develops severe headache, fever and neck stiffness 5 days after diving in a warm freshwater lake. Cerebrospinal fluid is turbid with 1,900 neutrophils/µL, glucose 28 mg/dL and no organisms on Gram stain. What does the laboratory do next, and with what urgency?',
+    choices: [
+      'Examine a wet mount of fresh, unspun cerebrospinal fluid for motile trophozoites and telephone the finding at once',
+      'Fix and centrifuge the fluid and request a trichrome stain in the morning',
+      'Set up bacterial culture alone and await 48 h growth',
+      'Send cerebrospinal fluid for Toxoplasma PCR',
+      'Report a bacterial meningitis picture and take no further parasitology action until the bacterial cultures have been held for a full 48 h',
+    ],
+    answer: 0,
+    why: 'Primary amoebic meningoencephalitis is diagnosed by microscopic examination of cerebrospinal fluid, where motile trophozoites may be seen on a wet mount, and the exposure plus a purulent fluid with no bacteria on Gram stain is the classic picture. Fixing or centrifuging first destroys the motility that identifies the organism, and waiting for morning or for bacterial culture wastes the only useful window. Toxoplasma causes a mass lesion in immunosuppression, not this acute picture after a dive.',
+    src: ['pa-dpdx-fla'],
+  },
+  {
+    id: 'tissue-para-6', topic: 'tissue-para',
+    stem: 'A contact lens wearer has a painful corneal ulcer unresponsive to antibacterial drops. Which specimen and method are most likely to identify the cause?',
+    choices: [
+      'Serum antibody to Acanthamoeba',
+      'Conjunctival swab for bacterial culture only, repeated once the antibacterial drops have been stopped for 48 h to improve the yield',
+      'Corneal scrapings and pelleted contact lens case contents for microscopy and non-nutrient agar culture with an E. coli overlay',
+      'Vitreous tap for 18S PCR',
+      'Tear film cytology',
+    ],
+    answer: 2,
+    why: 'Acanthamoeba keratitis is diagnosed by direct microscopy of corneal scrapings or of pelleted contact lens case contents, with culture on non-nutrient agar with Page saline and an E. coli overlay. Serology plays no part in keratitis, and a conjunctival swab for bacteria answers the question that has already failed. A vitreous tap is invasive and the organism is in the cornea, not the vitreous.',
+    src: ['pa-dpdx-fla'],
+  },
+  {
+    id: 'tissue-para-7', topic: 'tissue-para',
+    stem: 'A man from Egypt has painless haematuria. The clinic collects urine at 08:30 and the laboratory finds no eggs. What is the most important flaw, and what is the fix?',
+    choices: [
+      'The urine should have been cultured; repeat with culture',
+      'Egg excretion peaks between noon and 3 PM; repeat the collection in that window and filter a standard volume',
+      'Only serology can diagnose urinary schistosomiasis',
+      'Eggs of S. haematobium appear only in stool, so send a concentrated stool examination instead of repeating the urine',
+      'The specimen needed formalin fixation before examination',
+    ],
+    answer: 1,
+    why: 'CDC gives noon to 3 PM as the recommended collection time for Schistosoma haematobium, and quantification is by filtering a standard urine volume through a polycarbonate membrane, so an 08:30 specimen may simply have been taken at the wrong hour. Serology shows only infection at some time and cannot be correlated with worm burden or egg production. Eggs of all Schistosoma species can appear in stool, so a stool examination supplements but does not replace the timed urine.',
+    src: ['pa-dpdx-schisto'],
+  },
+  {
+    id: 'tissue-para-8', topic: 'tissue-para',
+    stem: 'A 29-year-old develops fever, periorbital oedema and myalgia 12 days after a wild boar barbecue. Eosinophils are 2,100/µL. Trichinella serology is negative. What is the explanation?',
+    choices: [
+      'Trichinellosis is excluded by the negative serology',
+      'Antibody is often undetectable until 3 to 5 weeks after infection; draw paired sera to show seroconversion',
+      'Serology cross-reacts with Toxocara and the other tissue nematodes, so a negative result is uninterpretable here',
+      'Muscle biopsy is the only valid test at any time point',
+      'The eosinophilia points away from a helminth',
+    ],
+    answer: 1,
+    why: 'CDC states that Trichinella antibody is often not detectable until 3 to 5 weeks after infection, well after the acute illness, so a negative test at day 12 is expected and paired sera weeks apart are what demonstrate seroconversion. Muscle biopsy shows encysted larvae and is useful, but it is not the only test and is not required first. Eosinophilia of 2,100/µL is well above the 450/µL threshold and supports rather than argues against a tissue helminth.',
+    src: ['pa-dpdx-trichinella', 'pa-cdc-refugee'],
+  },
+  {
+    id: 'tissue-para-9', topic: 'tissue-para',
+    stem: 'A patient with a calcified brain lesion and a history of pork exposure has a positive Taenia solium immunoblot. What does the serology establish?',
+    choices: [
+      'Active neurocysticercosis requiring urgent intervention',
+      'Nothing, because the immunoblot is not the antibody test of choice for cysticercosis in the United States',
+      'Intestinal taeniasis, which can be confirmed by stool eggs',
+      'Exposure to T. solium; antibody does not separate active from inactive infection',
+      'A false positive, because calcified lesions are seronegative',
+    ],
+    answer: 3,
+    why: 'The immunoblot based on T. solium antigens is the antibody test of choice, but CDC notes that antibody tests do not distinguish active from inactive infection, so a positive result with a calcified lesion is consistent with past, now inactive, disease. Definitive diagnosis remains the cysticercus in tissue, and management follows the imaging and the clinical picture. Intestinal taeniasis is a separate diagnosis made from eggs or proglottids in stool, and the egg cannot give a species.',
+    src: ['pa-dpdx-cysticerc'],
+  },
+);
+
+flashcards.push(
+  { id: 'fc-tissue-para-1', topic: 'tissue-para', front: 'What does a positive Toxoplasma IgM tell you?', back: 'Less than it seems. IgM can stay positive as long as 18 months after a new infection, so timing needs avidity and a reference confirmatory panel.' },
+  { id: 'fc-tissue-para-2', topic: 'tissue-para', front: 'Toxoplasma IgG avidity bands', back: 'Index 60% or more: infection over 3 months ago. 50% or less: within 3 months. 50 to 60%: undetermined. High avidity in the FIRST trimester excludes infection during that pregnancy; low avidity may persist a year.' },
+  { id: 'fc-tissue-para-3', topic: 'tissue-para', front: 'Why repeat a newborn Toxoplasma IgM or IgA?', back: 'IgM before 5 days and IgA before 10 days of age may reflect contamination with maternal blood, not the infant response.' },
+  { id: 'fc-tissue-para-4', topic: 'tissue-para', front: 'Trichomonas wet mount sensitivity', back: '44 to 68% against culture, falling to 20% within 1 h of collection. Culture 44 to 75%. Amplification tests 95 to 100%.' },
+  { id: 'fc-tissue-para-5', topic: 'tissue-para', front: 'Where must the OSOM Trichomonas antigen test not be used?', back: 'In men: sensitivity is 38% compared with Aptima. In women it is 82 to 95% sensitive and 97 to 100% specific.' },
+  { id: 'fc-tissue-para-6', topic: 'tissue-para', front: 'The test for amoebic liver abscess', back: 'Serum E. histolytica antibody: EIA detects it in about 95% of extraintestinal cases. If negative in a suspected acute abscess, repeat in 7 to 10 days. Stool is often negative.' },
+  { id: 'fc-tissue-para-7', topic: 'tissue-para', front: 'How are the free-living amoebae grown and confirmed?', back: 'Naegleria and Acanthamoeba grow on non-nutrient agar with an E. coli lawn in Page saline; Balamuthia does not. One CDC real-time PCR on the 18S rRNA gene identifies all three.' },
+  { id: 'fc-tissue-para-8', topic: 'tissue-para', front: 'Specimen for Acanthamoeba keratitis', back: 'Corneal scrapings and pelleted contact lens case contents, for direct microscopy (lactophenol blue, acridine orange, silver, calcofluor white) and non-nutrient agar culture. Serology has no role.' },
+  { id: 'fc-tissue-para-9', topic: 'tissue-para', front: 'When is urine collected for Schistosoma haematobium?', back: 'Between noon and 3 PM, when egg excretion peaks; quantify by filtering a standard volume through a polycarbonate membrane. Eggs of all species can also appear in stool.' },
+  { id: 'fc-tissue-para-10', topic: 'tissue-para', front: 'Why is Echinococcus serology not enough?', back: 'Sensitivity is only 60 to 90% depending on the case and the antigen, so a negative result does not rule it out; ultrasonography carries the diagnosis, and aspirated fluid risks leakage and sensitisation.' },
+  { id: 'fc-tissue-para-11', topic: 'tissue-para', front: 'When does Trichinella serology turn positive?', back: 'Often not until 3 to 5 weeks after infection, after the acute illness, so paired sera weeks apart are needed; muscle biopsy shows encysted larvae.' },
+  { id: 'fc-tissue-para-12', topic: 'tissue-para', front: 'The three findings that should prompt parasite testing anywhere', back: 'Eosinophilia above 450/µL, a travel or exposure history, and an unexplained cystic lesion. A normal eosinophil count excludes nothing: encysted helminths and all tissue protozoa can leave it normal.' },
+);
+
+cases.push(
+  {
+    id: 'case-tissue-para-1', topic: 'tissue-para',
+    title: 'A positive IgM at 11 weeks',
+    setting: 'A 28-year-old at 11 weeks of gestation has Toxoplasma screening sent after she mentions a new kitten. IgG is positive and IgM is positive. She is well. The obstetric team telephones the laboratory in some alarm.',
+    steps: [
+      {
+        prompt: 'What does the laboratory say about the IgM result on its own?',
+        data: [
+          { label: 'Toxoplasma IgG', value: 'Positive' },
+          { label: 'Toxoplasma IgM', value: 'Positive', flag: 'high' },
+          { label: 'Gestation', value: '11 weeks' },
+        ],
+        choices: [
+          { text: 'It confirms infection within the past month', feedback: 'IgM can remain positive as long as 18 months after a newly acquired infection; it does not date anything by itself.' },
+          { text: 'A single IgM cannot date the infection: avidity and a reference confirmatory panel are needed', correct: true, feedback: 'Right. CDC states IgM can persist up to 18 months, so timing requires the confirmatory panel.' },
+          { text: 'It is certainly a false positive, which is common with Toxoplasma IgM assays, and can be ignored', feedback: 'Some IgM results are falsely positive, but that cannot be assumed; the result has to be resolved.' },
+          { text: 'It means the fetus is already infected', feedback: 'Maternal serology says nothing directly about fetal infection; amniotic fluid PCR addresses that question.' },
+        ],
+      },
+      {
+        prompt: 'The IgG avidity index returns at 81%. How is that read at 11 weeks?',
+        data: [
+          { label: 'Avidity index', value: '81%' },
+          { label: 'Gestation at sampling', value: '11 weeks (first trimester)' },
+          { label: 'Symptoms', value: 'None' },
+        ],
+        choices: [
+          { text: 'Borderline: timing undetermined', feedback: 'Borderline is 50 to 60%; 81% is comfortably in the high band.' },
+          { text: 'High avidity: infection over 3 months ago, and in the first trimester that excludes infection during this pregnancy', correct: true, feedback: 'Correct. 60% or more means infection more than 3 months earlier, and a high result in the first trimester excludes acquisition during gestation.' },
+          { text: 'Low avidity: recent infection not excluded', feedback: 'Low is 50% or less, where recent infection cannot be excluded because low avidity can persist up to a year.' },
+          { text: 'Avidity cannot be interpreted while IgM is positive', feedback: 'Avidity exists precisely to resolve a positive IgM; that is its purpose.' },
+        ],
+      },
+      {
+        prompt: 'The team asks whether amniotic fluid PCR should be arranged. What does the laboratory advise?',
+        data: [
+          { label: 'Interpretation', value: 'Infection before this pregnancy' },
+          { label: 'Fetal ultrasound', value: 'Normal for dates' },
+          { label: 'Maternal immune status', value: 'Immunocompetent' },
+        ],
+        choices: [
+          { text: 'Arrange amniotic fluid PCR now because IgM is positive', feedback: 'PCR of amniotic fluid addresses suspected fetal infection; the avidity result has already placed acquisition before conception.' },
+          { text: 'No invasive test: the avidity result places infection before conception; document the result and the reasoning', correct: true, feedback: 'Right. The question the PCR would answer has already been answered serologically, and amniocentesis carries its own risk.' },
+          { text: 'Repeat the maternal IgM monthly until it becomes negative, and manage the pregnancy as high risk with serial scans until then', feedback: 'Watching an IgM that may persist 18 months adds anxiety and no information.' },
+          { text: 'Treat the mother and test the newborn only', feedback: 'Treatment is not a laboratory decision here, and nothing indicates infection acquired in pregnancy.' },
+        ],
+      },
+      {
+        prompt: 'What does the final report say?',
+        data: [
+          { label: 'IgG', value: 'Positive' },
+          { label: 'IgM', value: 'Positive' },
+          { label: 'IgG avidity', value: '81% (high)' },
+        ],
+        choices: [
+          { text: 'Toxoplasma IgG and IgM positive; nothing further', feedback: 'That leaves the clinician with the frightening half of the result and none of its resolution.' },
+          { text: 'IgG and IgM positive with high-avidity IgG at 11 weeks, consistent with infection acquired before this pregnancy, with the 60% band and the first-trimester rule stated', correct: true, feedback: 'Correct. The interpretation, the cut-off used and the gestational caveat all belong in the report.' },
+          { text: 'Acute toxoplasmosis', feedback: 'The avidity result directly contradicts that conclusion.' },
+          { text: 'Immune, no risk at any gestation', feedback: 'Overstated. Reactivation matters in immunosuppression, and the first-trimester rule is specific to when the sample was drawn.' },
+        ],
+      },
+    ],
+    takeaway: 'A positive Toxoplasma IgM in pregnancy is a question, not an answer. Avidity dates it: 60% or more means more than 3 months, and a high result drawn in the first trimester excludes infection acquired during that pregnancy, which is what stops an unnecessary amniocentesis.',
+    src: ['pa-dpdx-toxo', 'pa-avidity-2022'],
+  },
+  {
+    id: 'case-tissue-para-2', topic: 'tissue-para',
+    title: 'Headache after a lake dive',
+    setting: 'A previously well 16-year-old is admitted with 2 days of severe frontal headache, fever to 39.4 degrees C, vomiting and neck stiffness, 6 days after jumping into a warm freshwater lake in August. Cerebrospinal fluid is turbid.',
+    steps: [
+      {
+        prompt: 'Cerebrospinal fluid shows 2,100 white cells/µL with 92% neutrophils, protein 180 mg/dL, glucose 24 mg/dL, and the Gram stain shows no organisms. What is added to the bacterial work-up?',
+        data: [
+          { label: 'CSF white cells', value: '2,100/µL (92% neutrophils)', flag: 'high' },
+          { label: 'CSF glucose', value: '24 mg/dL', flag: 'low' },
+          { label: 'Gram stain', value: 'No organisms seen' },
+        ],
+        choices: [
+          { text: 'Nothing: treat as partially treated bacterial meningitis', feedback: 'A purulent fluid with no bacteria after a warm freshwater dive is the described picture of primary amoebic meningoencephalitis.' },
+          { text: 'A wet mount of fresh, unspun cerebrospinal fluid examined for motile trophozoites', correct: true, feedback: 'Right. The diagnosis is made by microscopic examination of cerebrospinal fluid, where motile trophozoites may be detected on a wet mount.' },
+          { text: 'Cryptococcal antigen alone', feedback: 'Reasonable in an immunosuppressed patient with a lymphocytic fluid, but this is a neutrophilic fluid in a well teenager after a dive.' },
+          { text: 'Acid-fast staining of the sediment', feedback: 'Tuberculous meningitis gives a lymphocytic fluid over weeks, not a 2-day neutrophilic illness.' },
+        ],
+      },
+      {
+        prompt: 'The wet mount shows amoeboid cells about 15 µm across moving with blunt pseudopodia. What is reported and what is set up?',
+        data: [
+          { label: 'Wet mount', value: 'Motile amoeboid cells, about 15 µm', flag: 'high' },
+          { label: 'Giemsa smear', value: 'Trophozoites with typical morphology' },
+          { label: 'Bacterial culture', value: 'No growth at 18 h' },
+        ],
+        choices: [
+          { text: 'Report macrophages and continue bacterial work-up', feedback: 'Macrophages do not move across a wet mount with directional pseudopodia, and the Giemsa morphology supports an amoeba.' },
+          { text: 'Report motile amoebic trophozoites, telephone immediately, and set up non-nutrient agar with an E. coli lawn', correct: true, feedback: 'Correct. Culture on non-nutrient agar overlaid with a fine lawn of E. coli in Page saline enhances detection, and the clinical team needs the result now.' },
+          { text: 'Fix the remaining fluid in formalin and send it for histological examination with special stains at the reference centre', feedback: 'That destroys the motility and the viable organism the culture needs.' },
+          { text: 'Hold the result until a species is confirmed', feedback: 'The group-level finding changes management at once; species confirmation follows by PCR.' },
+        ],
+      },
+      {
+        prompt: 'What confirms the organism, and where does that test live?',
+        data: [
+          { label: 'Agar plate at 24 h', value: 'Tracks through the bacterial lawn' },
+          { label: 'Clinical course', value: 'Acute, 6 days after exposure' },
+          { label: 'Exposure', value: 'Warm fresh water, water up the nose' },
+        ],
+        choices: [
+          { text: 'Serum antibody to Naegleria fowleri', feedback: 'Antibody has no role in an illness that is diagnosed and treated within days.' },
+          { text: 'A CDC real-time PCR on the 18S small subunit rRNA gene, which identifies Naegleria, Acanthamoeba and Balamuthia in one reaction', correct: true, feedback: 'Right. One reaction covers all three, and a reference centre runs it.' },
+          { text: 'Subculture to blood agar at 35 degrees C and identify the isolate biochemically on the same panel used for the bacterial isolates', feedback: 'Amoebae are not identified biochemically and do not grow as colonies on blood agar.' },
+          { text: 'Electron microscopy of the plate growth', feedback: 'Too slow and unnecessary when a single PCR separates the three genera.' },
+        ],
+      },
+      {
+        prompt: 'A month later the same laboratory receives corneal scrapings from a contact lens wearer with a painful ulcer. How does that work-up differ?',
+        data: [
+          { label: 'Specimen', value: 'Corneal scrapings plus pelleted contact lens case contents' },
+          { label: 'Course', value: 'Weeks of pain, no response to antibacterial drops' },
+          { label: 'Suspected organism', value: 'Acanthamoeba' },
+        ],
+        choices: [
+          { text: 'The same cerebrospinal fluid wet mount protocol applies unchanged', feedback: 'The specimen and the stains differ, even though both culture on the same kind of plate.' },
+          { text: 'Direct microscopy of the scrapings and lens case pellet with calcofluor white or related stains, plus non-nutrient agar culture with an E. coli overlay', correct: true, feedback: 'Correct. CDC names corneal scrapings and pelleted lens case contents, with lactophenol blue, acridine orange, silver or calcofluor white, and culture on non-nutrient agar with Page saline.' },
+          { text: 'Serology for Acanthamoeba', feedback: 'Serology plays no part in keratitis.' },
+          { text: 'Blood cultures and an 18S PCR on blood', feedback: 'The organism is in the cornea; blood does not carry it in keratitis.' },
+        ],
+      },
+    ],
+    takeaway: 'A purulent cerebrospinal fluid with no bacteria after warm freshwater exposure is a wet mount, examined fresh and unspun, and telephoned the moment trophozoites move. Non-nutrient agar with an E. coli lawn grows Naegleria and Acanthamoeba but not Balamuthia, and one CDC 18S PCR names all three.',
+    src: ['pa-dpdx-fla'],
+  },
+);
+
+notConfirmed.push(
+  'The 3-day rule, under which an inpatient whose diarrhoea begins after hospital day 3 is tested for Clostridioides difficile instead of for parasites, is standard laboratory practice but was not found on any CDC page read for this domain; the handbook that carries it is licensed and is not reproduced here.',
+  'Mineral oil is listed by CDC among the materials that make a stool specimen unsatisfactory, but no clearance period is given for it, unlike barium or bismuth (7 to 10 days) and antimicrobial agents (2 to 3 weeks).',
+  'The Giemsa buffer pH that brings out Schuffner dots is not stated on the DPDx microscopic examination page and the separate DPDx staining page was not read, so the app says only that the stain must be correctly buffered and free of precipitate.',
+  'Drawn films and micrometer tools scale every cell against a 7.5 µm normal red cell, which is the standard haematology mean cell diameter rather than a DPDx figure; DPDx expresses parasite size relative to the host red cell instead of in absolute micrometres.',
+  'The statement that tissue protozoa (Toxoplasma, Leishmania, the free-living amoebae) do not raise the eosinophil count is drawn from CDC framing eosinophilia as a marker for helminth infection, not from an explicit statement that these protozoa spare it.',
+  'Entamoeba moshkovskii is named with E. histolytica and E. dispar as morphologically identical on the CDC amebiasis page; the relative frequency of each species behind a microscopic "E. histolytica/E. dispar" report was not taken from a primary prevalence study.',
+  'The claim that a thick film concentrates about 30 times is the conventional teaching figure; DPDx states only that thick smears allow more efficient detection with increased sensitivity, without a multiplier.',
+  'BioFire FilmArray gastrointestinal panel targets were read from the manufacturer information sheet rather than from the FDA clearance summary.',
 );

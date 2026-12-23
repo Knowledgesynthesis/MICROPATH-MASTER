@@ -36,8 +36,12 @@ const SOURCES: Source[] = [
   { id: 'ip-kakoullis-2024', label: 'Kakoullis L and others. Bronchoscopy-related outbreaks and pseudo-outbreaks: a systematic review. Infect Control Hosp Epidemiol 2024;45:509-19', year: 2024, url: 'https://cambridge.org/core/services/aop-cambridge-core/content/view/57EDBE96037BEC84C820411CF8773DA2/S0899823X23002507a.pdf/bronchoscopy-related-outbreaks-and-pseudo-outbreaks-a-systematic-review.pdf', note: 'abstract and visible text only; full text paywalled' },
   { id: 'ip-wang-2023', label: 'Wang Y and others. Impact of selective reporting of antimicrobial susceptibility testing report on clinicians prescribing behavior of antibiotics. Front Pharmacol 2023;14:1225531', year: 2023, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10571699/' },
   { id: 'ip-acsqhc-abg', label: 'Australian Commission on Safety and Quality in Health Care. Specification for a hospital cumulative antibiogram', year: 2026, url: 'https://www.safetyandquality.gov.au/sites/default/files/2026-08/Specification-for-a-Hospital-Cumulative-Antibiogram.pdf', note: 'openly readable specification aligned with CLSI M39, which is licensed and is not reproduced here' },
+  { id: 'ip-cdc-labsteward', label: 'Centers for Disease Control and Prevention. Key activities and roles for microbiology laboratory staff in antibiotic stewardship programs', year: 2020, url: 'https://www.cdc.gov/antibiotic-use/media/pdfs/key-activities-laboratory-stewardship-508.pdf' },
+  { id: 'ip-nndss-timeframe', label: 'Council of State and Territorial Epidemiologists and CDC. National notifiable conditions: notification requirements by timeframe', year: 2016, url: 'https://ndc.services.cdc.gov/wp-content/uploads/2021/02/NNC-2016-Notification-Requirements-By-Timeframe.pdf' },
+  { id: 'ip-cdc-norovirus', label: 'Centers for Disease Control and Prevention and HICPAC. Guideline for the prevention and control of norovirus gastroenteritis outbreaks in healthcare settings', year: 2011, url: 'https://www.cdc.gov/infection-control/media/pdfs/Guidelines-Norovirus-Gen-508.pdf', note: 'publication year not confirmed in the fetched text; hosted on the current CDC infection control pages' },
+  { id: 'ip-huang-2013', label: 'Huang AM and others. Impact of rapid organism identification via MALDI-TOF combined with antimicrobial stewardship team intervention in adult patients with bacteremia and candidemia. Clin Infect Dis 2013;57:1237-45 (doi 10.1093/cid/cit498)', year: 2013, url: 'https://pubmed.ncbi.nlm.nih.gov/23899684/', note: 'read as the PubMed record with the structured abstract; full text not opened' },
+  { id: 'ip-hurst-2016', label: 'Hurst AL and others. Handshake stewardship: a highly effective rounding-based antimicrobial optimization service. Pediatr Infect Dis J 2016;35:1104-10 (doi 10.1097/INF.0000000000001245)', year: 2016, url: 'https://pubmed.ncbi.nlm.nih.gov/27254036/', note: 'read as the PubMed record with the structured abstract; full text not opened' },
 ];
-
 /* ═══════════════════ 1. isolation precautions ═══════════════════ */
 
 const T_PREC: Topic = {
@@ -162,9 +166,9 @@ const Q_PREC: Question[] = [
     stem: 'A 4-year-old is admitted with fever and a vesicular rash in several crops. The ward asks which precautions to use.',
     choices: [
       'Droplet precautions until 24 h of therapy',
-      'Contact precautions until the rash fades',
+      'Contact precautions until the rash fades and the child is afebrile',
       'Airborne and contact precautions until lesions are dry and crusted',
-      'Airborne precautions until 4 days after rash onset',
+      'Airborne precautions alone until 4 days after the rash first appeared',
       'Standard precautions with the lesions covered',
     ],
     answer: 2,
@@ -176,7 +180,7 @@ const Q_PREC: Question[] = [
     topic: 'precautions',
     stem: 'A resident states that droplet precautions are needed because droplets travel less than six feet. What does the current CDC guideline actually say?',
     choices: [
-      'Proximity under 3 feet is associated with increased risk, and the mask goes on at room entry',
+      'Proximity under 3 feet raises risk; the mask goes on at room entry',
       'Droplets travel exactly 6 feet and a mask is needed within that radius',
       'Droplets travel 3 feet, beyond which no mask is needed',
       'Droplet pathogens need an airborne infection isolation room',
@@ -191,7 +195,7 @@ const Q_PREC: Question[] = [
     topic: 'precautions',
     stem: 'Three sputum specimens from a patient in airborne isolation for suspected tuberculosis are all smear negative. They were collected at 08:00, 12:00 and 16:00 on the same day. Can isolation be discontinued on this basis?',
     choices: [
-      'Yes, three consecutive negative smears is the criterion',
+      'Yes, three consecutive negative smears is the criterion whenever they were collected',
       'Yes, provided a nucleic acid test is also negative',
       'Only if the patient is afebrile',
       'No, the specimens must be 8-24 h apart with at least one early morning specimen',
@@ -206,7 +210,7 @@ const Q_PREC: Question[] = [
     topic: 'precautions',
     stem: 'An environmental services team cleans the room of a patient with Candida auris using a quaternary ammonium product labelled as fungicidal against Candida albicans.',
     choices: [
-      'Acceptable, since the product has a fungicidal claim',
+      'Acceptable, since the label already carries a general fungicidal claim for yeasts',
       'Not acceptable: a product with a C. auris claim is needed, from EPA List P',
       'Acceptable if the contact time is doubled',
       'Not acceptable: only sporicidal products on EPA List K will work',
@@ -223,7 +227,7 @@ const Q_PREC: Question[] = [
     choices: [
       'Standard precautions are enough once the nappy is changed with gloves',
       'Droplet precautions should be added because rotavirus is a respiratory pathogen',
-      'Contact precautions for the duration of illness, as for any diapered or incontinent patient',
+      'Contact precautions for the duration of illness, as for any diapered child',
       'Airborne precautions until stools are formed',
       'No precautions beyond hand hygiene after 48 h',
     ],
@@ -237,7 +241,7 @@ const Q_PREC: Question[] = [
     stem: 'A nursing home resident has a chronic sacral wound and a urinary catheter, with no known multidrug-resistant organism. Which approach does current CDC guidance support?',
     choices: [
       'Enhanced barrier precautions: gown and gloves for high-contact care activities',
-      'Contact precautions with the resident kept in the room',
+      'Contact precautions, with the resident confined to the room and visitors restricted',
       'Standard precautions only, since no MDRO is known',
       'Droplet precautions during wound care',
       'Contact precautions until the wound is swabbed and negative',
@@ -252,9 +256,9 @@ const Q_PREC: Question[] = [
     stem: 'The laboratory identifies an Enterobacter cloacae complex isolate that is phenotypically carbapenemase positive by modified carbapenem inactivation method but negative on PCR for KPC, NDM, OXA-48, VIM and IMP. What should happen next?',
     choices: [
       'Report as carbapenem resistant without further action',
-      'Treat as a confirmed carbapenemase producer, notify public health within 24 h and submit the isolate',
+      'Confirmed carbapenemase producer: notify within 24 h and submit the isolate',
       'Repeat the PCR and report only if a gene is found',
-      'Report as a likely laboratory error and request a new specimen',
+      'Report as a probable laboratory error and ask the ward for a repeat specimen',
       'Place the patient in droplet precautions pending confirmation',
     ],
     answer: 1,
@@ -269,7 +273,7 @@ const Q_PREC: Question[] = [
       'Positive pressure of 2.5 Pa relative to the corridor',
       'Six air changes per hour is the standard for new construction',
       'Exhaust must always pass through a HEPA filter before leaving the building',
-      'At least 12 air changes per hour for new construction, negative by more than 2.5 Pa',
+      'At least 12 air changes per hour, negative by more than 2.5 Pa',
       'A closed door is sufficient without pressure monitoring',
     ],
     answer: 3,
@@ -299,7 +303,7 @@ const F_PREC: Flashcard[] = [
   { id: 'fc-precautions-3', topic: 'precautions', front: 'Varicella: which precautions and for how long?', back: 'Standard + airborne + contact, until lesions are dry and crusted. Infectious from 1 to 2 days before rash onset.' },
   { id: 'fc-precautions-4', topic: 'precautions', front: 'Disseminated zoster versus localized zoster in an immunocompetent patient', back: 'Disseminated (or localized in an immunocompromised patient until dissemination is excluded): airborne + contact + standard for the duration of illness. Localized with coverable lesions and intact immunity: standard precautions until lesions dry and crusted.' },
   { id: 'fc-precautions-5', topic: 'precautions', front: 'AIIR engineering specification', back: 'At least 12 air changes per hour for new construction or renovation (6 for existing), negative by more than 2.5 Pa (0.01 inch water gauge), exhausted outdoors or HEPA filtered before return.' },
-  { id: 'fc-precautions-6', topic: 'precautions', front: 'Criteria to stop airborne isolation for suspected tuberculosis', border: '', back: 'Tuberculosis considered unlikely plus either another explanatory diagnosis or three consecutive negative AFB sputum smears, specimens collected 8-24 h apart with at least one early morning. Confirmed disease: stay until non-infectious with clinical response to a standard multidrug regimen.' },
+  { id: 'fc-precautions-6', topic: 'precautions', front: 'Criteria to stop airborne isolation for suspected tuberculosis', back: 'Tuberculosis considered unlikely plus either another explanatory diagnosis or three consecutive negative AFB sputum smears, specimens collected 8-24 h apart with at least one early morning. Confirmed disease: stay until non-infectious with clinical response to a standard multidrug regimen.' },
   { id: 'fc-precautions-7', topic: 'precautions', front: 'Measles: precautions, duration, and the empty room', back: 'Airborne for 4 days after rash onset (duration of illness if immunocompromised). A shared air space counts as exposure for up to 2 hours after the patient leaves it.' },
   { id: 'fc-precautions-8', topic: 'precautions', front: 'When is soap and water required instead of alcohol rub?', back: 'Visibly soiled hands, before eating, after the restroom, and during care of patients with suspected or confirmed infection during C. difficile and norovirus outbreaks. Rub 20 s; wash at least 15 s (20 s also acceptable); sanitizer at least 60% alcohol.' },
   { id: 'fc-precautions-9', topic: 'precautions', front: 'How much spore removal does hand washing achieve?', back: 'Less than 1 log10, even with a 60-second wash. Gloves, worn on room entry, are the step that keeps spores off hands.' },
@@ -445,13 +449,456 @@ const C_PREC: CaseFile[] = [
   },
 ];
 
+/* ═══════════════ 2. outbreaks, typing and stewardship ═══════════════ */
+
+const T_OUT: Topic = {
+  id: 'outbreak',
+  name: 'Outbreaks, typing and stewardship',
+  short: 'Outbreaks',
+  pillar: 'clinical',
+  hue: 135,
+  icon: 'GitBranch',
+  oneLiner: 'The laboratory usually sees the second case before anyone has noticed the first, and the numbers it reports afterwards depend entirely on how the denominator was counted.',
+  bigIdeas: [
+    'A cluster is an aggregation of cases, with no claim that the number is unusual. An outbreak is more cases than expected. The laboratory supplies the counts that tell them apart, which means it needs to know its own endemic rate.',
+    'Before you believe an outbreak, exclude a pseudo-outbreak. In bronchoscopy-related clusters pseudo-outbreaks outnumbered real ones by more than two to one: the specimens were infected and the patients were not.',
+    'The epidemic curve is a hypothesis generator. One incubation period wide means a point source, a plateau means a continuing source, successive waves one incubation apart mean person-to-person spread.',
+    'Typing answers one question: can transmission be excluded? A phenotype has few states and matches by chance, pulsed-field gel electrophoresis sees large rearrangements only, multilocus sequence typing resolves lineages, and genomic distance thresholds differ by organism and do not transfer between settings.',
+    'A surveillance definition is a counting rule, not a diagnosis. Device days, the two-day eligibility rule, the transfer rule and the 14-day repeat infection timeframe decide the rate as much as the infections do.',
+    'Stewardship from the bench is delivery, not just testing: a rapid result paired with someone who acts on it changed mortality, and the same result unpaired did not.',
+  ],
+  tools: ['outbreak-board', 'typing-lab', 'rate-calc', 'steward-impact'],
+  facts: [
+    {
+      title: 'Definitions you need before anything else',
+      body: '- Cluster: "an aggregation of cases in a given area over a particular period", counted "without regard to whether the number of cases is more than expected".\n- Outbreak: "the occurrence of more cases of disease than expected in a given area" over a particular period.\n- Endemic rate: the usual background rate for that unit and that organism; without it, neither of the two definitions above can be applied.\n- Pseudo-outbreak: an apparent increase in positive results with no corresponding increase in disease, from contaminated reagent, water, ice, an endoscope channel or a collection practice.\n- Attack rate: new cases divided by the population at risk over the outbreak period, as a percentage.\n- Molecular typing: comparing isolates by a reproducible genetic characteristic to test whether they are the same strain.\n- Clonality: descent from a recent common ancestor; a typing result supports or excludes it, never proves transmission on its own.\n- SNP distance: the number of single-nucleotide differences between two genomes, compared against an organism-specific threshold.\n- Surveillance definition: a standardised counting rule that lets rates be compared between hospitals, deliberately not a clinical diagnosis.\n- Diagnostic stewardship: changing what is ordered, collected and reported so that results mean something, rather than changing what the clinician does with a meaningless one.',
+      src: ['ip-cdc-epi6', 'ip-cdc-epi3', 'ip-kakoullis-2024', 'ip-cdc-labsteward'],
+    },
+    {
+      title: 'How a laboratory finds a cluster before the wards do',
+      body: 'Four signals, in rough order of how often they fire:\n- A count that moves: isolates of one organism, or one resistance phenotype, by unit and by month against the same months last year.\n- An unusual phenotype: a susceptibility pattern nobody in that unit has seen, which is why two isolates of the same odd pattern in one area is a telephone call and not a report.\n- A species that should be rare there: a first Candidozyma auris, a carbapenemase producer, an environmental organism in sterile-site cultures.\n- A specimen pattern: the same organism from the same specimen type, the same procedure suite or the same shift, which points at the process rather than the patients.',
+      src: ['ip-cdc-labsteward', 'ip-cdc-mdro'],
+    },
+    {
+      title: 'Rule out the pseudo-outbreak first',
+      body: 'A systematic review of bronchoscopy-related clusters found 23 outbreaks and 52 pseudo-outbreaks across 74 studies: the specimens were contaminated, the patients were not infected. Sources were contaminated water or topical anaesthetic, bronchoscope or reprocessor dysfunction and contamination, and inadequate disinfection. Scope defects correlated with Pseudomonas aeruginosa (r=0.351, P=.002) and Klebsiella pneumoniae (r=0.346, P=.002); a contaminated water source with nontuberculous mycobacteria (r=0.331, P=.004) and Legionella pneumophila (r=0.280, P=.015). The tell is clinical: positive cultures without fever, infiltrate or response, often at low colony counts, clustered by procedure rather than by ward.',
+      src: ['ip-kakoullis-2024'],
+    },
+    {
+      title: 'The investigation: case definition, then a line list',
+      body: 'A case definition fixes person, place, time and the laboratory criterion, and is written down before the counting starts; loosening it later changes the curve. The line list is one row per case with onset date and time, location, specimen type and date, organism and phenotype, procedures, and the staff in contact. Classify cases as confirmed, probable or possible so that a tight definition can be used for the analysis and a loose one for the search.',
+      src: ['ip-cdc-epi6', 'ip-cdc-field'],
+    },
+    {
+      title: 'Reading the epidemic curve',
+      body: 'Plot incident cases over time as a histogram, using "time intervals of half an incubation or latency period or less".\n- Point source: "all the cases occur within one incubation period", a steep rise and a gentler fall.\n- Continuous common source: the same start, then "a plateau instead of a peak" for as long as the source operates.\n- Propagated: "a series of progressively taller peaks one incubation period apart" — a textbook shape few real outbreaks show cleanly, because exposures overlap.\n- Secondary cases after a point source "might appear as a prominent wave after a point source by one incubation period".',
+      src: ['ip-cdc-epi6', 'ip-cdc-field'],
+    },
+    {
+      title: 'Working back to the exposure period',
+      body: 'Two counts, done independently. Count back one average incubation period from the peak or the median case. Count back the minimum incubation period from the earliest case. If the two dates agree, take that as the probable exposure period, then widen it "by, say, 20% to 50% on either side" because the method is imprecise. If they disagree, the point-source assumption is probably wrong and the search widens rather than narrows.',
+      src: ['ip-cdc-epi6'],
+    },
+    {
+      title: 'Attack rates',
+      body: 'Attack rate = new cases over the population at risk for the outbreak period, as a percentage: "the risk of getting the disease during a specified period, such as the duration of an outbreak" (worked example 18/1000 = 1.8%). Secondary attack rate = cases among contacts of primary cases over the total number of contacts, times 100%, which separates spread within a closed group from ongoing community transmission. Both need a denominator somebody actually counted: an attack rate calculated on a guessed population is a decoration.',
+      src: ['ip-cdc-epi3'],
+    },
+    {
+      title: 'Environmental and staff sampling, and what it cannot tell you',
+      body: 'Sample with a hypothesis, not instead of one. Culture the product, the water, the ice, the scope channel or the reprocessor rinse that the line list points at, and save every patient isolate for comparison; a positive environmental culture is only evidence when it matches the patient isolates by typing. Staff screening is a last step, narrowly targeted: it finds carriers who may be incidental, and a negative screen does not exonerate a carrier who sheds intermittently. In bronchoscopy clusters the match that closed cases was between patient isolates and the instrument or its rinse water.',
+      src: ['ip-kakoullis-2024', 'ip-cdc-mdro'],
+    },
+    {
+      title: 'Pulsed-field gel electrophoresis: what the bands mean',
+      body: 'Whole chromosomal DNA is cut with a rare-cutting enzyme and the large fragments separated in an alternating field; the pattern is the strain fingerprint. Tenover\u2019s widely quoted rule is to "classify two isolates with three or fewer band differences as closely related", because one restriction-site change can move up to three bands. The authors themselves "cautioned against the use of their criteria for the interpretation of PFGE in the absence of epidemiologic data" or "for extensive sets of isolates". PFGE sees large rearrangements only, gel-to-gel comparison between laboratories is hard, and a few organisms are untypeable.',
+      src: ['ip-tenover-1995', 'ip-davis-2003'],
+      varies: true,
+    },
+    {
+      title: 'Multilocus sequence typing: portable, and coarse',
+      body: 'About 470 bp of each of several housekeeping genes is sequenced (11 loci were evaluated and a 6-locus subset chosen for meningococci; most modern schemes use 7). Each distinct sequence at a locus gets an arbitrary allele number, and the combination of alleles is the sequence type. Its advantage is that "sequence data are truly portable between laboratories", unlike a gel image, so sequence types are comparable worldwide and across decades. Its limit follows from the same design: seven slowly changing genes resolve lineages, so an entire epidemic lineage shares one ST and MLST cannot settle a ward transmission question.',
+      src: ['ip-maiden-1998'],
+    },
+    {
+      title: 'Genomic distance: the numbers and their caveats',
+      body: '- Mycobacterium tuberculosis: linkage consistent with transmission at 5 SNPs or fewer, not expected beyond 12, on a measured rate of 0.5 SNPs per genome per year (95% CI 0.3-0.7).\n- Clostridioides difficile: 2 or fewer single-nucleotide variants from an earlier case is consistent with transmission, more than 10 excludes it; rate 0.74 SNVs per genome per year (95% CI 0.22-1.40). In that study 45% of isolates differed by more than 10 SNVs from every previous case, so most cases were not ward-acquired.\n- MRSA: "25 wgSNPs or 15 cgSNPS above which transmission of MRSA within the previous 6 months can be ruled out".\nThe thresholds exclude; they do not prove. They are also setting-dependent: a 2024 four-cluster study used 5 SNPs for definite and 15 for probable tuberculosis transmission and proposed a 15-SNP ceiling for multidrug-resistant disease, and concluded that "different SNP thresholds have to be applied to define outbreaks".',
+      src: ['ip-walker-2013', 'ip-eyre-2013', 'ip-coll-2020', 'ip-tbsnp-2024'],
+      varies: true,
+      updated: 'Updated 2024',
+    },
+    {
+      title: 'Sequencing finds transmission that infection control misses',
+      body: 'Twelve months of prospective genomic surveillance in Cambridge cohorts found 173 MRSA transmission clusters among 598 people, "none of which were detected by conventional infection control approaches". The corollary cuts both ways: whole-genome sequencing also dissolves clusters that looked real, as it did for the 45% of Clostridioides difficile cases that shared no recent ancestor with any earlier case on the ward.',
+      src: ['ip-coll-2020', 'ip-eyre-2013'],
+    },
+    {
+      title: 'The surveillance definitions the laboratory feeds',
+      body: '- CLABSI: a central line in place more than two consecutive calendar days (eligible on or after central line day 3) and present on the date of event or the day before; LCBI 1 is a recognised pathogen, not on the NHSN common commensal list, from one or more blood cultures and not related to an infection at another site. MBI-LCBI is a subset, so "a BSI event must fully meet an LCBI criterion before evaluating for the corresponding MBI-LCBI criterion".\n- CAUTI: an indwelling urinary catheter in place more than two consecutive days with the day of placement as day 1, present on the date of event or the day before. SUTI 1a adds fever above 38.0 °C, suprapubic tenderness or costovertebral angle pain, and a urine culture with no more than two species, at least one a bacterium at 10^5 CFU/mL or more; urgency, frequency and dysuria cannot be used while the catheter is in place.\n- Under 1 year of age, SUTI 2 substitutes fever above 38.0 °C, hypothermia below 36.0 °C, apnoea, bradycardia, lethargy, vomiting or suprapubic tenderness.',
+      src: ['ip-nhsn-clabsi', 'ip-nhsn-cauti'],
+    },
+    {
+      title: 'Why the denominator decides the rate',
+      body: '- Device days are calendar days, "not to be mistaken as 24-hours", counted at the same time each day, beginning on the first day the device is present "regardless of access", and "Only one central line per patient is counted per calendar day regardless of the number of central lines present".\n- Rate = events divided by device days, times 1000. Halving the device-day count doubles the rate with no extra infection.\n- The repeat infection timeframe "is a 14-day timeframe during which no new infections of the same type are reported": further organisms found inside it join the existing event and the date of event does not move.\n- The infection window period is "the 7-days during which all site-specific infection criteria must be met" — the first positive diagnostic test plus the three calendar days before and after.\n- The transfer rule attributes an event with a date of event on the day of transfer or discharge, or the next day, to the transferring location.\nPool rates across units from summed events over summed device days, never as an average of each unit\u2019s rate.',
+      src: ['ip-nhsn-psc', 'ip-nhsn-clabsi', 'ip-nhsn-cauti'],
+    },
+    {
+      title: 'Reportable conditions and isolate submission',
+      body: 'Notification timeframes are categorical. "IMMEDIATE, EXTREMELY URGENT" means a telephone call within 4 hours and an electronic notification by the next business day; "IMMEDIATE, URGENT" means a call within 24 hours; "STANDARD" means an electronic notification in the next reporting cycle with no call. Measles, diphtheria and rubella are immediate-urgent; meningococcal disease, pertussis, acute hepatitis A, Shiga toxin-producing Escherichia coli, salmonellosis, legionellosis and tuberculosis are standard. These are the state-to-CDC timeframes, and the deadline for a laboratory to notify its own state or local health department is set by state rule. Separately, targeted multidrug-resistant organisms are notified "promptly (within 24 hours)" under the containment strategy even where no reporting mandate exists, with the isolate sent to a regional Antibiotic Resistance Laboratory Network laboratory: tier 1 covers novel mechanisms, tier 2 the OXA-48 and metallo-beta-lactamase producers, carbapenemase-producing Pseudomonas and pan-non-susceptible organisms.',
+      src: ['ip-nndss-timeframe', 'ip-cdc-mdro'],
+      varies: true,
+    },
+    {
+      title: 'Containment once a targeted organism is confirmed',
+      body: 'Contact precautions for the index patient, a rapid infection control assessment, screening of patients who "shared a room or bathroom", then point prevalence surveys "every two weeks" until two consecutive surveys find no new cases. For a carbapenemase producer the case definition does not need the gene: Escherichia coli, Klebsiella or Enterobacter with carbapenemase production shown phenotypically (Carba NP, mCIM, CIM, a metallo-beta-lactamase test or modified Hodge) or molecularly is a confirmed case, so a phenotype-positive, PCR-negative isolate counts and goes to the regional laboratory.',
+      src: ['ip-cdc-mdro', 'ip-cste-cpcre'],
+      updated: 'Updated 2025',
+    },
+    {
+      title: 'Stewardship from the bench: what works, and by how much',
+      body: '- Rapid identification from positive blood cultures with a stewardship programme: mortality odds ratio 0.64 (95% CI 0.51-0.79); without one, 0.72 (0.46-1.12) and not significant. Time to effective therapy -5.03 h (95% CI -8.60 to -1.45), length of stay -2.48 days (-3.90 to -1.06).\n- In a 617-patient randomised trial, median time to first appropriate de-escalation was 21 h with the panel plus real-time stewardship, 38 h with the panel and templated comments, and 34 h with standard processing: the panel alone did not beat standard processing. Treated contaminants fell from 25% to 11% and 8%.\n- MALDI-TOF identification with stewardship notification: identification 84.0 h to 55.9 h, effective therapy 30.1 h to 20.4 h, optimal therapy 90.3 h to 47.3 h.\n- Handshake stewardship in a children\u2019s hospital: total use 942 to 839 days of therapy per 1000 patient days (-10.9%), vancomycin -25.7%, meropenem -22.2%.\n- A stewardship programme "reduces CDI incidence by 30%-50%" across two meta-analyses.',
+      src: ['ip-timbrook-2017', 'ip-banerjee-2015', 'ip-huang-2013', 'ip-hurst-2016', 'ip-shea-cdi-2022'],
+    },
+    {
+      title: 'The laboratory\u2019s standing stewardship duties',
+      body: '- "Ensure the antibiotic stewardship program is notified of positive cultures from normally sterile body sites", ideally automatically.\n- Report AST "only for those drugs included on hospital formulary", suppress the broader agent "at the level of the laboratory information system" rather than on the instrument, and "Never suppress, for cascade purposes alone, a resistant or intermediate result".\n- Update the cumulative antibiogram "At least annually", present only organisms and settings "with sufficient numbers of isolates tested", stratify by intensive care against ward, community against hospital onset and specimen type, and de-duplicate repeat isolates from one patient. How those reports are built and applied belongs to Reporting rules and the antibiogram.\n- Diagnostic stewardship at the order: no repeat Clostridioides difficile testing within 7 days of the same episode, none on asymptomatic patients, none under 1 year of age, no test of cure; electronic rules cancel C. difficile orders for patients on laxatives and gastrointestinal panels after 72 h of admission; urine cultures come out of order sets where they are not indicated. Screening and surveillance cultures, and the specimen-quality rules that go with them, belong to Sterile sites, wounds and stool.',
+      src: ['ip-cdc-labsteward', 'ip-idsa-cdi-2017', 'ip-shea-cdi-2022', 'ip-acsqhc-abg'],
+      updated: 'Updated 2025',
+    },
+  ],
+  traps: [
+    'Calling an outbreak without an endemic rate. More cases than expected needs a number for "expected".',
+    'Believing the positive cultures before checking whether anybody is ill: in bronchoscopy clusters, pseudo-outbreaks outnumbered outbreaks more than two to one.',
+    'Reading an identical antibiogram as an identical strain. A phenotype has few states and matches by chance; two isolates with the same pattern were 84 SNPs apart in our own typing bench.',
+    'Treating a shared sequence type as proof of transmission. ST22 is an epidemic lineage, not a ward event.',
+    'Carrying one organism\u2019s SNP threshold to another, or one country\u2019s to another: 5 and 12 for tuberculosis, 2 and 10 for C. difficile, 15 and 25 for MRSA, and even the tuberculosis numbers were re-cut in 2024.',
+    'Comparing a rate with another hospital\u2019s without checking the denominator: calendar-day device counting, one device per patient per day, and the 14-day repeat infection timeframe change the number more than the infections do.',
+    'Reporting an outbreak rate as the mean of each unit\u2019s rate instead of pooling events over device days.',
+    'Swabbing the ward and the staff before writing a case definition. Environmental sampling without a hypothesis produces organisms, not answers.',
+  ],
+};
+
+const Q_OUT: Question[] = [
+  {
+    id: 'outbreak-1',
+    topic: 'outbreak',
+    stem: 'Over three weeks six bronchoalveolar lavage specimens from one bronchoscopy suite grow Pseudomonas aeruginosa at 10^2 to 10^3 CFU/mL with one antibiogram. None of the six patients has fever, a new infiltrate or a rising white cell count, and none was treated. What should the laboratory conclude first?',
+    choices: [
+      'A ward outbreak requiring contact precautions for all six',
+      'Colonisation of the lower airway in six susceptible patients',
+      'Six separate community-acquired infections',
+      'A pseudo-outbreak from the instrument or its rinse water',
+      'Laboratory cross-contamination during plating',
+    ],
+    answer: 3,
+    why: 'Positive specimens with no illness, clustered by procedure rather than by ward, is the definition of a pseudo-outbreak; in a systematic review of bronchoscopy-related clusters there were 52 pseudo-outbreaks against 23 outbreaks, and scope defects tracked with P. aeruginosa. Contact precautions and treatment would both be acting on a specimen rather than a patient. Bench cross-contamination is possible but would not confine itself to specimens from one suite collected weeks apart.',
+    src: ['ip-kakoullis-2024'],
+  },
+  {
+    id: 'outbreak-2',
+    topic: 'outbreak',
+    stem: 'Two MRSA isolates from one surgical ward have identical susceptibility patterns and indistinguishable pulsed-field gel patterns. Whole-genome sequencing shows 48 whole-genome SNPs between them. What does the sequencing add?',
+    choices: [
+      'Transmission within the previous 6 months is ruled out',
+      'Transmission is confirmed, since the gel patterns match',
+      'The result is uninterpretable without an environmental isolate',
+      'The isolates are different species',
+      'A third isolate is needed before any conclusion',
+    ],
+    answer: 0,
+    why: 'Coll and colleagues defined 25 whole-genome or 15 core-genome SNPs as the distance above which MRSA transmission within the previous 6 months can be ruled out, so 48 excludes it. The gel agrees with the phenotype and both are wrong here: PFGE resolves large rearrangements and cannot see 48 scattered substitutions. The cut-off excludes rather than confirms, which is why a matching gel never settles the question on its own.',
+    src: ['ip-coll-2020', 'ip-tenover-1995'],
+  },
+  {
+    id: 'outbreak-3',
+    topic: 'outbreak',
+    stem: 'A paediatric intensive care unit reports 5 central line-associated bloodstream infections in 1240 central line days. A neighbouring unit reports 5 in 620 line days and insists the two are equally safe because both had five infections. What is the unit rate per 1000 central line days?',
+    choices: [
+      '2.0 and 4.0',
+      '4.0 and 4.0',
+      '4.0 and 8.1',
+      '8.1 and 4.0',
+      'The rates cannot be compared at all',
+    ],
+    answer: 2,
+    why: '5 divided by 1240 times 1000 is 4.03, and 5 divided by 620 times 1000 is 8.06: the same numerator over half the exposure doubles the rate. The device-day count is what makes the two comparable, which is why it is counted by calendar day, from the first day the device is present whether or not it is accessed, and only once per patient per day whatever the number of catheters. The rates are comparable precisely because the counting rule is standardised.',
+    src: ['ip-nhsn-clabsi', 'ip-nhsn-cauti'],
+  },
+  {
+    id: 'outbreak-4',
+    topic: 'outbreak',
+    stem: 'A patient meets CLABSI criteria with Escherichia coli on hospital day 12. On day 20 a blood culture from the same patient grows Klebsiella pneumoniae, and the line is still in place. How is the second organism handled for surveillance?',
+    choices: [
+      'Reported as a second CLABSI from the date of the second culture',
+      'Added to the existing event, which keeps its original date of event',
+      'Reported as an MBI-LCBI instead of an LCBI',
+      'Excluded because only one organism per patient is counted per admission',
+      'Reported against the next unit the patient is transferred to',
+    ],
+    answer: 1,
+    why: 'Day 20 falls inside the 14-day repeat infection timeframe that begins with the day-12 event, and in that window no new infection of the same type is reported: the organism joins the existing event and the date of event does not move. A second event would double-count one episode. MBI-LCBI is a subset that can only be considered after a full LCBI criterion is met, and the transfer rule applies to the day of transfer or the day after, not to this.',
+    src: ['ip-nhsn-psc', 'ip-nhsn-clabsi'],
+  },
+  {
+    id: 'outbreak-5',
+    topic: 'outbreak',
+    stem: 'Ten cases of vomiting on a 24-bed paediatric ward appear in waves roughly 30 hours apart, spreading from one bay to the next, with two nurses affected. Norovirus is confirmed in two children. Which reading of the epidemic curve fits?',
+    choices: [
+      'Point source, since all cases share one exposure',
+      'Continuous common source from the ward kitchen',
+      'Pseudo-outbreak from the stool assay',
+      'Laboratory contamination of the panel',
+      'Propagated spread, person to person',
+    ],
+    answer: 4,
+    why: 'Successive peaks about one incubation period apart, spreading room by room with staff cases interleaved, is the propagated pattern; norovirus incubation is 12 to 48 hours, which matches the 30-hour spacing. A point source would put every case inside a single incubation period, and a continuing source would give a plateau rather than waves. The assay is not the problem when the patients are genuinely ill.',
+    src: ['ip-cdc-epi6', 'ip-cdc-norovirus'],
+  },
+  {
+    id: 'outbreak-6',
+    topic: 'outbreak',
+    stem: 'In a point-source outbreak the peak falls on day 6 and the first case on day 4. The average incubation period is 3 days and the minimum is 1 day. What is the probable exposure period before widening?',
+    choices: [
+      'Day 1 to day 2',
+      'Day 2 to day 4',
+      'Day 3, with both counts agreeing',
+      'Day 6 to day 7',
+      'It cannot be estimated from a curve',
+    ],
+    answer: 2,
+    why: 'Counting one average incubation period back from the peak gives day 3, and counting the minimum incubation back from the earliest case gives day 3: the two agree, so day 3 is the probable exposure date, then widened by 20% to 50% either side because the method is imprecise. Counting back from the wrong landmark, or using the maximum incubation, produces the other options. Disagreement between the two counts is itself informative, since it argues against a single point source.',
+    src: ['ip-cdc-epi6'],
+  },
+  {
+    id: 'outbreak-7',
+    topic: 'outbreak',
+    stem: 'A hospital adds a rapid multiplex panel to positive blood cultures but has no stewardship programme and no process for communicating results out of hours. What does the published evidence predict?',
+    choices: [
+      'Faster identification with no significant mortality benefit',
+      'A mortality odds ratio of 0.64 as in pooled studies',
+      'A 30% to 50% fall in C. difficile incidence',
+      'A fall in length of stay of about 2.5 days',
+      'De-escalation at 21 hours rather than 34',
+    ],
+    answer: 0,
+    why: 'In the pooled analysis the mortality benefit appeared only where rapid testing was paired with a stewardship programme (odds ratio 0.64, 95% CI 0.51-0.79); without one it was 0.72 (0.46-1.12) and not significant. The randomised trial makes the same point from the other direction: the panel with templated comments gave de-escalation at 38 hours against 34 hours for standard processing, while the panel with real-time stewardship gave 21 hours. The length-of-stay and C. difficile figures also come from the paired or programme settings.',
+    src: ['ip-timbrook-2017', 'ip-banerjee-2015', 'ip-shea-cdi-2022'],
+  },
+  {
+    id: 'outbreak-8',
+    topic: 'outbreak',
+    stem: 'A microbiologist proposes suppressing meropenem results on all Enterobacterales reports so that clinicians use narrower agents. One isolate is meropenem intermediate. What does the guidance require?',
+    choices: [
+      'Suppress it with the rest, since promoting narrow-spectrum use is the point of cascade reporting',
+      'Suppress it on the instrument rather than in the record',
+      'Report meropenem only when the clinician telephones',
+      'Report it: a resistant or intermediate result is never suppressed',
+      'Report every tested drug, since cascade reporting is not recommended',
+    ],
+    answer: 3,
+    why: 'Cascade reporting exists to promote the narrowest effective drug, but the hard rule is never to suppress a resistant or intermediate result for cascade purposes alone, because hiding it hides the resistance from the clinician and from the antibiogram. Suppression belongs in the laboratory information system rather than on the instrument, so that the full result is stored and analysable. Cascade reporting itself is recommended, which rules out reporting every drug tested.',
+    src: ['ip-cdc-labsteward', 'ip-wang-2023'],
+  },
+  {
+    id: 'outbreak-9',
+    topic: 'outbreak',
+    stem: 'Three Pseudomonas aeruginosa bacteraemias occur on one haematology ward in a fortnight. The ward asks the laboratory to swab every sink, tap and work surface before anything else is done. What do you advise?',
+    choices: [
+      'Swab every sink and tap now, since the ward environment is the likeliest source',
+      'Define the cases and the line list first, then culture only what they point at',
+      'Screen the nursing staff for carriage, since hands transmit Pseudomonas',
+      'Nothing environmental: typing the three patient isolates will settle it',
+      'Begin monthly surveillance cultures of the ward water supply from now on',
+    ],
+    answer: 1,
+    why: 'Sampling with a hypothesis is the rule: a case definition and a line list name the shared water outlet, procedure or product, and only then is culturing worth doing, with every patient isolate saved for comparison. Swabbing an entire ward returns environmental Gram-negative bacilli from almost any sink and cannot say which mattered, and staff screening finds carriers who may be incidental while a negative screen does not clear an intermittent shedder. Typing alone cannot identify a source it has nothing to compare against, and routine water surveillance answers a different question in a different timeframe.',
+    src: ['ip-kakoullis-2024', 'ip-cdc-epi6', 'ip-cdc-mdro'],
+  },
+];
+
+const F_OUT: Flashcard[] = [
+  { id: 'fc-outbreak-1', topic: 'outbreak', front: 'Cluster versus outbreak', back: 'Cluster: an aggregation of cases in an area over a period, without regard to whether the number is more than expected. Outbreak: more cases than expected in a given area and period. The difference is an endemic rate.' },
+  { id: 'fc-outbreak-2', topic: 'outbreak', front: 'Pseudo-outbreak: definition and the commonest sources', back: 'More positive results with no more disease. Contaminated reagent, water, ice, topical anaesthetic, endoscope channel or reprocessor, or a collection practice. In bronchoscopy clusters: 52 pseudo-outbreaks against 23 outbreaks across 74 studies.' },
+  { id: 'fc-outbreak-3', topic: 'outbreak', front: 'The three epidemic curve shapes', back: 'Point source: all cases within one incubation period, steep rise and gentler fall. Continuous common source: a plateau instead of a peak. Propagated: successive taller peaks one incubation period apart. Bin the histogram at half an incubation period or less.' },
+  { id: 'fc-outbreak-4', topic: 'outbreak', front: 'How do you estimate the exposure period from a point-source curve?', back: 'Count back one average incubation period from the peak or median case; count back the minimum incubation period from the earliest case; if the two agree, take that period and widen it by 20% to 50% either side.' },
+  { id: 'fc-outbreak-5', topic: 'outbreak', front: 'Attack rate and secondary attack rate', back: 'Attack rate: new cases over the population at risk during the outbreak, as a percentage. Secondary attack rate: cases among contacts of primary cases over the total contacts, times 100%.' },
+  { id: 'fc-outbreak-6', topic: 'outbreak', front: 'Genomic distance thresholds for transmission', back: 'Tuberculosis 5 SNPs or fewer consistent, beyond 12 not supported (0.5 SNPs/genome/year). C. difficile 2 or fewer SNVs consistent, more than 10 excludes (0.74 SNVs/year). MRSA 25 whole-genome or 15 core-genome SNPs rules out transmission in the previous 6 months.' },
+  { id: 'fc-outbreak-7', topic: 'outbreak', front: 'What does MLST actually measure, and what is it for?', back: 'About 470 bp of each of about seven housekeeping genes; each allele gets a number and the combination is the sequence type. Built for portability between laboratories, so it resolves lineages, not ward transmission.' },
+  { id: 'fc-outbreak-8', topic: 'outbreak', front: 'The PFGE band rule, and its caveat', back: 'Three or fewer band differences: closely related, since one restriction-site change can move up to three bands. The authors cautioned against using the criteria without epidemiological data or for extensive isolate sets.' },
+  { id: 'fc-outbreak-9', topic: 'outbreak', front: 'CLABSI device eligibility and device-day counting', back: 'A central line in place more than two consecutive calendar days (eligible on or after line day 3), present on the date of event or the day before. Days are calendar days counted from the first day the line is present regardless of access, one per patient per day whatever the number of catheters.' },
+  { id: 'fc-outbreak-10', topic: 'outbreak', front: 'Repeat infection timeframe and infection window period', back: 'RIT: 14 days in which no new infection of the same type is reported; further organisms join the existing event and the date of event does not move. Infection window period: the 7 days in which all site-specific criteria must be met, the first positive test plus 3 days either side.' },
+  { id: 'fc-outbreak-11', topic: 'outbreak', front: 'Does a rapid blood culture panel improve mortality?', back: 'Only paired with stewardship: odds ratio 0.64 (95% CI 0.51-0.79) with a programme, 0.72 (0.46-1.12) without. De-escalation 21 h with real-time stewardship against 34 h for standard processing; the panel with templated comments alone gave 38 h.' },
+  { id: 'fc-outbreak-12', topic: 'outbreak', front: 'The one rule cascade reporting must never break', back: 'Never suppress a resistant or intermediate result for cascade purposes alone. Suppress in the laboratory information system, not on the instrument, and report only formulary drugs.' },
+];
+
+const C_OUT: CaseFile[] = [
+  {
+    id: 'case-outbreak-1',
+    topic: 'outbreak',
+    title: 'Four bacteraemias in 36 hours',
+    setting: 'A 20-cot neonatal unit. Four infants have positive blood cultures within 36 h, the first flagging at 09:40. All four received a lipid emulsion drawn in the unit preparation area on the same evening. No other infant is unwell.',
+    steps: [
+      {
+        prompt: 'The second bottle flags at 14:20 with Gram-negative bacilli, hours after the first. What do you do with the pattern, beyond telephoning the result?',
+        data: [
+          { label: 'Bottle 1 time to positivity', value: '11 h', flag: 'low' },
+          { label: 'Bottle 2 time to positivity', value: '9 h', flag: 'low' },
+          { label: 'Gram stain, both bottles', value: 'Gram-negative bacilli' },
+          { label: 'Other infants with symptoms', value: '0' },
+        ],
+        choices: [
+          { text: 'Report both routinely and wait for identification before saying anything else', feedback: 'The identification is 18 hours away. Two sterile-site isolates of one morphology from one small unit is the signal, and it is already in your hands.' },
+          { text: 'Telephone both results and tell infection prevention that two infants in one unit have Gram-negative bacteraemia the same day', correct: true, feedback: 'Right. The critical result goes to the ward and the pattern goes to infection prevention the same day. Two isolates of the same morphology in one area is the laboratory trigger, before any identification.' },
+          { text: 'Start culturing the staff on the unit', feedback: 'Too early and too wide. Staff screening is a last, targeted step, after a case definition and a line list point somewhere.' },
+          { text: 'Ask the unit to send surveillance swabs from every cot', feedback: 'A point prevalence survey has its place once a targeted organism is confirmed, but there is no case definition yet and no hypothesis to test.' },
+        ],
+      },
+      {
+        prompt: 'At 24 h both plates show a non-lactose-fermenting colony on MacConkey agar. What do you set up, and what do you save?',
+        data: [
+          { label: 'Blood agar', value: 'Grey, moist colonies, no haemolysis' },
+          { label: 'MacConkey agar', value: 'Non-lactose fermenting' },
+          { label: 'Oxidase', value: 'Negative' },
+        ],
+        choices: [
+          { text: 'Identification and susceptibility only, discarding plates once reported', feedback: 'If the plates go in the bin you cannot compare the isolates later. Typing needs the isolates, and nobody can get them back.' },
+          { text: 'Identification and susceptibility, and freeze or subculture every isolate from this unit for possible typing', correct: true, feedback: 'Right. Saving isolates costs almost nothing and is the one step that cannot be done retrospectively. The susceptibility pattern is also your first, crude comparison between the four.' },
+          { text: 'Send the plates straight to the public health laboratory', feedback: 'Premature: there is no confirmed targeted organism and no notifiable condition yet. Identify first, save the isolate, and submit if the result demands it.' },
+          { text: 'Repeat the culture from the same bottle to check for contamination', feedback: 'A pure growth of one organism from the broth of four separate patients is not a plating artefact, and repeating it wastes a day.' },
+        ],
+      },
+      {
+        prompt: 'MALDI-TOF identifies Serratia marcescens in all four. The line list shows onsets at 0, 7, 16 and 31 h, all four infants exposed to one evening batch of lipid emulsion, and no cases since. Which hypothesis does the curve support?',
+        data: [
+          { label: 'Cases', value: '4' },
+          { label: 'Infants at risk', value: '20' },
+          { label: 'Attack rate', value: '20%', flag: 'high' },
+          { label: 'Span of onsets', value: '31 h' },
+        ],
+        choices: [
+          { text: 'Person-to-person spread on the hands of staff', feedback: 'A propagated outbreak gives successive waves one incubation period apart and keeps producing cases. These four sit inside one tight window and then stop.' },
+          { text: 'A pseudo-outbreak from contaminated blood culture bottles', feedback: 'Pseudo-outbreaks produce positive specimens in well patients. These infants are genuinely bacteraemic, and the isolates are pure and heavy.' },
+          { text: 'A common point source: one product, one preparation, one evening', correct: true, feedback: 'Right. Every case inside one short exposure window, a shared product, and no spread afterwards is the point-source pattern. Quarantine the batch before anything else.' },
+          { text: 'Endemic Serratia in the unit, noticed because people were looking', feedback: 'Four cases in 36 h against a unit that normally sees none is well above any endemic rate, and the shared exposure is specific.' },
+        ],
+      },
+      {
+        prompt: 'Infection prevention asks what to culture. What do you advise?',
+        choices: [
+          { text: 'Swab every surface, sink and incubator on the unit', feedback: 'Sampling without a hypothesis produces organisms, not answers. You will find environmental Gram-negative bacilli everywhere and still not know which one mattered.' },
+          { text: 'Culture the remaining vials and the preparation area the line list points at, and hold all four patient isolates for comparison', correct: true, feedback: 'Right. Sample with a hypothesis, and remember that an environmental isolate is evidence only once typing matches it to the patient isolates.' },
+          { text: 'Screen the nursing staff for Serratia carriage first', feedback: 'Staff screening finds carriers who may be incidental, and a negative screen does not clear an intermittent shedder. It is a late, narrow step.' },
+          { text: 'Culture nothing: the epidemiology is already conclusive', feedback: 'The epidemiology names a suspect. Without a matching environmental isolate the batch cannot be confirmed as the source, and the unit will reasonably ask for proof.' },
+        ],
+      },
+      {
+        prompt: 'Sequencing returns: the four blood isolates and the isolate from the opened vial are one sequence type, 0 to 1 SNPs apart. What goes in the report and the telephone call?',
+        data: [
+          { label: 'Pairwise distance, patient isolates', value: '0-1 SNPs' },
+          { label: 'Distance, vial isolate to patients', value: '0-1 SNPs' },
+          { label: 'New cases since the batch was withdrawn', value: '0' },
+        ],
+        choices: [
+          { text: 'That the typing proves the vial infected the infants', feedback: 'Typing supports or excludes a link; it cannot by itself establish direction. Here it closes the case only because the line list already pointed at the batch.' },
+          { text: 'That the isolates are indistinguishable and consistent with a single source, naming the vial isolate and the distances', correct: true, feedback: 'Right. Report the distances and the rule you applied, say that the result is consistent with a common source alongside the epidemiology, and record that no cases followed withdrawal.' },
+          { text: 'That further sequencing is needed before any conclusion', feedback: 'Zero to one SNP across four patients and the product, with a tight curve and a shared exposure, is as clear as this evidence gets.' },
+          { text: 'Nothing beyond the susceptibility results, since typing is a research test', feedback: 'The typing is the result the committee, the manufacturer and the health department will act on. It belongs in the record.' },
+        ],
+      },
+    ],
+    takeaway: 'The laboratory saw the cluster at the second Gram stain, saved the isolates nobody had yet asked for, and sampled only what the line list named. A point-source curve, one shared product and a 0 to 1 SNP match is as close to proof as an outbreak investigation reaches.',
+    src: ['ip-cdc-epi6', 'ip-cdc-field', 'ip-cdc-labsteward', 'ip-eyre-2013'],
+  },
+  {
+    id: 'case-outbreak-2',
+    topic: 'outbreak',
+    title: 'The rate the unit says is wrong',
+    setting: 'A paediatric intensive care unit disputes its quarterly central line-associated bloodstream infection rate. You are the laboratory member of the committee and have the line listing, the device-day counts and the blood culture records.',
+    steps: [
+      {
+        prompt: 'A 6-month-old had a femoral line placed on 3 March at 22:00 and a blood culture growing Klebsiella pneumoniae collected on 5 March. The unit says the line was in for "less than two days". Is the event device associated?',
+        data: [
+          { label: 'Line placed', value: '3 March, 22:00 (line day 1)' },
+          { label: 'Blood culture collected', value: '5 March (line day 3)' },
+          { label: 'Hours with the line in situ', value: '~40 h' },
+        ],
+        choices: [
+          { text: 'No: the line was in place for fewer than 48 hours', feedback: 'Device days are calendar days, "not to be mistaken as 24-hours". Counting hours is the single commonest error in this argument.' },
+          { text: 'Yes: the day of placement is day 1, so 5 March is line day 3 and the event is eligible', correct: true, feedback: 'Right. Eligibility begins on or after line day 3, counting the placement day as day 1, with the line present on the date of event or the day before.' },
+          { text: 'Only if the line was accessed on both days', feedback: 'Counting begins on the first day the line is present "regardless of access". Access has nothing to do with eligibility.' },
+          { text: 'Only if a second blood culture is positive', feedback: 'That question belongs to the organism criterion, not to device association. A recognised pathogen from one or more blood cultures can meet LCBI 1.' },
+        ],
+      },
+      {
+        prompt: 'The child was transferred to the ward on the morning of 5 March, and the culture was collected that afternoon. Which unit owns the event?',
+        choices: [
+          { text: 'The ward, because the specimen was collected there', feedback: 'Location at collection is not the rule. The transfer rule exists precisely because an infection acquired in one unit declares itself in another.' },
+          { text: 'Neither, because the transfer makes attribution impossible', feedback: 'Attribution is exactly what the rule settles, and settles mechanically, so that nobody has to argue it case by case.' },
+          { text: 'The intensive care unit, because the date of event falls on the day of transfer', correct: true, feedback: 'Right. An event with a date of event on the day of transfer or discharge, or the next day, is attributed to the transferring location.' },
+          { text: 'Both units, each counting half an event', feedback: 'Events are not divided. One event is attributed to one location by the transfer rule.' },
+        ],
+      },
+      {
+        prompt: 'The unit recorded 620 central line days for the quarter. Its own nursing audit counts 1240, because several children had two catheters and both were logged each day. Which is right, and what does it do to the rate?',
+        data: [
+          { label: 'Events', value: '5' },
+          { label: 'Device days as submitted', value: '620' },
+          { label: 'Device days from the nursing audit', value: '1240' },
+          { label: 'Rate at 620 device days', value: '8.06 per 1000', flag: 'high' },
+        ],
+        choices: [
+          { text: 'The audit is right: every catheter counts, so the rate is 4.03 per 1000', feedback: 'Only one central line per patient is counted per calendar day, whatever the number of lines or lumens. Counting each catheter inflates the denominator and flatters the unit.' },
+          { text: 'The submitted count is right if each patient was counted once a day; the rate is 8.06 per 1000 and double-counting would have halved it', correct: true, feedback: 'Right. One device per patient per calendar day. The two numbers differ by exactly the double-counting, and the rate moves by a factor of two with no change in infections.' },
+          { text: 'Take the mean of the two rates, 6.05 per 1000', feedback: 'Rates are not averaged to resolve a counting dispute, and pooled rates are built from summed events over summed device days.' },
+          { text: 'Report both rates and let the committee choose', feedback: 'The rule is not a matter of preference. One of these counts follows the protocol and the other does not.' },
+        ],
+      },
+      {
+        prompt: 'Eight days after the Klebsiella event the same child has a blood culture growing Enterococcus faecalis, line still in place. The unit wants it counted as a second infection to show the first was "just bad luck". What do you say?',
+        data: [
+          { label: 'Date of first event', value: '5 March' },
+          { label: 'Second positive culture', value: '13 March (day 8)' },
+          { label: 'Repeat infection timeframe', value: '14 days' },
+        ],
+        choices: [
+          { text: 'Count it as a second CLABSI from 13 March', feedback: 'That is double counting. Within the 14-day repeat infection timeframe no new infection of the same type is reported.' },
+          { text: 'Add the organism to the existing event, which keeps its 5 March date of event', correct: true, feedback: 'Right. Pathogens found inside the repeat infection timeframe are added to the existing event and the date of event does not move. One episode, one event, however many organisms.' },
+          { text: 'Report it as a secondary bloodstream infection to the urinary tract', feedback: 'Only if a urinary source meeting the criteria is documented in the window. Nothing here says so, and the choice is not the unit\u2019s to make for presentational reasons.' },
+          { text: 'Exclude both events and start the quarter again', feedback: 'Nothing about this invalidates the first event. The counting rules are designed to survive exactly this kind of complication.' },
+        ],
+      },
+      {
+        prompt: 'The unit accepts the rate but says the surveillance definition "does not describe real infections". How do you answer, and what do you offer?',
+        choices: [
+          { text: 'Agree and stop reporting the rate until the definition changes', feedback: 'The definition is what makes the unit comparable with every other unit in the country. Abandoning it ends the comparison, not the infections.' },
+          { text: 'Insist that every event was a true clinical infection', feedback: 'That overclaims. A surveillance definition is deliberately not a diagnosis, and defending it as one loses the clinicians.' },
+          { text: 'Agree it is a counting rule, not a diagnosis, and offer the clinical detail alongside it: times to positivity, organisms, and the contamination rate for the unit', correct: true, feedback: 'Right. The rate is standardised so that units can be compared; the clinical picture is what the unit improves. Offering both, with the laboratory data behind them, is what gets the committee to act.' },
+          { text: 'Refer the question to the health department for a ruling', feedback: 'There is nothing to rule on. The definition is published, and the gap between a counting rule and a diagnosis is deliberate.' },
+        ],
+      },
+    ],
+    takeaway: 'Most arguments about an infection rate are arguments about the denominator: calendar days not hours, one device per patient per day, the transfer rule, and the 14-day repeat infection timeframe. The laboratory member of the committee is usually the only person in the room who can settle them.',
+    src: ['ip-nhsn-clabsi', 'ip-nhsn-cauti', 'ip-nhsn-psc'],
+  },
+];
+
 /* ═════════════════════════════ export ═════════════════════════════ */
 
 export const DOMAIN: Domain = {
   sources: SOURCES,
-  topics: [T_PREC],
-  questions: [...Q_PREC],
-  flashcards: [...F_PREC],
-  cases: [...C_PREC],
-  notConfirmed: [],
+  topics: [T_PREC, T_OUT],
+  questions: [...Q_PREC, ...Q_OUT],
+  flashcards: [...F_PREC, ...F_OUT],
+  cases: [...C_PREC, ...C_OUT],
+  notConfirmed: [
+    'Tenover 1995 PFGE interpretive categories beyond "closely related": the 4-6 band "possibly related" and 7-or-more band "different" bands could not be read in openly available full text (the ASM article is PDF-only behind its article page and PubMed serves a browser check), so the typing bench labels both as not readable and the three-or-fewer rule carries the teaching.',
+    'The CDC Appendix A page is served to our reader truncated inside the R section, so the respiratory syncytial virus, rhinovirus, scabies and Staphylococcus aureus wound rows could not be read. Paediatric respiratory contact precautions are therefore taught from the confirmed parainfluenza row and the pertussis cohorting comment; RSV appears only in the general contact-precautions organism list, with no duration quoted and no quote from its own row.',
+    'The CDC/HICPAC norovirus guideline gives no chlorine concentration in ppm for environmental disinfection, only the product classes and the manufacturer dilution and contact time; its publication year was not confirmed in the fetched text.',
+    'CLSI M39 and M100 are licensed and were not read. Antibiogram construction is taught from the CDC laboratory stewardship activities (annual update, sufficient isolate numbers, stratification, de-duplication) and an openly readable specification aligned with M39; no CLSI table is reproduced.',
+    'Disinfectant contact times are product- and label-specific. The hands-and-surfaces panel gives the rule (the wet time on the label, and the organism named in the claim) rather than inventing a number for each product.',
+    'The years-of-divergence figure in the typing bench is arithmetic on a published substitution rate (0.5 SNPs per genome per year for tuberculosis, 0.74 SNVs per year for Clostridioides difficile), divided across the two branches from a common ancestor. It is not itself a published threshold.',
+    'Timbrook 2017, Huang 2013 and Hurst 2016 were read as PubMed records with their structured abstracts; the full texts were not opened, so population details beyond those abstracts are not reproduced.',
+    'The NHSN common-commensal bloodstream criterion (two or more blood cultures drawn on separate occasions, with the paediatric sign list) was not read in full primary text, so the surveillance case turns on device eligibility, the transfer rule, device-day counting and the repeat infection timeframe, all of which were read directly.',
+    'No airborne-clearance table (time to 99% or 99.9% removal at a given air-change rate) appears on the current CDC air page as served. The 2-hour room vacancy taught here is the measles exposure definition, not a calculated clearance time.',
+  ],
 };

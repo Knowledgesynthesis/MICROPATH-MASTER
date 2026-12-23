@@ -35,6 +35,10 @@ const SOURCES: Source[] = [
   { id: 'mo-asx-infants', label: 'Prospective cohort of 362 healthy infants followed to 12 months with monthly nasopharyngeal quantitative PCR: symptomatic and asymptomatic respiratory viral infection in the first year of life. Clin Infect Dis 2015', year: 2015, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4318943', note: 'read as PMC full text; cited for its asymptomatic-detection figures' },
   { id: 'mo-rao-2021', label: 'Rao S and others. Effect of rapid respiratory virus testing on antibiotic prescribing among children presenting to the emergency department with acute respiratory illness: a randomized clinical trial. JAMA Netw Open 2021;4:e2111836', year: 2021, url: 'https://doi.org/10.1001/jamanetworkopen.2021.11836' },
   { id: 'mo-lcd-gip', label: 'Centers for Medicare and Medicaid Services. Local coverage determination L38227: gastrointestinal pathogen panels utilizing multiplex nucleic acid amplification techniques', year: 2023, url: 'https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38227' },
+  { id: 'mo-gi-cost', label: 'Beal SG and others. A gastrointestinal PCR panel improves clinical management and lowers health care costs. J Clin Microbiol 2017;56:e01457-17', year: 2017, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5744222' },
+  { id: 'mo-maldi-tat', label: 'Mauri C and others. Identification by mass spectrometry and automated susceptibility testing from positive bottles: a simple, rapid and standardized approach to reduce the turnaround time in the management of blood cultures. BMC Infect Dis 2017', year: 2017, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5717835' },
+  { id: 'mo-ji-bmx', label: 'bioMerieux. BIOFIRE Joint Infection (JI) panel product information: 39 targets on 0.2 mL synovial fluid, about one hour', year: 2026, url: 'https://www.biomerieux.com/us/en/our-offer/clinical-products/biofire-joint-infection-panel.html', note: 'manufacturer product page' },
+  { id: 'mo-cpt-tiers', label: 'The laboratory billing process and its applications to molecular microbiology testing: guidance for laboratorians. J Clin Microbiol 2025', year: 2025, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12505987' },
 ];
 
 /* ═════════════════ 1. amplification and sequencing ═════════════════ */
@@ -159,10 +163,10 @@ const Q_METHODS: Question[] = [
     topic: 'nat-methods',
     stem: 'A laboratory builds a standard curve for a new quantitative assay over six tenfold dilutions. The fitted slope is -3.02 and the correlation coefficient is 0.998. What does the slope indicate?',
     choices: [
-      'Efficiency close to 115%, suggesting inhibition or dilution error at one end of the curve',
+      'Efficiency of about 115%, a sign of inhibition or pipetting error',
       'Efficiency close to 100%, the expected result',
       'Efficiency close to 85%, so the assay loses yield each cycle',
-      'Nothing about efficiency; only the correlation coefficient does',
+      'Nothing about efficiency; only the correlation coefficient of the fit does',
     ],
     answer: 0,
     why: 'Efficiency is 100 x (-1 + 10^(-1/slope)); with slope -3.02 that is about 114%, and an apparent efficiency above 100% means the curve is distorted, usually by inhibitor carried into the concentrated dilutions or by a pipetting error, not by a superior reaction. A slope of -3.32 is 100%, so the second choice names the wrong number. A slope of about -3.9 would be the 85% case. The correlation coefficient describes how well the points fit a line, which can be excellent while the slope is wrong.',
@@ -175,8 +179,8 @@ const Q_METHODS: Question[] = [
     choices: [
       'No targets detected',
       'No targets detected, with a comment that the sample was of low volume',
-      'Invalid result; repeat testing on a fresh aliquot or by another method',
-      'Negative for bacteria, indeterminate for viruses',
+      'Invalid; repeat on a fresh aliquot or by another method',
+      'Negative for the bacterial targets, indeterminate for the viral targets',
     ],
     answer: 2,
     why: 'The internal control proves that this reaction amplified. When it fails alongside negative targets, nothing was asked of the specimen, so the only honest report is invalid with a repeat. Any wording containing "no targets detected" tells the clinician the pathogens are absent, which the run cannot support. Splitting the result by organism class is arbitrary: the failed control applies to the whole reaction.',
@@ -202,9 +206,9 @@ const Q_METHODS: Question[] = [
     stem: 'A hospital wants to run a cleared respiratory panel, which is cleared for nasopharyngeal swabs, on tracheal aspirates from ventilated children. Under CLIA, what must happen before results are reported?',
     choices: [
       'Nothing beyond the usual verification; the assay is FDA-cleared',
-      'Verification of accuracy, precision and reportable range only',
-      'A letter to the manufacturer requesting an extension of the clearance',
-      'The laboratory must establish accuracy, precision, analytical sensitivity, analytical specificity, reportable range and reference intervals for the new matrix',
+      'Verification of accuracy, precision and reportable range against the manufacturer\'s claims',
+      'A letter to the manufacturer requesting an extension of the clearance to this specimen',
+      'Establish full performance specifications for the new matrix before reporting',
     ],
     answer: 3,
     why: 'Changing the specimen type makes the assay modified, and 42 CFR 493.1253(b)(2) then requires the laboratory to establish the full set of performance specifications for itself before any patient result leaves. Verification alone, whether of everything or of three parameters, is what an unmodified cleared assay used as cleared requires. Writing to the manufacturer does not relieve the laboratory of its own regulatory duty, and no reply changes what must be on file.',
@@ -223,7 +227,6 @@ const Q_METHODS: Question[] = [
     answer: 0,
     why: 'A federal district court vacated the rule on 31 March 2025, the FDA did not appeal, and on 19 September 2025 it reverted the regulatory text to its pre-2024 form, leaving CLIA and accreditation as the operating framework. The phase-out stages described in the 2024 rule never took effect, and no premarket clearance requirement applies. No statute transferred oversight; CLIA oversight of laboratories predates all of this and was never removed.',
     src: ['mo-fda-ldt'],
-    updated: 'Updated 2025',
   },
   {
     id: 'nat-methods-6',
@@ -246,13 +249,12 @@ const Q_METHODS: Question[] = [
     choices: [
       'One laboratory reported copies and the other International Units',
       'Calibration to the international standard removes assay differences, so one result is an error',
-      'Shared calibration harmonises units but not the target region, extraction or specimen matrix, so results remain assay-specific',
+      'Shared calibration harmonises the unit, not the measurement, so results stay assay-specific',
       'The difference is within the stated accuracy of any viral load and is not meaningful',
     ],
     answer: 2,
     why: 'The international standard fixes the unit, not the whole measurement: amplicon length, target region, extraction recovery and whether plasma or whole blood is used all shift the result, which is why trends are followed on one platform. Both results are already in International Units, so a unit mismatch is not the issue. A 0.7 log10 gap between platforms is a known systematic difference rather than an outright error, and it is larger than the roughly 0.5 log10 change usually taken as clinically significant, so dismissing it as noise is wrong.',
     src: ['mo-nibsc-cmv'],
-    varies: true,
   },
   {
     id: 'nat-methods-8',
@@ -443,18 +445,430 @@ const C_METHODS: CaseFile[] = [
   },
 ];
 
-/* ══════════════════════════ export ══════════════════════════ */
+/* ═════════════════ 2. syndromic panels and stewardship ═════════════════ */
 
-const NOT_CONFIRMED: string[] = [
-  'Turnaround, target counts and hands-on times for the BIOFIRE respiratory 2.1 and meningitis/encephalitis panels were read from the manufacturer product pages, not from the cleared package inserts, which are not openly readable.',
-  'The BCID2 meta-analysis was read through its PubMed record after the publisher site refused a fetch.',
+const T_PANELS: Topic = {
+  id: 'panels',
+  name: 'Syndromic panels and stewardship',
+  short: 'Panels',
+  pillar: 'virus',
+  hue: 180,
+  icon: 'Layers',
+  oneLiner: 'A panel answers for its target list and nothing else; whether that helps depends on who is waiting for the result and what they will do with it.',
+  bigIdeas: [
+    'A syndromic panel trades depth for breadth. It names many organisms in an hour, quantifies almost nothing, gives no isolate and no susceptibility, and answers nothing about a target that is not on the list.',
+    'Analytical sensitivity is not clinical usefulness. The same panel that reaches 98% sensitivity for Enterobacterales in a positive blood bottle reaches 84% for herpes simplex 1 in cerebrospinal fluid and finds carried organisms in well children.',
+    'Prevalence, not the assay, decides what a positive means. Run a 97%-specific panel in a population where 0.3% have the target and most positives are false.',
+    'The hour saved is worth nothing unless someone acts in that hour: pooled mortality benefit from rapid blood culture identification exists only where a stewardship programme is in place.',
+    'Diagnostic stewardship is built at the order, the specimen and the report: who may order, what specimen is accepted, what reflexes, and what comment goes out with the result.',
+    'A molecular result does not replace culture where an isolate is owed to someone else: susceptibility testing, serotyping and outbreak comparison all need growth.',
+  ],
+  tools: ['panel-picker', 'bcid-timeline', 'panel-result', 'steward-rules'],
+  facts: [
+    {
+      title: 'The vocabulary, once',
+      body: '- Syndromic panel: one multiplex assay that tests a single specimen for the organisms that cause one clinical syndrome, reported as detected or not detected for each target.\n- Target list: the fixed set of organisms and genes the assay covers. On-panel and off-panel describe whether an organism is in that set; a negative panel means only that the targets on the list were not found.\n- Colonisation or carriage: the organism is present without causing the illness being investigated. The panel cannot tell the difference.\n- Positive predictive value: the proportion of positive results that are true, which falls as prevalence falls even when sensitivity and specificity do not change.\n- Diagnostic stewardship: modifying the ordering, performing or reporting of diagnostic tests to improve the diagnosis and treatment of infections.\n- Reflex rule: a second test the laboratory performs automatically on a defined result, such as culture after a bacterial target is detected.\n- Blood culture identification panel: a multiplex assay run on an aliquot from a bottle that has already flagged positive, naming organisms and resistance genes without waiting for subculture.\n- Semiquantitative bin: a result reported as an approximate order of magnitude of genomic copies, not as a colony count.',
+      src: ['mo-shea-dxstew', 'mo-fda-pneumo', 'mo-peri-2022'],
+    },
+    {
+      title: 'What is actually on each panel',
+      body: '- Respiratory (BIOFIRE RP2.1): 22 targets, 18 viruses and 4 bacteria, on a nasopharyngeal swab, about 45 min with about 2 min of hands-on time.\n- Gastrointestinal (BIOFIRE GI): 22 targets across bacteria, diarrhoeagenic Escherichia coli pathotypes, parasites and viruses, on unformed stool in Cary-Blair, about 1 h.\n- Meningitis and encephalitis (BIOFIRE ME): 14 targets, 7 viruses, 6 bacteria and 1 yeast, on 0.2 mL of cerebrospinal fluid, about 1 h.\n- Blood culture identification (BIOFIRE BCID2): 43 targets including resistance genes, from a positive bottle, about 1 h.\n- Pneumonia (BIOFIRE Pneumonia): 26 organism targets and 7 resistance gene targets on sputum-like or lavage-like specimens, with bacteria reported in semiquantitative bins, about 1 h.\n- Joint infection (BIOFIRE JI): 39 targets, 15 Gram-positive, 14 Gram-negative, 2 yeasts and 8 resistance markers, on 0.2 mL of synovial fluid, about 1 h.\n- Chlamydia and gonorrhoea: not a syndromic panel but a two-target transcription-mediated amplification assay against 23S rRNA of Chlamydia trachomatis and 16S rRNA of Neisseria gonorrhoeae.',
+      src: ['mo-rp21', 'mo-buss-2015', 'mo-me-bmx', 'mo-peri-2022', 'mo-fda-pneumo', 'mo-ji-bmx', 'mo-aptima'],
+    },
+    {
+      title: 'Prevalence decides what a positive means',
+      body: 'Positive predictive value = (prevalence x sensitivity) / (prevalence x sensitivity + (1 - prevalence) x (1 - specificity)). Put the published vanB screening figures into it: sensitivity 85.4%, specificity 83.9% and a true prevalence of 82 in 30 367 specimens (0.27%) give a positive predictive value of 1.4%, which is what the study measured (70 of 4925 PCR-positive swabs grew vancomycin-resistant enterococci). Nothing is wrong with the assay; the population is wrong for it. The same arithmetic explains why a panel target with a prevalence of 1 in 1000 produces mostly false positives at 99% specificity, and why restricting who may order a panel raises its predictive value without touching the chemistry.',
+      src: ['mo-vanb-2009'],
+    },
+    {
+      title: 'Meningitis and encephalitis panel: what two meta-analyses found',
+      body: 'Across 8 studies and 3059 patients with suspected community-acquired meningitis or encephalitis, pooled sensitivity was 90% (95% CI 86-93) and specificity 97% (94-99). False-positive detections were 11.4% before adjudication and 4% after, with Streptococcus pneumoniae the commonest, followed by Streptococcus agalactiae. A second meta-analysis of 19 studies and 11 351 participants found sensitivity 89.5% (81.1-94.4) and specificity 97.4% (94-98.9) for all bacteria against culture, with suboptimal sensitivity for Listeria monocytogenes, Haemophilus influenzae, Escherichia coli and herpes simplex 1, and rated the certainty of evidence low.',
+      src: ['mo-tansarli-2020', 'mo-trujillo-2022'],
+    },
+    {
+      title: 'Herpes simplex 1 is the target the panel misses most',
+      body: 'A meta-analysis of 31 studies and 9924 cerebrospinal fluid samples containing 95 herpes simplex 1 infections found pooled panel sensitivity of 84.3% (95% credible interval 72.3-93.0) against real-time PCR, with specificity 99.8%. Industry-sponsored studies reported sensitivities 10.0 (herpes simplex 1) and 13.0 (herpes simplex 2) percentage points higher than independent ones. The operational consequence is a standing rule: when herpes encephalitis fits the clinical picture and the panel is negative, send a single-target herpes simplex PCR or repeat the tap, and do not stop aciclovir on the panel alone. False-negative Cryptococcus results clustered in patients who were on treatment, had cleared disease or had positive antigen titres, which is why cryptococcal antigen stays in the algorithm.',
+      src: ['mo-vaugon-2022', 'mo-tansarli-2020'],
+    },
+    {
+      title: 'Gastrointestinal panel: strong analytically, hard to interpret',
+      body: 'In 1556 prospectively collected stools against conventional culture and molecular comparators, sensitivity was 100% for 12 of 22 targets and at least 94.5% for 7 more, and specificity was at least 97.1% for every target; three targets were too rare to measure. In practice the detection rate rises sharply: one single-centre study found 32.8% of panels positive (79 of 241) against 6.7% positivity with conventional testing, with a result in 8.94 h against 54.75 h for stool culture, and 19 specimens (7.9%) reporting more than one organism. Interpretation, not detection, is the work: 103 organisms were reported in those 79 positives.',
+      src: ['mo-buss-2015', 'mo-gi-cost'],
+    },
+    {
+      title: 'A panel does not give you an isolate',
+      body: 'Nucleic acid detection ends the laboratory\'s work and not the public health laboratory\'s. CDC guidance is that stool from acute community-acquired diarrhoea is cultured for Escherichia coli O157 on selective and differential agar and simultaneously assayed for Shiga toxin or its genes, and that toxin-positive specimens or broths from which no O157 is recovered are forwarded to a state or local public health laboratory as soon as possible. The 2017 IDSA diarrhoea guideline makes the same point for every bacterial pathogen found by a culture-independent test: culture it in the clinical or the public health laboratory wherever isolate submission is required or requested, because serotyping, whole-genome comparison and outbreak detection all need the organism.',
+      src: ['mo-cdc-stec', 'mo-idsa-diarrhea'],
+    },
+    {
+      title: 'Carriage is the panel\'s central problem in children',
+      body: '- Diarrhoeagenic Escherichia coli: in 93 Peruvian children aged 6-13 months, 330 of 774 non-diarrhoeal stools (42.6%) were PCR-positive, enteroaggregative Escherichia coli in 16.4% and enteropathogenic in 9.2%; diarrhoeal stools were positive in 50.0%, and only enteropathogenic Escherichia coli was significantly commoner in diarrhoea.\n- Clostridioides difficile: asymptomatic carriage exceeds 40% in infants under 12 months and stays high through the second year, falling to about 1-3% by 2-3 years. Testing is never routinely recommended under 12 months, and should not be routine at 1-2 years until other causes are excluded.\n- Respiratory viruses: about 28% of routine monthly nasopharyngeal specimens from healthy infants are virus-positive, rhinovirus most often, against 76% of specimens taken during an illness.\n- All three are true detections of real nucleic acid. The error is reading them as the cause of today\'s illness.',
+      src: ['mo-ochoa-2016', 'mo-idsa-cdi', 'mo-asx-infants'],
+    },
+    {
+      title: 'The respiratory panel changes placement more often than treatment',
+      body: 'A single-centre randomised trial of 913 children (908 analysed) presenting to a paediatric emergency department with acute respiratory illness found no reduction in antibiotic prescribing when the rapid respiratory result was released: 25% (115 of 452) against 19% (88 of 456), unadjusted risk ratio 1.3 (95% CI 1.0-1.7) and adjusted 1.1 (0.9-1.3); emergency-department length of stay was unchanged. What a panel does reliably change is isolation and cohorting, infection-control decisions during a season with several viruses circulating, and antiviral treatment when influenza is the target found.',
+      src: ['mo-rao-2021'],
+    },
+    {
+      title: 'A semiquantitative bin is not a colony count',
+      body: 'The pneumonia panel reports bacterial targets in bins of approximately 10^4, 10^5, 10^6 or at least 10^7 genomic copies per millilitre on sputum-like and lavage-like specimens. The FDA review states plainly that these results are not equivalent to CFU/mL and do not consistently correlate with the quantity of bacterial analyte. A bin therefore cannot be compared with the 10^4 CFU/mL lavage or 10^5 CFU/mL endotracheal-aspirate thresholds used in quantitative culture, and must not be reported as though it were.',
+      src: ['mo-fda-pneumo'],
+    },
+    {
+      title: 'From a flagged bottle: four routes, one clock',
+      body: '- Gram stain from the bottle, within about 30 min: organism class only, which supports covering the class.\n- Blood culture identification panel, about 1 h after the aliquot reaches the bench: species and resistance markers, with pooled sensitivities of 98.2% for Enterobacterales, 96.0% for Staphylococcus aureus, 96.7% for streptococci, 92.7% for Pseudomonas aeruginosa and 93.9% for mecA/C with MREJ.\n- Short-incubation subculture (about 3 h) with mass spectrometry and automated susceptibility set up from the same growth: in 400 blood cultures this cut total laboratory turnaround from 83.1 h to 61.4 h, with processing time falling from 67.1 h to 45.3 h; final reports available at 72 h rose from 37.3% to 74.6%.\n- Overnight subculture with identification the next morning and susceptibility the day after: nothing changes today.',
+      src: ['mo-peri-2022', 'mo-maldi-tat'],
+    },
+    {
+      title: 'A rapid result only works if somebody acts on it',
+      body: 'In 31 studies and 5920 patients with bloodstream infection, molecular rapid diagnostic testing was associated with a mortality odds ratio of 0.66 (95% CI 0.54-0.80), a number needed to treat of 20, a 5.03 h (1.45-8.60) shorter time to effective therapy and a 2.48-day shorter stay. Split by whether an antimicrobial stewardship programme was in place, the odds ratio was 0.64 (0.51-0.79) with one and 0.72 (0.46-1.12), not significant, without one. There was no mortality benefit for yeast (0.90, 0.49-1.67). The result is the argument for building the telephone call, the alert and the authority to change therapy into the same business case as the instrument.',
+      src: ['mo-timbrook-2017'],
+    },
+    {
+      title: 'Diagnostic stewardship: the definition and the menu',
+      body: 'The SHEA diagnostic stewardship task force defines it as modifying the ordering, performing or reporting of diagnostic tests to improve the diagnosis and treatment of infections. Its named intervention types are informational alerts about test utility, requiring an indication at ordering, hard stops (its own example is a hard stop on Clostridioides difficile orders for patients receiving laxatives), standard collection procedures with training, conditional or reflex testing (its example is urine culture only when the urinalysis is abnormal), withholding susceptibility testing where it would mislead, suppressing species known to be contaminants, nomenclature comments, and prioritising which antimicrobials appear on the report.',
+      src: ['mo-shea-dxstew'],
+      updated: 'Updated 2023',
+    },
+    {
+      title: 'The rules a laboratory actually writes down',
+      body: '- Specimen: no panel on formed stool; unformed stool in Cary-Blair, 0.2 mL of cerebrospinal fluid, an aliquot from a bottle that has flagged.\n- Repeat interval: no repeat panel within seven days of the same diarrhoeal episode and no second panel on the same date of service; the same seven-day rule applies to Clostridioides difficile testing.\n- Indication: Medicare coverage for gastrointestinal panels of 11 or fewer targets requires outpatient acute diarrhoea of at least 7 days, persistent diarrhoea of 14 to 30 days, or acute diarrhoea with signs or risk factors for severe disease; panels of 12 or more targets are covered only with an immunocompromising condition.\n- Not covered, anywhere: test of cure, testing asymptomatic people, and testing that will not change management.\n- Age: do not test for Clostridioides difficile under 12 months, and report the toxin-gene target with a carriage comment where the panel includes it.\n- Reflex: culture every bacterial target detected, and forward the isolate or broth for serotyping.',
+      src: ['mo-lcd-gip', 'mo-idsa-cdi', 'mo-cdc-stec', 'mo-shea-dxstew'],
+      varies: true,
+    },
+    {
+      title: 'Bringing a panel in, and auditing it after',
+      body: 'Four questions decide it: the prevalence of the targets in the population to be tested, the action that a result changes on the day, whether a cheaper single-target test answers the same question, and who will be standing by to act. Billing follows the target count, with current panel codes grouped as 3-5, 6-11 and 12-25 targets, and coverage rules attached to those tiers. Cost is not only the cartridge: in the single-centre gastrointestinal study, laboratory cost per patient rose from $61.17 to $178.24 while repeat stool tests fell from 3.02 to 0.58 per patient, imaging studies from 0.39 to 0.18, and the proportion discharged before a result was available from 34.1% to 5.4%, giving an estimated net saving of $293.61 per patient (historical controls, personnel time not counted). Audit the same numbers afterwards: tests sent, positives found, how many changed a step, and how many isolates reached the public health laboratory.',
+      src: ['mo-cpt-tiers', 'mo-lcd-gip', 'mo-gi-cost'],
+      varies: true,
+    },
+  ],
+  traps: [
+    'Reading a negative panel as a negative specimen. It answers for its target list; Mycobacterium tuberculosis, arboviruses, Treponema and most moulds are not on the cerebrospinal fluid panel.',
+    'Stopping aciclovir on a negative meningitis and encephalitis panel in a patient whose picture fits herpes encephalitis. Pooled sensitivity for herpes simplex 1 is 84.3%.',
+    'Treating a Clostridioides difficile toxin-gene detection in an infant, or in an adult on laxatives, as Clostridioides difficile infection.',
+    'Comparing a pneumonia panel bin with a quantitative culture threshold. The bins are genomic copies and the FDA review says they are not equivalent to CFU/mL.',
+    'Reporting a bacterial enteric target and keeping no isolate. The public health laboratory needs the organism, and the request comes weeks later.',
+    'Buying a blood culture identification panel without the stewardship programme that acts on it, then expecting the published mortality benefit.',
+    'Using any nucleic acid panel as a test of cure. Nucleic acid persists after the organism is cleared.',
+  ],
+};
+
+/* ───────── questions: panels ───────── */
+
+const Q_PANELS: Question[] = [
+  {
+    id: 'panels-1',
+    topic: 'panels',
+    stem: 'A 4-month-old infant admitted with fever has a cerebrospinal fluid white cell count of 180/µL. The meningitis and encephalitis panel is negative for all 14 targets. The clinician asks whether bacterial meningitis is now excluded. What is the accurate answer?',
+    choices: [
+      'Yes: panel specificity is 97%, so a negative result excludes every bacterium on the target list',
+      'Yes, provided the specimen volume was at least 0.2 mL',
+      'No: 6 bacteria are on the list, bacterial sensitivity is about 89%, and culture is pending',
+      'No, because the panel is not cleared for use in infants under 6 months',
+    ],
+    answer: 2,
+    why: 'Two things are true at once: the list is short, and sensitivity against culture for the bacteria on it is about 89.5%, with Listeria monocytogenes, Haemophilus influenzae and Escherichia coli among the weaker targets, so culture remains the answer. Specificity governs false positives, not false negatives, so quoting 97% does not exclude anything. Adequate volume improves yield but does not convert a 90% test into a rule-out, and the panel is cleared across ages including infants.',
+    src: ['mo-trujillo-2022', 'mo-me-bmx'],
+  },
+  {
+    id: 'panels-2',
+    topic: 'panels',
+    stem: 'A screening assay has sensitivity 85% and specificity 84%. In the population being screened the true prevalence of the target is 0.27%. Roughly what proportion of positive results will be true positives?',
+    choices: [
+      'About 1 in 70',
+      'About 1 in 7',
+      'About 1 in 2, an even split',
+      'About 6 in 7 of all positives',
+    ],
+    answer: 0,
+    why: 'Positive predictive value is (0.0027 x 0.85) / (0.0027 x 0.85 + 0.9973 x 0.16), which is about 1.4%, or roughly 1 in 70 - the figure measured in the published vanB screening series, where 70 of 4925 PCR-positive swabs grew the organism. The higher estimates all come from intuitions anchored on sensitivity and specificity rather than prevalence; with 0.27% prevalence and 16% false positives, the false positives outnumber the true positives by about seventy to one.',
+    src: ['mo-vanb-2009'],
+  },
+  {
+    id: 'panels-3',
+    topic: 'panels',
+    stem: 'A gastrointestinal panel on a 6-year-old with bloody diarrhoea reports Shiga toxin stx2 with Escherichia coli O157. The laboratory has no isolate. What must happen next?',
+    choices: [
+      'Report the result and repeat the panel in 7 days to confirm clearance',
+      'Report the result; no further laboratory work is indicated once the genes are detected',
+      'Hold the report until a reference laboratory confirms the toxin genes',
+      'Culture for O157 and forward the isolate or toxin-positive broth to public health',
+    ],
+    answer: 3,
+    why: 'CDC guidance is that toxin-positive specimens or broths, and all O157 isolates, go to a state or local public health laboratory as soon as possible, because serotyping and genome comparison for outbreak detection need the organism, which a molecular result does not provide. A repeat panel is a test of cure, which nucleic acid cannot support and coverage rules exclude. Stopping at the report leaves a potential outbreak uncharacterised, and withholding the result delays the clinical decisions it drives.',
+    src: ['mo-cdc-stec', 'mo-idsa-diarrhea'],
+  },
+  {
+    id: 'panels-4',
+    topic: 'panels',
+    stem: 'A hospital plans to buy a blood culture identification panel and asks the laboratory what the published mortality benefit depends on. What does the pooled evidence show?',
+    choices: [
+      'The benefit is confined to Gram-negative bloodstream infection',
+      'It appears where a stewardship programme acts on the result, and not without one',
+      'The benefit is independent of how and when the result is communicated to the team',
+      'The benefit depends mainly on how many resistance genes the panel carries',
+    ],
+    answer: 1,
+    why: 'In 31 studies and 5920 patients the mortality odds ratio was 0.64 (0.51-0.79) in hospitals with a stewardship programme and 0.72 (0.46-1.12), not significant, in those without, so the acting matters as much as the testing. The pooled benefit was not restricted to Gram-negative organisms, although it was absent for yeast. Communication is precisely what the stewardship finding is about, and no study ties the outcome to the length of the resistance-gene list.',
+    src: ['mo-timbrook-2017'],
+  },
+  {
+    id: 'panels-5',
+    topic: 'panels',
+    stem: 'An endotracheal aspirate pneumonia panel reports Staphylococcus aureus at approximately 10^6 genomic copies per millilitre. The intensivist reads this as above the 10^5 CFU/mL threshold for aspirate culture. What is wrong with that reading?',
+    choices: [
+      'The threshold for an aspirate is 10^4 CFU/mL, so the bin is below it',
+      'Genomic copies must be divided by the organism\'s genome copy number before comparison',
+      'The bins are genomic copies and the FDA review states they are not equivalent to CFU/mL',
+      'Nothing is wrong: the bins were cleared as equivalent to quantitative culture',
+    ],
+    answer: 2,
+    why: 'The decision summary for the panel states that the semiquantitative results are not equivalent to CFU/mL and do not consistently correlate with the quantity of bacterial analyte, so the bin cannot be set against a culture threshold at all. The aspirate threshold in quantitative culture is 10^5 CFU/mL, so correcting the number does not rescue the comparison, and no arithmetic conversion is validated. Culture still provides the quantitative result and the isolate.',
+    src: ['mo-fda-pneumo'],
+  },
+  {
+    id: 'panels-6',
+    topic: 'panels',
+    stem: 'A paediatric emergency department asks whether releasing rapid respiratory panel results will reduce antibiotic prescribing. What did the randomised trial in this setting find?',
+    choices: [
+      'No reduction: 25% against 19%, adjusted risk ratio 1.1 (0.9-1.3)',
+      'A halving of prescriptions in the rapid-result arm',
+      'A reduction confined to the children in whom influenza was detected',
+      'A reduction in prescribing but a longer stay in the department',
+    ],
+    answer: 0,
+    why: 'In 913 children, prescribing was 25% (115 of 452) with the rapid result against 19% (88 of 456) with usual care, with an adjusted risk ratio of 1.1 (0.9-1.3) and no change in length of stay, so the honest answer is that the result did not cut prescribing. The trial reported no subgroup in which prescribing fell, and the claimed halving has no basis in the data. What panels do change in this setting is isolation and cohorting.',
+    src: ['mo-rao-2021'],
+  },
+  {
+    id: 'panels-7',
+    topic: 'panels',
+    stem: 'An 11-month-old with 2 days of diarrhoea has a gastrointestinal panel reporting rotavirus A and Clostridioides difficile toxin A/B genes. How should the laboratory report and the team act?',
+    choices: [
+      'Treat the Clostridioides difficile infection and attribute the diarrhoea to it',
+      'Report both, with a comment that carriage exceeds 40% under 12 months',
+      'Suppress the rotavirus result as a vaccine-strain artefact',
+      'Repeat the panel in 48 h to see which organism persists',
+    ],
+    answer: 1,
+    why: 'Toxigenic carriage above 40% under 12 months is why guidance says not to test this age group routinely, and why a detection in an infant is reported with an interpretive comment rather than treated. Rotavirus explains the illness and the result stands; vaccine-strain detection is a recognised possibility but is not a reason to suppress the result. A repeat inside seven days of the same episode adds nothing and is excluded by coverage rules.',
+    src: ['mo-idsa-cdi', 'mo-lcd-gip'],
+  },
+  {
+    id: 'panels-8',
+    topic: 'panels',
+    stem: 'A laboratory wants one rule that will raise the positive predictive value of its gastrointestinal panel without changing the assay. Which does that?',
+    choices: [
+      'Lowering the amplification threshold so weak curves are called positive',
+      'Adding a second extraction replicate to every specimen',
+      'Reporting cycle threshold values beside each detected target',
+      'Restricting the panel to patients who meet the coverage criteria',
+    ],
+    answer: 3,
+    why: 'Predictive value is a function of prevalence, so selecting the population tested is the only one of these that moves it; coverage criteria such as duration of at least 7 days, persistent diarrhoea of 14 to 30 days, severity, or an immunocompromising condition are built exactly for that. Lowering the threshold raises false positives, extra replicates affect sensitivity rather than the prior probability, and reporting cycle thresholds adds information without changing which specimens arrive.',
+    src: ['mo-lcd-gip', 'mo-shea-dxstew'],
+  },
+  {
+    id: 'panels-9',
+    topic: 'panels',
+    stem: 'A 30-year-old with fever has a blood culture that flags positive at 14 h. The Gram stain shows Gram-positive cocci in clusters and the identification panel reports Staphylococcus aureus with mecA/C and MREJ not detected. What does the panel support now, and what does it not?',
+    choices: [
+      'Continue vancomycin until phenotypic susceptibility is available, because genotype cannot guide therapy',
+      'Report methicillin-susceptible Staphylococcus aureus as a final susceptibility result',
+      'Change to a beta-lactam such as cefazolin, with phenotypic testing to follow',
+      'Treat as a contaminant until a second bottle is positive',
+    ],
+    answer: 2,
+    why: 'Absence of mecA/C with MREJ alongside a Staphylococcus aureus call is the result that supports moving off vancomycin to a beta-lactam in the same shift, which is where the time-to-effective-therapy benefit comes from; the pooled sensitivity for that marker is 93.9%, so the isolate still goes on for phenotypic testing and the report says so. Holding vancomycin for two more days discards the benefit the panel exists for, a genotypic marker is not a susceptibility report, and Staphylococcus aureus in a blood culture is not treated as a contaminant.',
+    src: ['mo-peri-2022', 'mo-timbrook-2017'],
+  },
 ];
+
+/* ───────── flashcards: panels ───────── */
+
+const F_PANELS: Flashcard[] = [
+  { id: 'fc-panels-1', topic: 'panels', front: 'Syndromic panel, in one sentence', back: 'One multiplex assay that tests a single specimen for the organisms causing one syndrome, reporting each target as detected or not detected, with no isolate and no susceptibility.' },
+  { id: 'fc-panels-2', topic: 'panels', front: 'Diagnostic stewardship (SHEA definition)', back: 'Modifying the ordering, performing or reporting of diagnostic tests to improve the diagnosis and treatment of infections.' },
+  { id: 'fc-panels-3', topic: 'panels', front: 'Pooled sensitivity and specificity of the meningitis and encephalitis panel', back: '90% (95% CI 86-93) and 97% (94-99) across 8 studies and 3059 patients with suspected community-acquired meningitis or encephalitis.' },
+  { id: 'fc-panels-4', topic: 'panels', front: 'Panel sensitivity for herpes simplex 1 in cerebrospinal fluid', back: '84.3% (95% credible interval 72.3-93.0) against real-time PCR: a negative panel does not stop aciclovir when the picture fits herpes encephalitis.' },
+  { id: 'fc-panels-5', topic: 'panels', front: 'Why a positive bacterial enteric target still goes to culture', back: 'The public health laboratory needs the isolate for serotyping and genome comparison; CDC asks for toxin-positive specimens or broths and all O157 isolates to be forwarded as soon as possible.' },
+  { id: 'fc-panels-6', topic: 'panels', front: 'Clostridioides difficile testing in infants', back: 'Carriage exceeds 40% under 12 months, so testing is never routinely recommended under 12 months and is not routine at 1-2 years until other causes are excluded.' },
+  { id: 'fc-panels-7', topic: 'panels', front: 'What the pneumonia panel bins mean', back: 'Approximately 10^4, 10^5, 10^6 or at least 10^7 genomic copies per millilitre; the FDA review states they are not equivalent to CFU/mL and must not be read as culture thresholds.' },
+  { id: 'fc-panels-8', topic: 'panels', front: 'Mortality effect of rapid blood culture identification', back: 'Odds ratio 0.66 (0.54-0.80) overall and a number needed to treat of 20, but 0.64 with a stewardship programme and 0.72 (not significant) without one; no benefit for yeast.' },
+  { id: 'fc-panels-9', topic: 'panels', front: 'Positive predictive value formula', back: '(prevalence x sensitivity) / (prevalence x sensitivity + (1 - prevalence) x (1 - specificity)); at 0.27% prevalence with 85% sensitivity and 84% specificity it is about 1.4%.' },
+  { id: 'fc-panels-10', topic: 'panels', front: 'Turnaround gained by mass spectrometry with direct susceptibility from positive bottles', back: 'Total laboratory turnaround fell from 83.1 h to 61.4 h in 400 blood cultures, and final reports available at 72 h rose from 37.3% to 74.6%.' },
+  { id: 'fc-panels-11', topic: 'panels', front: 'Three things no syndromic panel reports', back: 'A susceptibility result, a viable organism for public health work, and anything about a target that is not on its list.' },
+  { id: 'fc-panels-12', topic: 'panels', front: 'Repeat-testing rule for a gastrointestinal panel', back: 'No repeat with the same or a different panel within seven days of the same diarrhoeal episode, no second panel on the same date of service, and never as a test of cure.' },
+];
+
+/* ───────── cases: panels ───────── */
+
+const C_PANELS: CaseFile[] = [
+  {
+    id: 'case-panels-1',
+    topic: 'panels',
+    title: 'Bloody diarrhoea in a 10-month-old',
+    setting: 'A 10-month-old is brought to the emergency department with 3 days of diarrhoea, blood in the last four nappies, and reduced intake. She attends a nursery where two other children have diarrhoea. A gastrointestinal panel is requested.',
+    steps: [
+      {
+        prompt: 'The nurse sends a nappy liner with a formed stool smear on it, labelled "stool, panel". What does the laboratory do?',
+        data: [
+          { label: 'Age', value: '10 months' },
+          { label: 'Stool described on the ward', value: 'Bloody, unformed' },
+          { label: 'Specimen received', value: 'Nappy liner, formed smear, no transport medium', flag: 'low' },
+        ],
+        choices: [
+          { text: 'Accept it and note the suboptimal specimen in the report', feedback: 'The specimen rule exists because a formed or dried smear gives a result that cannot be interpreted and consumes a cartridge. A comment does not fix it.' },
+          { text: 'Reject it, and ask for unformed stool in Cary-Blair transport medium, collected into a clean container', correct: true, feedback: 'Right. Collection standards are part of diagnostic stewardship, and the panel is validated on unformed stool in transport medium. The clinical description says unformed stool exists; the laboratory needs that specimen.' },
+          { text: 'Run the panel and hold the report until a second specimen arrives', feedback: 'Running an invalid specimen to hold the result wastes the test and still answers nothing.' },
+          { text: 'Swab the liner into saline and extract from that', feedback: 'An unvalidated matrix makes this a modified assay, with performance specifications to establish before any patient result is reported.' },
+        ],
+      },
+      {
+        prompt: 'A proper specimen arrives. The panel reports two targets: Shiga toxin stx2 with Escherichia coli O157, and enteroaggregative Escherichia coli. How are these read?',
+        data: [
+          { label: 'stx2 / E. coli O157', value: 'Detected', flag: 'high' },
+          { label: 'Enteroaggregative E. coli', value: 'Detected' },
+          { label: 'Other 20 targets', value: 'Not detected' },
+        ],
+        choices: [
+          { text: 'Both are causes of this illness and both need treatment', feedback: 'Enteroaggregative Escherichia coli is carried in 16.4% of non-diarrhoeal stools in infant cohorts, and antibiotics are not the answer for Shiga toxin-producing disease.' },
+          { text: 'stx2 with O157 explains the bloody diarrhoea; enteroaggregative Escherichia coli is a frequent co-detection and is not acted on here', correct: true, feedback: 'Right. Only enteropathogenic Escherichia coli was significantly commoner in diarrhoea than in healthy stools in the infant cohort, and the toxin result is the one that changes management.' },
+          { text: 'Report only the stx2 result and suppress the second detection', feedback: 'Suppressing a true detection hides information the clinician may need later; the answer is a comment, not deletion.' },
+          { text: 'Neither can be interpreted without a cycle threshold value', feedback: 'The assay is qualitative by design and no cycle threshold cut-off is validated for separating carriage from disease.' },
+        ],
+      },
+      {
+        prompt: 'What laboratory work does the stx2 result oblige, beyond the report?',
+        choices: [
+          { text: 'Nothing further: the genes are the result', feedback: 'That leaves no organism for serotyping or outbreak comparison, and a nursery cluster is exactly when those are needed.' },
+          { text: 'Culture on selective and differential agar for Escherichia coli O157, and forward the isolate, or the toxin-positive broth if nothing grows, to the public health laboratory', correct: true, feedback: 'Right. CDC guidance pairs simultaneous toxin or gene detection with culture, and asks for toxin-positive specimens or broths and all O157 isolates to be forwarded as soon as possible.' },
+          { text: 'Send the stool to a reference laboratory for toxin gene sequencing', feedback: 'Sequencing the genes does not recover the organism, which is what serotyping and genome comparison require.' },
+          { text: 'Repeat the panel on a second specimen to confirm', feedback: 'A confirmatory panel repeats the same chemistry on the same question and is not covered within seven days of the same episode.' },
+        ],
+      },
+      {
+        prompt: 'The paediatric team asks whether to start azithromycin while awaiting culture. What does the laboratory report say?',
+        data: [
+          { label: 'Haemoglobin', value: '10.8 g/dL' },
+          { label: 'Platelets', value: '148 x 10^9/L', flag: 'low' },
+          { label: 'Creatinine', value: 'Rising from baseline', flag: 'high' },
+        ],
+        choices: [
+          { text: 'Antibiotic choice follows the susceptibility report, which will be available tomorrow', feedback: 'Susceptibility testing on an enteric isolate does not drive therapy here, and the report should say what the detection means rather than defer.' },
+          { text: 'Report the detection with the standing comment that antibiotics are not indicated for Shiga toxin-producing Escherichia coli, and telephone the result', correct: true, feedback: 'Right. The comment and the call are the laboratory\'s two stewardship levers; falling platelets and rising creatinine make the telephone call urgent.' },
+          { text: 'Add a comment that azithromycin is acceptable in children under 1 year', feedback: 'That is a treatment recommendation the laboratory has no basis to make and contradicts standing guidance for this organism.' },
+          { text: 'Withhold the comment: interpretation is the clinician\'s job', feedback: 'Interpretive comments are a named diagnostic stewardship intervention, and a result this consequential is the case for them.' },
+        ],
+      },
+      {
+        prompt: 'Four days later a second nursery child has a panel reporting stx1 only, with no O157. The public health laboratory asks what the clinical laboratory holds. What is the honest answer?',
+        choices: [
+          { text: 'Both isolates, ready for serotyping', feedback: 'Only the first specimen grew O157; the second is toxin-gene positive with nothing recovered.' },
+          { text: 'The first isolate, plus the second specimen\'s broth and stool, which are forwarded because no isolate was recovered', correct: true, feedback: 'Right, and this is the gap the forwarding rule covers: a molecular-only result leaves the outbreak investigation without an organism unless the specimen itself is sent on.' },
+          { text: 'Nothing, because non-O157 Shiga toxin-producing organisms are not notifiable', feedback: 'The guidance covers toxin-positive specimens from which no O157 is recovered precisely because non-O157 serogroups matter.' },
+          { text: 'The sequencing files from the panel run', feedback: 'A multiplex PCR panel produces no sequence, only detection calls.' },
+        ],
+      },
+    ],
+    takeaway: 'A panel gave the answer in an hour and the laboratory still owed three things: the right specimen, a culture to recover the organism for public health, and a comment plus a telephone call so that the detection changed what happened to the child.',
+    src: ['mo-cdc-stec', 'mo-idsa-diarrhea', 'mo-ochoa-2016', 'mo-shea-dxstew'],
+  },
+  {
+    id: 'case-panels-2',
+    topic: 'panels',
+    title: 'The hour after the bottle flags',
+    setting: 'A 68-year-old on haemodialysis is admitted with fever and rigors. Two sets of blood cultures are taken and empirical vancomycin with piperacillin-tazobactam is started. The aerobic bottle from both sets flags positive at 14.2 h.',
+    steps: [
+      {
+        prompt: 'It is 02:10. The Gram stain from the bottle shows Gram-positive cocci in clusters. What does this support on its own?',
+        data: [
+          { label: 'Time to positivity', value: '14.2 h' },
+          { label: 'Gram stain', value: 'Gram-positive cocci in clusters, both bottles', flag: 'high' },
+          { label: 'Current therapy', value: 'Vancomycin and piperacillin-tazobactam' },
+        ],
+        choices: [
+          { text: 'Staphylococcus aureus bacteraemia: begin treatment for it', feedback: 'Clusters cover both Staphylococcus aureus and the coagulase-negative staphylococci, and the difference decides whether this is a line infection, a contaminant or endocarditis.' },
+          { text: 'Cover for staphylococci and go on to identification: the stain gives class and arrangement, not species', correct: true, feedback: 'Right. A stain within 30 min of the flag buys the class. Everything that follows - species, mecA, de-escalation - needs a further step.' },
+          { text: 'Nothing, until subculture grows', feedback: 'The stain already changed the empirical choice, and the growth on a plate is hours away.' },
+          { text: 'Probable contaminant, since dialysis patients are often colonised', feedback: 'Two positive sets with clusters is not a contamination pattern, and colonisation does not fill blood bottles.' },
+        ],
+      },
+      {
+        prompt: 'The laboratory runs the blood culture identification panel on an aliquot. At 03:25 it reports Staphylococcus aureus detected, mecA/C with MREJ not detected. What changes now?',
+        data: [
+          { label: 'Panel result', value: 'Staphylococcus aureus detected', flag: 'high' },
+          { label: 'mecA/C and MREJ', value: 'Not detected' },
+          { label: 'Clock since flag', value: '1 h 15 min' },
+        ],
+        choices: [
+          { text: 'Nothing until the phenotypic susceptibility report is signed out', feedback: 'That discards the 5.03 h reduction in time to effective therapy that is the whole point of the assay.' },
+          { text: 'Telephone the result to the on-call team: the combination supports moving from vancomycin to a beta-lactam such as cefazolin, with phenotypic testing to follow', correct: true, feedback: 'Right, and the call is the intervention. Pooled sensitivity for mecA/C with MREJ is 93.9% and for Staphylococcus aureus 96.0%, so the isolate still goes to susceptibility testing and the report says so.' },
+          { text: 'Report methicillin-susceptible Staphylococcus aureus as the final susceptibility result', feedback: 'A resistance-gene result is not a susceptibility report; it predicts one target mechanism and nothing else.' },
+          { text: 'Stop all antibiotics and await the isolate', feedback: 'Staphylococcus aureus in two bottles is a treated infection, not an observation.' },
+        ],
+      },
+      {
+        prompt: 'The night registrar asks why the laboratory did not simply wait for the morning plate. Put the four routes out of a flagged bottle on the clock.',
+        data: [
+          { label: 'Gram stain', value: 'about 30 min after the flag' },
+          { label: 'Identification panel', value: 'about 1 h after the aliquot reaches the bench' },
+          { label: 'Short-incubation subculture with mass spectrometry', value: 'about 3-4 h' },
+          { label: 'Overnight subculture, identification, susceptibility', value: 'next morning, then the day after' },
+        ],
+        choices: [
+          { text: 'They are equivalent once the patient is on broad empirical cover', feedback: 'Broad cover is itself the harm being treated here: vancomycin in a dialysis patient has costs, and clinical outcome tracks time to effective therapy.' },
+          { text: 'Each route buys a different decision, and the laboratory picks by what can change tonight', correct: true, feedback: 'Right. In 400 blood cultures, mass spectrometry with susceptibility set up from a short subculture cut total turnaround from 83.1 h to 61.4 h; the panel moves the species decision into the same hour as the flag.' },
+          { text: 'The panel replaces subculture entirely', feedback: 'Subculture still provides the isolate for phenotypic susceptibility testing, storage and any off-panel organism.' },
+          { text: 'Only the overnight route is defensible for a final report', feedback: 'The final report comes from the isolate either way; the question is what happens in the hours before it.' },
+        ],
+      },
+      {
+        prompt: 'The hospital has no stewardship programme and no overnight pharmacist, and the panel result sits unread until the 09:00 round. What does the evidence predict?',
+        choices: [
+          { text: 'The same mortality benefit, since the test was performed', feedback: 'The meta-analysis separated exactly this: the odds ratio without a stewardship programme was 0.72 (0.46-1.12) and not significant.' },
+          { text: 'A benefit limited to the shorter length of stay', feedback: 'The length-of-stay and mortality findings both come from acting on the result; neither is automatic.' },
+          { text: 'Most of the benefit is lost: the pooled mortality reduction is confined to settings with a stewardship programme acting on the result', correct: true, feedback: 'Right. The instrument buys an hour; the programme converts it into a change of therapy. Business cases that fund one without the other buy the hour and waste it.' },
+          { text: 'A benefit only for Gram-negative organisms', feedback: 'The subgroup without a pooled benefit was yeast, not Gram-positives, and the stewardship split is the finding that matters here.' },
+        ],
+      },
+      {
+        prompt: 'What does the final report carry, 48 h later?',
+        data: [
+          { label: 'Identification from the isolate', value: 'Staphylococcus aureus' },
+          { label: 'Phenotypic susceptibility', value: 'Oxacillin susceptible' },
+          { label: 'Panel resistance markers', value: 'mecA/C and MREJ not detected' },
+        ],
+        choices: [
+          { text: 'The phenotypic result alone, with the panel result removed to avoid confusion', feedback: 'Removing the earlier result hides the basis of the therapy change made at 03:25.' },
+          { text: 'Both, with the panel result dated and labelled as a genotypic marker from the positive bottle and the phenotypic susceptibility as the result therapy follows', correct: true, feedback: 'Right. The report tells the story in order: what was known at 03:25, on what basis, and what the isolate then confirmed.' },
+          { text: 'Both, with a comment that genotype and phenotype agreed and no further action is needed', feedback: 'Agreement is worth stating but the report must still make clear which result governs therapy.' },
+          { text: 'The panel result alone, since it came first', feedback: 'Susceptibility testing, not a resistance-gene marker, is the result that governs the beta-lactam choice.' },
+        ],
+      },
+    ],
+    takeaway: 'From a flagged bottle the laboratory can give class in 30 min, species and a resistance marker in an hour, and an isolate with phenotypic susceptibility a day sooner than the overnight route. Which of those reaches the patient depends on whether anyone is awake to act, which is why the pooled mortality benefit vanishes without a stewardship programme.',
+    src: ['mo-peri-2022', 'mo-timbrook-2017', 'mo-maldi-tat'],
+  },
+];
+
+/* ══════════════════════════ export ══════════════════════════ */
+const NOT_CONFIRMED: string[] = [
+  'Turnaround, target counts and hands-on times for the BIOFIRE respiratory 2.1, meningitis/encephalitis and joint infection panels were read from the manufacturer product pages, not from the cleared package inserts, which are not openly readable.',
+  'The BCID2 meta-analysis was read through its PubMed record after the publisher site refused a fetch.',
+  'No per-test price is given. The Medicare Clinical Laboratory Fee Schedule payment files could not be downloaded in this environment, so cost is taught through the CPT target-count tiers, the coverage rules, and the per-patient laboratory costs measured in one single-centre gastrointestinal panel study.',
+  'Two drawing values in the amplification tool are illustrative rather than sourced: the melting temperatures shown (amplicon 82 °C, primer dimer 73 °C) and the fixed 5000-copy internal-control spike. The principles they illustrate are sourced.',
+  'The gastrointestinal panel cost and management figures come from a single-centre study with historical controls in which clinicians were blinded to the panel result, not from a randomised comparison.',
+  'The blood culture turnaround figures (83.1 h against 61.4 h) come from one before-and-after study of 400 blood cultures at a single centre, not from a randomised comparison, and the short-incubation subculture step is part of that workflow rather than identification directly from the bottle.',
+]
 
 export const DOMAIN: Domain = {
   sources: SOURCES,
-  topics: [T_METHODS],
-  questions: [...Q_METHODS],
-  flashcards: [...F_METHODS],
-  cases: [...C_METHODS],
+  topics: [T_METHODS, T_PANELS],
+  questions: [...Q_METHODS, ...Q_PANELS],
+  flashcards: [...F_METHODS, ...F_PANELS],
+  cases: [...C_METHODS, ...C_PANELS],
   notConfirmed: NOT_CONFIRMED,
 };

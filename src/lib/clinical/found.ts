@@ -197,8 +197,8 @@ export const TAT_ROUTES: TatRoute[] = [
       { label: 'Collection to laboratory', hours: 2, kind: 'pre', note: 'Unchanged: no instrument recovers the hours before the bottle reaches the incubator.' },
       { label: 'Incubation to signal', hours: 15, kind: 'lab', note: 'Unchanged: the bottle still has to flag.' },
       { label: 'Gram stain and telephone call', hours: 1, kind: 'report', note: 'Preliminary result, phoned as before.' },
-      { label: 'Direct panel from the bottle', hours: 2, kind: 'lab', note: 'A multiplex panel run on broth from the positive bottle names common organisms and some resistance genes. Pooled sensitivity across studies was 96% with specificity 99.5%.' },
-      { label: 'Second preliminary call', hours: 0.5, kind: 'report', note: 'Organism and resistance markers phoned about a day before the classic route reaches them.' },
+      { label: 'Direct panel from the bottle', hours: 2, kind: 'lab', note: 'A multiplex panel run on broth from the positive bottle names common organisms and some resistance genes. Across 9 studies and 2005 blood cultures pooled specificity was above 97% for most targets and pooled sensitivity 98.2% for Enterobacterales and 96.0% for Staphylococcus aureus.' },
+      { label: 'Second preliminary call', hours: 0.5, kind: 'report', note: 'Organism and resistance markers phoned: the panel reaches them up to 10 h before conventional testing would.' },
       { label: 'Subculture and susceptibility, in parallel', hours: 36, kind: 'lab', note: 'Phenotypic susceptibility still follows: the panel reports genes, not minimum inhibitory concentrations.' },
       { label: 'Verification and release', hours: 2, kind: 'report', note: 'Final report carries the confirmed identification and the measured susceptibility.' },
     ],
@@ -294,6 +294,44 @@ export function qcVerdict(values: number[], lo: number, hi: number, centre: numb
   return { out, allowed, consecutive, shift, release: true, rule: 'All results within the control range', action: 'Release results. Keep the record: every control procedure performed must be documented.' };
 }
 
+/* ═══════════════════════ biological safety cabinet ═══════════════════════ */
+
+export interface CabinetState { sashCm: number; workDepthCm: number; flame: boolean; grilleBlocked: boolean; sweeping: boolean; doorOpen: boolean }
+
+/**
+ * Face inflow velocity in linear feet per minute, modelled from the design point:
+ * a class II type A cabinet holds at least 75 lfpm at its marked sash height (20 cm),
+ * and inflow falls roughly in proportion as the opening grows.
+ */
+export function inflowLfpm(sashCm: number): number {
+  const s = Math.max(5, Math.min(45, sashCm || 20));
+  return (75 * 20) / s;
+}
+
+/**
+ * Containment as a 0-100 score. 100 is an intact air curtain. Each known disruptor
+ * subtracts: a low face velocity, a blocked front grille, an open flame's thermal
+ * turbulence, rapid sweeping arm movements, room air movement, and work placed too
+ * near the front opening (the rear third of the work surface is the protected zone).
+ */
+export function containment(c: CabinetState): number {
+  let v = 100;
+  const inflow = inflowLfpm(c.sashCm);
+  if (inflow < 75) v -= Math.min(45, (75 - inflow) * 1.2);
+  if (c.workDepthCm < 10) v -= (10 - Math.max(0, c.workDepthCm)) * 3;
+  if (c.grilleBlocked) v -= 25;
+  if (c.flame) v -= 20;
+  if (c.sweeping) v -= 15;
+  if (c.doorOpen) v -= 10;
+  return Math.max(0, Math.min(100, Math.round(v)));
+}
+
+export function containmentVerdict(score: number): { tone: 'ok' | 'warn' | 'stop'; title: string } {
+  if (score >= 85) return { tone: 'ok', title: 'Air curtain intact' };
+  if (score >= 60) return { tone: 'warn', title: 'Containment degraded' };
+  return { tone: 'stop', title: 'Containment broken' };
+}
+
 /* ═══════════════════════ dilution arithmetic ═══════════════════════ */
 
 /** Doubling dilutions between two concentrations (0.25 to 8 mg/L is 5 doublings). */
@@ -322,4 +360,6 @@ export const TESTS: SelfTest[] = [
   ['found: doubling dilutions from 0.25 to 8 mg/L', doublingSteps(0.25, 8), 5, 0],
   ['found: 0.75 mg/L reported up to the next doubling dilution (mg/L)', nextDoubling(0.75), 1, 0],
   ['found: classic blood culture route, hours to the final report', routeHours(TAT_ROUTES[0]), 58, 0],
+  ['found: cabinet face inflow at the marked 20 cm sash height (lfpm)', inflowLfpm(20), 75, 0.01],
+  ['found: cabinet containment with the sash at 30 cm and an open flame (score)', containment({ sashCm: 30, workDepthCm: 15, flame: true, grilleBlocked: false, sweeping: false, doorOpen: false }), 50, 0],
 ];
