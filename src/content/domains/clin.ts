@@ -443,7 +443,7 @@ const T_URINE: Topic = {
     },
     {
       title: 'The catheterised bladder: bacteriuria is the baseline',
-      body: 'The daily risk of bacteriuria with an indwelling catheter is 3% to 10%, approaching 100% by 30 days, and biofilm forms universally with prolonged catheterisation. The NHSN symptomatic urinary tract infection definition needs a catheter in place more than 2 consecutive days on the date of event, no more than two species, and at least one of them a bacterium at 10^5 CFU/mL or more. The clinical significance of asymptomatic bacteriuria in catheterised patients is undefined, so the count alone never justifies treatment.',
+      body: 'The daily risk of bacteriuria with an indwelling catheter is 3% to 10%, approaching 100% by 30 days, and biofilm forms universally with prolonged catheterisation. The NHSN symptomatic urinary tract infection definition needs a catheter in place more than 2 consecutive days on the date of event, no more than two species, and at least one of them a bacterium at 10^5 CFU/mL or more. The clinical significance of asymptomatic bacteriuria in catheterised patients is not defined, so the count alone never justifies treatment.',
       src: ['cl-cdc-cauti-bg', 'cl-nhsn-cauti'],
     },
     {
