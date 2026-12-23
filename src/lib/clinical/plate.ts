@@ -197,7 +197,8 @@ export function timeToVisibleH(n0: number, cellsPerColony: number, generationMin
 export function cellsAfterH(n0: number, hours: number, generationMin: number): number {
   const g = clamp(generationMin, 1, 1440);
   const h = clamp(hours, 0, 240);
-  return clamp(n0, 1, 1e15) * Math.pow(2, (h * 60) / g);
+  // a plate holds about 1e12 cells, so cap the result rather than letting the power overflow
+  return Math.min(1e15, clamp(n0, 1, 1e15) * Math.pow(2, Math.min(50, (h * 60) / g)));
 }
 
 /* ─────────────────────── plate drawing geometry ─────────────────────── */

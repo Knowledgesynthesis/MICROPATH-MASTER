@@ -596,7 +596,7 @@ function GanttRow({ routeIndex, maxHours, onPick, picked }: { routeIndex: number
   const sx = (h: number) => 4 + (h / Math.max(1, maxHours)) * (W - 10);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Timeline for ${route.name}, ${routeHours(route)} hours in total`}>
-      <title>{route.name}: collection to final report</title>
+      <title>{`${route.name}: collection to final report`}</title>
       <g className="text-muted-foreground" fontSize={7} fill="currentColor">
         {[0, 12, 24, 36, 48, 60, 72].filter((h) => h <= maxHours).map((h) => (
           <g key={h}>

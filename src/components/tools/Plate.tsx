@@ -537,7 +537,7 @@ function PlateReader() {
 
       <div className="mt-3 flex justify-center">
         <svg viewBox="0 0 220 230" className="h-auto w-full max-w-sm" role="img" aria-label={`Agar plate: ${p.label}, read at ${hours} hours`}>
-          <title>{p.label}, {p.medium}, read at {hours} h</title>
+          <title>{`${p.label}, ${p.medium}, read at ${hours} h`}</title>
           <circle cx={110} cy={110} r={R_PLATE + 5} fill="none" stroke="currentColor" strokeOpacity={0.35} strokeWidth={3} />
           <circle cx={110} cy={110} r={R_PLATE} fill={p.medium.startsWith('MacConkey') ? 'hsl(345 30% 82%)' : transmitted ? 'hsl(355 45% 58%)' : 'hsl(355 50% 36%)'} />
           {p.look === 'swarm' && (
@@ -831,7 +831,7 @@ function ColonyCount() {
 
       <div className="mt-3 flex justify-center">
         <svg viewBox="0 0 200 200" className="h-auto w-full max-w-[260px]" role="img" aria-label={`Urine plate with ${colonies} colonies`}>
-          <title>Quantitative urine plate, {colonies} colonies with a {loop === '0.001' ? '1' : '10'} microlitre loop</title>
+          <title>{`Quantitative urine plate, ${colonies} colonies with a ${loop === '0.001' ? '1' : '10'} microlitre loop`}</title>
           <circle cx={100} cy={100} r={R_PLATE + 4} fill="none" stroke="currentColor" strokeOpacity={0.35} strokeWidth={3} />
           <circle cx={100} cy={100} r={R_PLATE} fill="hsl(40 25% 84%)" />
           {[0, 1, 2, 3].map((q) => (
@@ -1148,7 +1148,7 @@ function TsiReader() {
 
       <div className="mt-3 flex items-center justify-center gap-6">
         <svg viewBox="0 0 120 210" className="h-56 w-auto" role="img" aria-label={`Triple sugar iron tube reading ${p.notation}`}>
-          <title>TSI tube: {p.notation}</title>
+          <title>{`TSI tube: ${p.notation}`}</title>
           <rect x={34} y={6} width={30} height={12} rx={3} fill="hsl(var(--muted-foreground) / .35)" />
           <text x={78} y={16} fontSize={8} className="text-muted-foreground" fill="currentColor">{cap ? 'tight' : 'loose'}</text>
           <path d="M34 18 L34 184 A15 15 0 0 0 64 184 L64 18 Z" fill="hsl(var(--muted))" stroke="currentColor" strokeOpacity={0.35} />
