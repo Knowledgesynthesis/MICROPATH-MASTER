@@ -10,7 +10,18 @@ import { Card } from '@/components/ui/Card';
 import { Ring } from '@/components/ui/Ring';
 import { TopicIcon } from '@/components/ui/TopicIcon';
 
-const CHANGED: string[] = [];
+const CHANGED: string[] = [
+  'Breakpoints move: EUCAST now reads I as "susceptible, increased exposure" rather than intermediate, and the ciprofloxacin breakpoint for Pseudomonas aeruginosa fell, so an MIC of 0.5 mg/L is no longer susceptible.',
+  'Methicillin resistance is called from cefoxitin, not oxacillin, and methicillin-resistant Staphylococcus aureus resists every beta-lactam except ceftaroline and ceftobiprole.',
+  'Tuberculosis resistance follows the 2021 definitions: pre-extensively drug-resistant adds fluoroquinolone resistance and extensively drug-resistant adds a Group A drug, with injectable agents gone from the definition. Xpert MTB/RIF Ultra answers in under 80 minutes and reports a trace result.',
+  'Candidozyma auris needs a single room with contact precautions for the whole stay and a disinfectant with a claim against it, because quaternary ammonium products fail. Older identification systems misname it.',
+  'Histoplasma is no longer a river-valley organism: CDC maps put it above threshold in nearly every state, and the same holds for Blastomyces and Coccidioides.',
+  'Cryptococcal antigen on serum or cerebrospinal fluid has replaced India ink, which misses up to a seventh of cases.',
+  'Clostridioides difficile is tested only on unformed stool, through a multistep algorithm, with no repeat inside 7 days and no testing under a year of age, where carriage is common.',
+  'Congenital cytomegalovirus is proven only by saliva or urine testing inside the first 21 days of life, with a positive saliva result confirmed on urine.',
+  'Syndromic panels need reading, not trusting: the meningitis and encephalitis panel misses targets that culture finds, and the gastrointestinal panel reports organisms that still have to be cultured for public health.',
+  'The FDA rule that would have regulated laboratory-developed tests was vacated in 2025, so verification and validation stay with the laboratory.',
+];
 
 export default function Home() {
   const p = useProgress();
